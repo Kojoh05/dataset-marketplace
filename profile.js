@@ -60,7 +60,7 @@
     if (window.kojohSetMe) window.kojohSetMe(null);
     try { await SUPA.auth.signOut(); } catch (e) { console.warn('Logout error', e); }
     try { sessionStorage.removeItem('kojoh_skip_welcome'); } catch (e) {}
-    window.location.href = '/welcome';
+    window.location.href = '/';
   };
 
   async function materializeProfileIfMissing(user) {

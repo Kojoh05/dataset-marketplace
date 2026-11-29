@@ -90,7 +90,7 @@ async function main() {
     fs.writeFileSync(f, projectPage(fs.readFileSync(f, 'utf8'), kws, v.primary)); n++;
   }
   const site = uniq(siteKw);
-  if (site.length) for (const p of ['welcome.html', 'projects/index.html']) {
+  if (site.length) for (const p of ['index.html', 'projects/index.html']) {
     const f = path.join(ROOT, p);
     if (fs.existsSync(f)) fs.writeFileSync(f, sitePage(fs.readFileSync(f, 'utf8'), site));
   }

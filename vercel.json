@@ -5,6 +5,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/welcome",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/Admin",
       "destination": "/admin",
       "permanent": false
