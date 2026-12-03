@@ -98,8 +98,8 @@ Deno.serve(async (req) => {
     // Member discount needs a running 30-day-or-longer pass. The 7-day pass unlocks Practice only.
     const { data: longPasses } = await admin.from("payments").select("paid_at, pass_days").eq("user_id", user.id)
       .eq("kind", "pass").eq("status", "paid").gte("pass_days", 30).order("paid_at", { ascending: false }).limit(10);
-    const pass = (longPasses || []).some((x: any) => x.paid_at && new Date(x.paid_at).getTime() + Number(x.pass_days) * 86400000 > Date.now());
-    const memberPct = pass ? MEMBER_PCT : 0;
+    const isMember = (longPasses || []).some((x: any) => x.paid_at && new Date(x.paid_at).getTime() + Number(x.pass_days) * 86400000 > Date.now());
+    const memberPct = isMember ? MEMBER_PCT : 0;
     const calc = (pct: number) => pct > 0 ? Math.max(1, Math.round(unit * (100 - pct) / 100)) : unit;
 
     let codeRow: any = null, codeMsg = "";
@@ -121,7 +121,7 @@ Deno.serve(async (req) => {
 
     if (quote) {
       return json({
-        quote: true, amount, list_price: unit, member: !!pass, member_pct: memberPct,
+        quote: true, amount, list_price: unit, member: isMember, member_pct: memberPct,
         member_saving: unit - afterMember, code_ok: !!codeRow, code_pct: codeRow ? Number(codeRow.percent) : 0,
         code_saving: afterMember - final, code_msg: codeMsg, first_offer: false, mrp,
       });
