@@ -1,4 +1,4 @@
-const CACHE = 'kojoh-v69';
+const CACHE = 'kojoh-v70';
 const ASSETS = [
   '/',
   '/manifest.json',

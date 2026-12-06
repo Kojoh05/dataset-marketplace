@@ -7,3 +7,5 @@ assets/art-src/
 
 # Private notes, never deploy
 KOJOH_Project.md
+
+supabase/.temp/

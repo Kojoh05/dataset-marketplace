@@ -333,3 +333,22 @@ Interview questions it prepares you for: How do you combine timestamps logged in
 
 Phases: Phase 1, Python: One Clock for Everything | Phase 2, SQL: Where the Minutes Go | Phase 3a, Dashboard: Order Timeline | Phase 3b, Dashboard: Operations | Phase 4, Documentation
 
+## Eleven Minutes: Quick Commerce Dark Store Operations, India
+URL: https://www.kojohhi.com/projects/eleven-minutes-dark-store-operations
+Track: Business / Ops | Level: intermediate | Price: Rs 249 | Tools: Excel, SQL, Power BI | Good for: Operations Analyst, Business Analyst, Data Analyst
+Dataset: 138,348 rows, 42 columns | Tasks: 22 | Time: about 12 to 18 hours
+
+In short: A quick commerce operations project on four months of orders, shift rosters and wastage from eight dark stores in Mumbai, Pune and Hyderabad. The dashboard says 91% of orders arrive on time, but it starts its clock when picking starts. You rebuild on-time from the moment the customer orders, find where the minutes and rupees leak and tell the head of operations what to fix first.
+
+What is messy in the data:
+- Three date styles by city: Mumbai 05-11-2025 19:42, Pune 05/11/25 07:42 PM, Hyderabad 2025-11-05 19:42:08
+- The dashboard clock starts when picking starts, so it hides the queue
+- 12,985 pick times logged in minutes at one store from 15 November
+- 1,291 duplicate orders, 30 duplicate shift rows and 39 duplicate wastage rows
+- Store codes written five ways and rupee amounts in six formats
+- 3,607 night orders placed after midnight that belong to the previous day's shift
+
+Project ideas it covers: On-time delivery analysis from the customer's clock; Staffing and queue analysis for dark stores; Out-of-stock and refund cost analysis; Dark store unit economics by shift; Perishable wastage and over-ordering analysis.
+Interview questions it prepares you for: How do you check that a dashboard metric measures what the customer experiences? How would you size a picker roster for a 10 minute promise? How would you work out what one out-of-stock item really costs?
+
+Phases: Phase 1, Excel and Power Query: Clean the Exports | Phase 2, SQL: Where the Minutes Go | Phase 3a, Dashboard: Store Scorecard | Phase 3b, Dashboard: Control Tower | Phase 4, Documentation
