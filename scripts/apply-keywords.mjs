@@ -111,7 +111,7 @@ async function creditCreators() {
   const c = cfg();
   const [ds, cr] = await Promise.all([
     get(c, 'datasets?select=slug,creator_id&is_published=eq.true&creator_id=not.is.null'),
-    get(c, 'creators?select=id,slug,name,headline,profile_url,avatar_url,card_color'),
+    get(c, 'creators?select=id,slug,name,headline,profile_url,avatar_url,card_color,card_bg,card_fg'),
   ]);
   const byId = Object.fromEntries(cr.map(x => [x.id, x]));
   let n = 0;
@@ -121,15 +121,17 @@ async function creditCreators() {
     let html = fs.readFileSync(f, 'utf8');
     if (html.includes('<!--kj-creator-->')) continue;
     const url = /^https?:\/\//i.test(p.profile_url || '') ? p.profile_url : '';
-    const bg = CC[p.card_color] || '#fff', ink = p.card_color === 'ink';
+    const HEX = /^#[0-9a-f]{6}$/i, ink = p.card_color === 'ink';
+    const bg = HEX.test(p.card_bg || '') ? p.card_bg : (CC[p.card_color] || '#141317');
+    const fg = HEX.test(p.card_fg || '') ? p.card_fg : (ink || !CC[p.card_color] ? '#fff' : '#141317');
     const ini = p.name.split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('');
     const av = p.avatar_url ? `<img src="${esc(p.avatar_url)}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:cover">` : esc(ini);
-    const card = `<!--kj-creator--><section class="pj-sec" id="creator"><h2>Created with a KOJOH creator</h2>`
-      + `<div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;border:1.5px solid #141317;border-radius:16px;padding:1rem 1.1rem;background:${bg};color:${ink ? '#fff' : '#141317'}">`
-      + `<div style="width:3.2rem;height:3.2rem;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;background:${ink ? '#fff' : '#141317'};color:${ink ? '#141317' : '#fff'}">${av}</div>`
+    const card = `<!--kj-creator--><section class="pj-sec" id="creator"><h2>A KOJOH Creators project</h2>`
+      + `<div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;border:1.5px solid ${bg};border-radius:16px;padding:1rem 1.1rem;background:${bg};color:${fg}">`
+      + `<div style="width:3.2rem;height:3.2rem;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;background:${fg};color:${bg}">${av}</div>`
       + `<div style="flex:1;min-width:12rem"><b style="font-size:1.05rem">${esc(p.name)}</b>${p.headline ? `<div style="font-size:.85rem;opacity:.75">${esc(p.headline)}</div>` : ''}`
-      + `<div style="font-size:.85rem;margin-top:.2rem">The idea and data behind this project came from ${esc(p.name.split(' ')[0])}. <span data-kj-learners="${esc(d.slug)}" hidden></span></div></div>`
-      + (url ? `<a class="k-btn" href="${esc(url)}" target="_blank" rel="noopener">View profile</a>` : '')
+      + `<div style="font-size:.85rem;margin-top:.2rem">Project idea by ${esc(p.name)}. Data built and checked by the KOJOH team to the KOJOH data standard. <span data-kj-learners="${esc(d.slug)}" hidden></span></div></div>`
+      + (url ? `<a href="${esc(url)}" target="_blank" rel="noopener" style="color:${fg};font-weight:600;border:1.5px solid ${fg};border-radius:999px;padding:.45rem .95rem;text-decoration:none">View profile</a>` : '')
       + `</div><p>Have a dataset idea of your own? <a href="/creators">Become a KOJOH creator</a> and get it published with your name.</p></section>\n`;
     const anchor = '<section class="pj-sec"><h2>More projects</h2>';
     html = html.includes(anchor) ? html.replace(anchor, card + anchor) : html.replace('</main>', card + '</main>');
