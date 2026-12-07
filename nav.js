@@ -25,6 +25,7 @@
       { href: '/blog', label: 'Blog and guides', icon: 'book' },
       { href: '/about', label: 'About KOJOH', icon: 'info' },
       { href: '/help', label: 'Help & contact', icon: 'help' },
+      { href: '/creators', label: 'KOJOH Creators', icon: 'users' },
       { href: '/suggestions', label: 'Suggestions', icon: 'bulb' }
     ]}
   ];
@@ -41,6 +42,7 @@
     book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
     info: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
     help: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     bulb: '<path d="M9 18h6"/><path d="M10 21.5h4"/><path d="M12 2.5a6 6 0 0 0-3.5 10.9c.6.45.9 1 .9 1.6v.5h5.2v-.5c0-.6.3-1.15.9-1.6A6 6 0 0 0 12 2.5z"/>',
     trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a2 2 0 0 0 0 4h1M17 5h3a2 2 0 0 1 0 4h-1"/>',
     tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
@@ -475,9 +477,23 @@
     f.id = 'kLegalFoot';
     f.className = 'k-legal-foot';
     f.innerHTML = '<span class="c">&copy; ' + new Date().getFullYear() + ' KOJOH</span>'
-      + '<a href="/projects">Projects</a><a href="/data-analyst-project-ideas">Project ideas</a><a href="/sql-project-ideas">SQL projects</a><a href="/free">Free projects</a><a href="/blog">Blog</a><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a>'
+      + '<a href="/projects">Projects</a><a href="/data-analyst-project-ideas">Project ideas</a><a href="/sql-project-ideas">SQL projects</a><a href="/free">Free projects</a><a href="/blog">Blog</a><a href="/creators">Creators</a><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a>'
       + '<a href="/refund">Refunds</a><a href="/shipping">Delivery</a><a href="/contact">Contact</a>';
     document.body.appendChild(f);
   }
   window.kReady(ensureLegalFooter);
+
+  // ---------- Creator credit on project pages: live learner count (shown from 25 up) ----------
+  function fillLearners() {
+    var el = document.querySelector('[data-kj-learners]'); if (!el) return;
+    var tries = 0;
+    (function go() {
+      if (!window.kojohSupa || !window.supabase) { if (++tries < 40) setTimeout(go, 250); return; }
+      window.kojohSupa().rpc('dataset_learners', { p_slug: el.getAttribute('data-kj-learners') }).then(function (r) {
+        var n = r && r.data;
+        if (typeof n === 'number' && n >= 25) { el.textContent = n.toLocaleString('en-IN') + ' learners'; el.hidden = false; }
+      });
+    })();
+  }
+  window.kReady(fillLearners);
 })();

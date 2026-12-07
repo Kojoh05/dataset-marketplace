@@ -104,6 +104,43 @@ async function main() {
   console.log(`[keywords] ${n} project pages, ${site.length} site keywords`);
 }
 
+// KOJOH Creators: credit card + schema on each credited project page. Separate from keywords so
+// a missing creators table (before schema-creators.sql is run) never blocks the keyword step.
+const CC = { classic: '#fff', sand: '#F4E9D8', mint: '#DDF1E6', sky: '#DCEBFA', rose: '#F8E1E4', lilac: '#E8E2F7', ink: '#141317' };
+async function creditCreators() {
+  const c = cfg();
+  const [ds, cr] = await Promise.all([
+    get(c, 'datasets?select=slug,creator_id&is_published=eq.true&creator_id=not.is.null'),
+    get(c, 'creators?select=id,slug,name,headline,profile_url,avatar_url,card_color'),
+  ]);
+  const byId = Object.fromEntries(cr.map(x => [x.id, x]));
+  let n = 0;
+  for (const d of ds) {
+    const p = byId[d.creator_id]; const f = path.join(ROOT, 'projects', `${d.slug}.html`);
+    if (!p || !fs.existsSync(f)) continue;
+    let html = fs.readFileSync(f, 'utf8');
+    if (html.includes('<!--kj-creator-->')) continue;
+    const url = /^https?:\/\//i.test(p.profile_url || '') ? p.profile_url : '';
+    const bg = CC[p.card_color] || '#fff', ink = p.card_color === 'ink';
+    const ini = p.name.split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('');
+    const av = p.avatar_url ? `<img src="${esc(p.avatar_url)}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:cover">` : esc(ini);
+    const card = `<!--kj-creator--><section class="pj-sec" id="creator"><h2>Created with a KOJOH creator</h2>`
+      + `<div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;border:1.5px solid #141317;border-radius:16px;padding:1rem 1.1rem;background:${bg};color:${ink ? '#fff' : '#141317'}">`
+      + `<div style="width:3.2rem;height:3.2rem;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;background:${ink ? '#fff' : '#141317'};color:${ink ? '#141317' : '#fff'}">${av}</div>`
+      + `<div style="flex:1;min-width:12rem"><b style="font-size:1.05rem">${esc(p.name)}</b>${p.headline ? `<div style="font-size:.85rem;opacity:.75">${esc(p.headline)}</div>` : ''}`
+      + `<div style="font-size:.85rem;margin-top:.2rem">The idea and data behind this project came from ${esc(p.name.split(' ')[0])}. <span data-kj-learners="${esc(d.slug)}" hidden></span></div></div>`
+      + (url ? `<a class="k-btn" href="${esc(url)}" target="_blank" rel="noopener">View profile</a>` : '')
+      + `</div><p>Have a dataset idea of your own? <a href="/creators">Become a KOJOH creator</a> and get it published with your name.</p></section>\n`;
+    const anchor = '<section class="pj-sec"><h2>More projects</h2>';
+    html = html.includes(anchor) ? html.replace(anchor, card + anchor) : html.replace('</main>', card + '</main>');
+    html = editLd(html, o => {
+      if (o && o['@type'] === 'Dataset') o.contributor = { '@type': 'Person', name: p.name, ...(url ? { url, sameAs: [url] } : {}) };
+    });
+    fs.writeFileSync(f, html); n++;
+  }
+  console.log(`[creators] credited ${n} project pages`);
+}
+
 // IndexNow: on each production deploy, tell Bing (which ChatGPT search uses), Yandex and others
 // about every page in the sitemap, so new and changed pages are picked up within days.
 async function indexNow() {
@@ -120,5 +157,6 @@ async function indexNow() {
 }
 
 main().catch(e => console.log('[keywords] skipped, pages unchanged:', e.message))
+  .then(() => creditCreators()).catch(e => console.log('[creators] skipped:', e.message))
   .then(() => indexNow()).catch(e => console.log('[indexnow] skipped:', e.message))
   .finally(() => process.exit(0));

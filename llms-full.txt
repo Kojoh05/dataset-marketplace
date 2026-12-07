@@ -352,3 +352,6 @@ Project ideas it covers: On-time delivery analysis from the customer's clock; St
 Interview questions it prepares you for: How do you check that a dashboard metric measures what the customer experiences? How would you size a picker roster for a 10 minute promise? How would you work out what one out-of-stock item really costs?
 
 Phases: Phase 1, Excel and Power Query: Clean the Exports | Phase 2, SQL: Where the Minutes Go | Phase 3a, Dashboard: Store Scorecard | Phase 3b, Dashboard: Control Tower | Phase 4, Documentation
+
+## KOJOH Creators
+- [KOJOH Creators](https://www.kojohhi.com/creators): anyone can suggest a dataset idea or share synthetic or openly licensed sample data. KOJOH picks the best ideas each month, builds them into free projects on KOJOH and Kaggle credited to the creator, and issues a verifiable creator certificate.

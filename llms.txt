@@ -12,6 +12,9 @@ Key facts:
 - Free skill check: 10 questions per skill (SQL, Excel, Python, Power BI, Statistics) with a level and a next step.
 - Reviewed projects and completed Practice levels earn verifiable certificates.
 
+## KOJOH Creators
+- [KOJOH Creators](https://www.kojohhi.com/creators): anyone can suggest a dataset idea or share synthetic or openly licensed sample data. KOJOH picks the best ideas each month, builds them into free projects on KOJOH and Kaggle credited to the creator, and issues a verifiable creator certificate.
+
 ## Project ideas pages
 - [Data analyst project ideas, with the datasets to build them](https://www.kojohhi.com/data-analyst-project-ideas)
 - [Data science project ideas, with the datasets to build them](https://www.kojohhi.com/data-science-project-ideas)

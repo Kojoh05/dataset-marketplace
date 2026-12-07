@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>KOJOH Creators: Publish Your Dataset Idea with Your Name | KOJOH</title>
+<meta name="description" content="Suggest a dataset idea or share a sample. KOJOH builds it into a free portfolio project on KOJOH and Kaggle with your name, profile and a creator certificate.">
+<link rel="canonical" href="https://www.kojohhi.com/creators">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KOJOH Creators: publish your dataset idea with your name">
+<meta property="og:description" content="Share a dataset idea. We build it into a free project on KOJOH and Kaggle, credited to you, with a creator certificate.">
+<meta property="og:url" content="https://www.kojohhi.com/creators">
+<meta property="og:image" content="https://www.kojohhi.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="kojoh-ui.css">
+<link rel="stylesheet" href="projects.css">
+<script src="nav.js"></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"KOJOH Creators","url":"https://www.kojohhi.com/creators","description":"Suggest a dataset idea or share a sample. KOJOH builds it into a free portfolio project on KOJOH and Kaggle with your name, profile and a creator certificate.","publisher":{"@type":"Organization","name":"KOJOH","url":"https://www.kojohhi.com/"}},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do I need to upload a dataset?","acceptedAnswer":{"@type":"Answer","text":"No. A clear idea is enough. A sample file helps, but KOJOH builds the full project either way."}},
+{"@type":"Question","name":"What data can I share?","acceptedAnswer":{"@type":"Answer","text":"Only synthetic data you made yourself or data under an open licence. No personal information, no company exports and nothing you do not have the right to share."}},
+{"@type":"Question","name":"What do creators get?","acceptedAnswer":{"@type":"Answer","text":"Your name and profile link on the project page and on Kaggle, a profile on the KOJOH Creators page, a verifiable creator certificate in the colour you pick, and a live count of learners using your dataset."}},
+{"@type":"Question","name":"Is every idea published?","acceptedAnswer":{"@type":"Answer","text":"No. KOJOH picks the strongest ideas each month and builds them into free projects."}}]}]</script>
+<style>
+.cr-hero{display:grid;gap:1.25rem;margin-bottom:1.5rem}
+.cr-hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.9rem,1.3rem + 2.6vw,2.75rem);line-height:1.08;margin:0}
+.cr-hero p{color:var(--muted);font-size:1.02rem;line-height:1.6;max-width:40rem;margin:0}
+.cr-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:0.9rem;margin-top:0.9rem}
+.cr-step{border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;background:var(--card)}
+.cr-step b{display:inline-flex;width:1.8rem;height:1.8rem;align-items:center;justify-content:center;border-radius:50%;background:var(--text);color:var(--bg);font-size:0.85rem;margin-bottom:0.6rem}
+.cr-step h3{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin:0 0 0.3rem}
+.cr-step p{color:var(--muted);font-size:0.88rem;line-height:1.5;margin:0}
+.cr-gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:0.6rem;margin-top:0.9rem}
+.cr-get{border:1px solid var(--line);border-radius:12px;padding:0.8rem 0.95rem;font-size:0.9rem;line-height:1.45}
+.cr-get strong{display:block;font-family:'Space Grotesk',sans-serif;margin-bottom:0.15rem}
+.cr-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:0.9rem;margin-top:0.9rem}
+.cr-card{border-radius:16px;padding:1.1rem;border:1.5px solid #141317;color:#141317;background:#fff;display:flex;flex-direction:column;gap:0.55rem;min-height:11rem}
+.cr-card .av{width:3rem;height:3rem;border-radius:50%;background:#141317;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;overflow:hidden}
+.cr-card .av img{width:100%;height:100%;object-fit:cover}
+.cr-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin:0}
+.cr-card .hl{font-size:0.82rem;opacity:0.75;margin:0}
+.cr-card .pj{font-size:0.85rem;margin:0}
+.cr-card .pj a{color:inherit;font-weight:600}
+.cr-card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-size:0.8rem}
+.cr-card .meta a{color:inherit}
+.cc-classic{background:#fff}.cc-sand{background:#F4E9D8}.cc-mint{background:#DDF1E6}.cc-sky{background:#DCEBFA}.cc-rose{background:#F8E1E4}.cc-lilac{background:#E8E2F7}
+.cc-ink{background:#141317;color:#fff;border-color:#141317}.cc-ink .av{background:#fff;color:#141317}
+.cr-swatches{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.3rem}
+.cr-sw{width:2.4rem;height:2.4rem;border-radius:10px;border:1.5px solid #141317;cursor:pointer;position:relative}
+.cr-sw input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.cr-sw:has(input:checked){outline:3px solid var(--text);outline-offset:2px}
+.cr-grid2{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem}
+@media (max-width:640px){.cr-grid2{grid-template-columns:1fr}}
+.cr-tools{display:flex;flex-wrap:wrap;gap:0.4rem 0.9rem;font-size:0.9rem;margin-top:0.25rem}
+.cr-radio{display:grid;gap:0.4rem;font-size:0.9rem;margin-top:0.25rem}
+.cr-check{display:flex;gap:0.55rem;align-items:flex-start;font-size:0.88rem;line-height:1.45;margin-top:0.4rem}
+.cr-check input{margin-top:0.2rem}
+.cr-rules{margin:0.6rem 0 0;padding-left:1.1rem;line-height:1.7;font-size:0.9rem;color:var(--muted)}
+.cr-st{display:inline-block;font-size:0.72rem;font-weight:600;padding:0.15rem 0.55rem;border-radius:999px;border:1px solid var(--line)}
+.cr-st.live{background:var(--text);color:var(--bg);border-color:var(--text)}
+.cr-hint{font-size:0.78rem;color:var(--muted);margin-top:0.25rem}
+#crForm .page-label{display:block;margin:0.9rem 0 0.35rem}
+#crForm .page-input,#crForm .page-textarea{display:block;width:100%;box-sizing:border-box}
+#crForm .cr-grid2 > div{min-width:0}
+#crForm .page-submit{margin-top:1rem}
+</style>
+</head>
+<body>
+
+<header class="page-header"><span class="page-title">Creators</span></header>
+
+<main class="page-wrap">
+  <section class="cr-hero">
+    <h1>Turn your dataset idea into a project people learn from</h1>
+    <p>Have an idea for a dataset that students would love, or a synthetic dataset you made yourself? Share it. If we pick it, KOJOH builds it into a free portfolio project, publishes it on KOJOH and Kaggle with your name on it, and gives you a creator certificate.</p>
+    <div class="k-btnrow"><a class="k-btn k-btn-brand" href="#submit">Submit an idea</a><a class="k-btn" href="#wall">Meet the creators</a></div>
+  </section>
+
+  <div class="page-card">
+    <h2>How it works</h2>
+    <div class="cr-steps">
+      <div class="cr-step"><b>1</b><h3>Share your idea</h3><p>Tell us the business, the question it answers and the columns you imagine. Add a sample file if you have one. An idea alone is fine.</p></div>
+      <div class="cr-step"><b>2</b><h3>We build the project</h3><p>Each month we pick the strongest ideas and turn them into full KOJOH projects: realistic messy data, a business brief and step by step tasks.</p></div>
+      <div class="cr-step"><b>3</b><h3>Published with your name</h3><p>The project goes live free on KOJOH and Kaggle, credited to you with your profile link. Every learner who uses it sees your name.</p></div>
+    </div>
+  </div>
+
+  <div class="page-card">
+    <h2>What creators get</h2>
+    <div class="cr-gets">
+      <div class="cr-get"><strong>Your name on the project</strong>A creator card with your profile link on the project page and in the Kaggle dataset.</div>
+      <div class="cr-get"><strong>A creator certificate</strong>Verifiable, in the card colour you pick, with one click to add it to LinkedIn.</div>
+      <div class="cr-get"><strong>A profile on this page</strong>Featured on the KOJOH Creators wall for everyone who visits.</div>
+      <div class="cr-get"><strong>Live learner count</strong>See how many people are learning from your dataset as it grows.</div>
+    </div>
+  </div>
+
+  <div class="page-card" id="wall">
+    <h2>KOJOH creators</h2>
+    <div class="cr-wall" id="crWall"><div class="cr-card cc-sand"><h3>Be the first creator</h3><p class="hl">Your card could be here, with your project and the number of people learning from it.</p><div class="meta"><a href="#submit">Submit an idea</a></div></div></div>
+  </div>
+
+  <div class="page-card" id="submit">
+    <h2>Submit your dataset idea</h2>
+    <ul class="cr-rules">
+      <li>Only synthetic data you made, or data under an open licence. No personal information (names with phone numbers, emails, IDs), no company exports, nothing confidential.</li>
+      <li>We pick the strongest ideas each month. Not every idea is published, but we read every one.</li>
+      <li>Published projects are shared under CC BY 4.0 on KOJOH and Kaggle, credited to you.</li>
+    </ul>
+    <form class="page-form" id="crForm" style="margin-top:1rem">
+      <div class="cr-grid2">
+        <div><label class="page-label" for="fName">Your name (as it should appear)</label><input class="page-input" id="fName" maxlength="80" required></div>
+        <div><label class="page-label" for="fProfile">LinkedIn or profile link</label><input class="page-input" id="fProfile" type="url" placeholder="https://www.linkedin.com/in/your-name" maxlength="300"></div>
+      </div>
+      <label class="page-label" for="fHeadline">One line about you (optional)</label>
+      <input class="page-input" id="fHeadline" maxlength="120" placeholder="Data analyst, MBA student, ops manager at a D2C brand">
+      <label class="page-label" for="fTitle">Dataset idea in one line</label>
+      <input class="page-input" id="fTitle" maxlength="120" required placeholder="Hospital pharmacy stock and expiry in a tier 2 city">
+      <div class="cr-grid2">
+        <div><label class="page-label" for="fDomain">Domain</label>
+          <select class="page-input" id="fDomain"><option>Retail and e-commerce</option><option>Finance and banking</option><option>Healthcare</option><option>Logistics and supply chain</option><option>Education</option><option>HR and people</option><option>Marketing and product</option><option>Manufacturing</option><option>Food and hospitality</option><option>Government and public data</option><option>Other</option></select></div>
+        <div><label class="page-label">Best tools for it</label>
+          <div class="cr-tools" id="fTools"><label><input type="checkbox" value="SQL"> SQL</label><label><input type="checkbox" value="Python"> Python</label><label><input type="checkbox" value="Excel"> Excel</label><label><input type="checkbox" value="Power BI"> Power BI</label><label><input type="checkbox" value="Machine Learning"> Machine learning</label></div></div>
+      </div>
+      <label class="page-label" for="fDesc">Describe it: the business, the question it answers, the columns and what makes it messy</label>
+      <textarea class="page-textarea" id="fDesc" maxlength="4000" required placeholder="A pharmacy chain in Indore loses money on expired stock. Columns: batch, medicine, expiry date, quantity, purchase price... Mess: expiry typed in 3 date styles, duplicate batches..."></textarea>
+      <label class="page-label">What are you sharing?</label>
+      <div class="cr-radio" id="fKind">
+        <label><input type="radio" name="kind" value="idea_only" checked> Just the idea</label>
+        <label><input type="radio" name="kind" value="synthetic"> Synthetic data I made myself</label>
+        <label><input type="radio" name="kind" value="public"> Data under an open licence (tell us the source)</label>
+      </div>
+      <div id="fFileWrap" hidden>
+        <label class="page-label" for="fSource">Source and licence, if any</label>
+        <input class="page-input" id="fSource" maxlength="300" placeholder="Made in Python with Faker, or: data.gov.in, Open Government Data Licence">
+        <label class="page-label" for="fFile">Sample file (CSV, Excel, JSON or ZIP, up to 10 MB)</label>
+        <input class="page-input" id="fFile" type="file" accept=".csv,.xlsx,.xls,.json,.zip">
+      </div>
+      <label class="page-label">Pick your card colour (your profile card and certificate)</label>
+      <div class="cr-swatches" id="fColor">
+        <label class="cr-sw cc-classic" title="Classic"><input type="radio" name="color" value="classic" checked></label>
+        <label class="cr-sw cc-sand" title="Sand"><input type="radio" name="color" value="sand"></label>
+        <label class="cr-sw cc-mint" title="Mint"><input type="radio" name="color" value="mint"></label>
+        <label class="cr-sw cc-sky" title="Sky"><input type="radio" name="color" value="sky"></label>
+        <label class="cr-sw cc-rose" title="Rose"><input type="radio" name="color" value="rose"></label>
+        <label class="cr-sw cc-lilac" title="Lilac"><input type="radio" name="color" value="lilac"></label>
+        <label class="cr-sw cc-ink" title="Ink"><input type="radio" name="color" value="ink"></label>
+      </div>
+      <label class="cr-check"><input type="checkbox" id="fRights"> <span>This idea and any file I share are my own or openly licensed, contain no personal or confidential information, and KOJOH may build on them and publish the result on KOJOH and Kaggle under CC BY 4.0 with credit to me.</span></label>
+      <button type="submit" class="page-submit">Submit idea</button>
+      <div class="page-note" id="crNote" hidden></div>
+    </form>
+  </div>
+
+  <div class="page-card" id="mine" hidden>
+    <h2>Your submissions</h2>
+    <div id="mineBody" style="margin-top:0.6rem"></div>
+  </div>
+
+  <div class="page-card">
+    <h2>Questions</h2>
+    <details class="pj-faq"><summary>Do I need to upload a dataset?</summary><p>No. A clear idea is enough. A sample file helps, but we build the full project either way.</p></details>
+    <details class="pj-faq"><summary>What data can I share?</summary><p>Only synthetic data you made yourself or data under an open licence. No personal information, no company exports and nothing you do not have the right to share.</p></details>
+    <details class="pj-faq"><summary>Is every idea published?</summary><p>No. We pick the strongest ideas each month and build them into free projects. You can see the status of yours on this page.</p></details>
+    <details class="pj-faq"><summary>Does it cost anything?</summary><p>No. Creator projects are free for you and free for learners.</p></details>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="supabase-config.js"></script>
+<script src="config.js"></script>
+<script>
+(function () {
+  var LIVE = !!(window.SUPABASE_URL && window.SUPABASE_ANON_KEY && window.supabase);
+  var SUPA = LIVE ? window.kojohSupa() : null;
+  var esc = window.kojohEsc || function (s) { return String(s == null ? '' : s).replace(/[<>&"]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]; }); };
+  var noteEl = document.getElementById('crNote');
+  function note(msg, kind, html) { noteEl.hidden = false; noteEl.className = 'page-note' + (kind ? ' ' + kind : ''); if (html) noteEl.innerHTML = msg; else noteEl.textContent = msg; }
+  var STATUS = { submitted: 'Received', selected: 'Selected', building: 'Being built', live: 'Live', declined: 'Not picked this time' };
+  function initials(n) { return String(n || '?').split(/\s+/).slice(0, 2).map(function (x) { return x.charAt(0).toUpperCase(); }).join(''); }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+
+  async function loadWall() {
+    if (!LIVE) return;
+    var r = await Promise.all([
+      SUPA.from('creators').select('id, slug, name, headline, profile_url, avatar_url, card_color, created_at').eq('is_featured', true).order('created_at'),
+      SUPA.from('datasets').select('slug, title, creator_id').not('creator_id', 'is', null).eq('is_published', true),
+      SUPA.rpc('creator_stats')
+    ]);
+    if (r[0].error || !r[0].data || !r[0].data.length) return;
+    var byC = {}; (r[1].data || []).forEach(function (d) { (byC[d.creator_id] = byC[d.creator_id] || []).push(d); });
+    var st = {}; (r[2].data || []).forEach(function (s) { st[s.creator_id] = s; });
+    document.getElementById('crWall').innerHTML = r[0].data.map(function (c) {
+      var ds = byC[c.id] || [], s = st[c.id] || { learners: 0 }, url = safeUrl(c.profile_url);
+      var av = c.avatar_url ? '<img src="' + esc(c.avatar_url) + '" alt="">' : esc(initials(c.name));
+      return '<div class="cr-card cc-' + esc(c.card_color || 'classic') + '" id="c-' + esc(c.slug) + '"><div class="av">' + av + '</div>'
+        + '<h3>' + esc(c.name) + '</h3>' + (c.headline ? '<p class="hl">' + esc(c.headline) + '</p>' : '')
+        + (ds.length ? '<p class="pj">' + ds.map(function (d) { return '<a href="/projects/' + esc(d.slug) + '">' + esc(d.title.split(':')[0]) + '</a>'; }).join(', ') + '</p>' : '<p class="pj">Project coming soon</p>')
+        + '<div class="meta"><span>' + (s.learners >= 25 ? s.learners.toLocaleString('en-IN') + ' learners' : (ds.length ? 'New project' : '')) + '</span>'
+        + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener nofollow">Profile</a>' : '') + '</div></div>';
+    }).join('');
+  }
+
+  async function loadMine(uid) {
+    var r = await SUPA.from('creator_submissions').select('idea_title, status, created_at, dataset_id, datasets(slug)').eq('user_id', uid).order('created_at', { ascending: false }).limit(20);
+    if (r.error || !r.data || !r.data.length) return;
+    document.getElementById('mine').hidden = false;
+    document.getElementById('mineBody').innerHTML = r.data.map(function (x) {
+      var link = x.status === 'live' && x.datasets ? ' <a href="/projects/' + esc(x.datasets.slug) + '">Open project</a>' : '';
+      return '<div style="padding:0.7rem 0;border-bottom:1px solid var(--line);display:flex;gap:0.8rem;align-items:center;justify-content:space-between">'
+        + '<span><b>' + esc(x.idea_title) + '</b><br><small style="color:var(--muted)">' + new Date(x.created_at).toLocaleDateString('en-IN') + '</small></span>'
+        + '<span><span class="cr-st ' + (x.status === 'live' ? 'live' : '') + '">' + esc(STATUS[x.status] || x.status) + '</span>' + link + '</span></div>';
+    }).join('');
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=kind]'), function (r) {
+    r.addEventListener('change', function () { document.getElementById('fFileWrap').hidden = document.querySelector('input[name=kind]:checked').value === 'idea_only'; });
+  });
+
+  document.getElementById('crForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var name = v('fName'), profile = v('fProfile'), title = v('fTitle'), desc = v('fDesc');
+    var kind = document.querySelector('input[name=kind]:checked').value;
+    var color = document.querySelector('input[name=color]:checked').value;
+    var tools = Array.prototype.map.call(document.querySelectorAll('#fTools input:checked'), function (x) { return x.value; });
+    var file = document.getElementById('fFile').files[0];
+    if (name.length < 2) return note('Add your name.', 'error');
+    if (profile && !/^https?:\/\//i.test(profile)) return note('The profile link should start with https://', 'error');
+    if (title.length < 4) return note('Give your idea a one line title.', 'error');
+    if (desc.length < 30) return note('Tell us a bit more: the business, the question and the columns.', 'error');
+    if (!document.getElementById('fRights').checked) return note('Please tick the box about rights and personal data.', 'error');
+    if (kind !== 'idea_only' && file && file.size > 10485760) return note('That file is over 10 MB. Share a smaller sample.', 'error');
+    if (!LIVE) return note("We couldn't connect right now. Check your internet and refresh the page.", 'error');
+    var s = await SUPA.auth.getSession();
+    if (!s.data.session) { try { sessionStorage.setItem('kojoh_after_auth', '/creators#submit'); } catch (x) {} return note('Please <a href="/auth">log in</a> first, so we can credit you and send your certificate.', 'error', true); }
+    var uid = s.data.session.user.id, btn = this.querySelector('.page-submit');
+    btn.disabled = true; btn.textContent = 'Sending';
+    var path = null, fname = null;
+    if (kind !== 'idea_only' && file) {
+      fname = file.name; path = uid + '/' + Date.now() + '-' + file.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(-80);
+      var up = await SUPA.storage.from('creator-uploads').upload(path, file, { upsert: false });
+      if (up.error) { btn.disabled = false; btn.textContent = 'Submit idea'; return note('The file could not be uploaded: ' + up.error.message, 'error'); }
+    }
+    var res = await SUPA.from('creator_submissions').insert({
+      user_id: uid, name: name, email: s.data.session.user.email || null, profile_url: profile || null, headline: v('fHeadline') || null,
+      idea_title: title, domain: v('fDomain'), tools: tools, description: desc, data_kind: kind, source_note: v('fSource') || null,
+      file_path: path, file_name: fname, rights_ok: true, card_color: color
+    });
+    btn.disabled = false; btn.textContent = 'Submit idea';
+    if (res.error) return note((window.kojohFriendly || String)(res.error.message), 'error');
+    this.reset(); document.getElementById('fFileWrap').hidden = true;
+    note('Thanks! Your idea is in. We review new ideas every month and you can follow the status below.', 'ok');
+    loadMine(uid);
+  });
+
+  async function init() {
+    loadWall();
+    if (!LIVE) return;
+    var s = await SUPA.auth.getSession();
+    if (s.data.session) {
+      loadMine(s.data.session.user.id);
+      var meta = s.data.session.user.user_metadata || {};
+      if (!document.getElementById('fName').value && (meta.full_name || meta.name)) document.getElementById('fName').value = meta.full_name || meta.name;
+    }
+  }
+  (window.kReady || function (f) { f(); })(init);
+})();
+</script>
+</body>
+</html>

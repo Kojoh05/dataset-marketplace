@@ -167,13 +167,13 @@
   }
   var lv = { beginner: 'Beginner', intermediate: 'Intermediate', hard: 'Hard' };
   host.innerHTML = rows.map(function (c) {
-    var title = c.level === 'project' ? (c.role_title || c.role) : (c.role_title || c.role) + ' Practice, ' + (lv[c.level] || c.level);
+    var title = (c.level === 'project' || c.level === 'creator') ? (c.role_title || c.role) : (c.role_title || c.role) + ' Practice, ' + (lv[c.level] || c.level);
     var url = '/certificate?id=' + encodeURIComponent(c.code);
     var d = new Date(c.issued_at);
-    var li = 'https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=' + encodeURIComponent(c.level === 'project' ? 'KOJOH Portfolio Project: ' + title : 'KOJOH Practice: ' + title)
+    var li = 'https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=' + encodeURIComponent(c.level === 'creator' ? 'KOJOH Creator: ' + title : c.level === 'project' ? 'KOJOH Portfolio Project: ' + title : 'KOJOH Practice: ' + title)
       + '&organizationName=KOJOH&issueYear=' + d.getFullYear() + '&issueMonth=' + (d.getMonth() + 1) + '&certUrl=' + encodeURIComponent('https://www.kojohhi.com' + url) + '&certId=' + c.code;
     return '<div class="cert-item"><a class="cert-thumb" href="' + url + '" aria-label="Open certificate"><iframe src="' + url + '&embed=1" loading="lazy" tabindex="-1" title="Certificate preview"></iframe></a>'
-      + '<div class="cert-body"><b>' + esc(title) + '</b><span>' + (c.level === 'project' ? 'Portfolio project' : 'Practice') + ' &middot; issued ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ' &middot; ID ' + esc(c.code) + '</span>'
+      + '<div class="cert-body"><b>' + esc(title) + '</b><span>' + (c.level === 'creator' ? 'Creator' : c.level === 'project' ? 'Portfolio project' : 'Practice') + ' &middot; issued ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ' &middot; ID ' + esc(c.code) + '</span>'
       + '<div class="cert-actions"><a class="k-btn" href="' + url + '">View</a><a class="k-btn k-btn-brand" href="' + url + '&print=1" target="_blank" rel="noopener">Download PDF</a>'
       + '<a class="k-btn" href="' + li + '" target="_blank" rel="noopener">Add to LinkedIn</a></div></div></div>';
   }).join('');
