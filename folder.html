@@ -58,7 +58,7 @@
     root.innerHTML = '<div class="empty-state"><div class="empty-state-icon">' + icon + '</div><h3>' + esc(title) + '</h3><p>' + body + '</p></div>';
   }
 
-  function buildHero(count){
+  function buildHero(count, label){
     var COLS = 6, W = 800, X0 = 4, SLOT = (W - X0 * 2) / COLS;
     var heights = [26, 44, 34, 58, 40, 50];
     var s = '<svg class="k-hero-svg" viewBox="0 0 800 96" preserveAspectRatio="none" role="img" aria-label="Decorative animation of stacked project folders">';
@@ -78,7 +78,7 @@
     s += '</g></svg>';
     return '<div class="k-hero">' + s +
            '<div class="k-hero-sweep"></div>' +
-           '<div class="k-hero-foot"><span class="k-hero-live"><span class="k-hero-livedot"></span>Job track</span>' +
+           '<div class="k-hero-foot"><span class="k-hero-live"><span class="k-hero-livedot"></span>' + (label || 'Job track') + '</span>' +
            '<span>' + count + (count === 1 ? ' project' : ' projects') + ' inside</span></div></div>';
   }
 
@@ -130,7 +130,7 @@
     html += '<p>' + esc(folder.description || '') + '</p></div>';
 
     if (CREATORS_DATA) html += '<div class="k-creator-cta"><p><b>Work in an industry and know a dataset students should practise on?</b> Share the idea, our data team builds it to the KOJOH data standard, and the project goes live free with your name on it.</p><a href="/creators">Become a creator</a></div>';
-    html += buildHero(rows.length);
+    html += buildHero(rows.length, CREATORS_DATA ? 'Creators data' : '');
 
     if (!rows.length && CREATORS_DATA) {
       html += '<div class="empty-state"><div class="empty-state-icon">' + kIcon('folder') + '</div><h3>The first creator projects are being built</h3>'

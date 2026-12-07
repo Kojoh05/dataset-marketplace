@@ -355,3 +355,9 @@ Phases: Phase 1, Excel and Power Query: Clean the Exports | Phase 2, SQL: Where 
 
 ## KOJOH Creators
 - [KOJOH Creators](https://www.kojohhi.com/creators): anyone can suggest a dataset idea or share synthetic or openly licensed sample data. KOJOH picks the best ideas each month, builds them into free projects on KOJOH and Kaggle credited to the creator, and issues a verifiable creator certificate.
+
+## Where Are Our Complaints Coming From? Ozora Home Appliances Support Tickets (Free)
+URL: https://www.kojohhi.com/projects/ozora-support-tickets-free
+Folder: Creators Data | Level: intermediate | Price: free | Tools: SQL, Excel, Power BI, Python
+Idea by Yash Chauhan (KOJOH Creators). Data built and checked by the KOJOH data team.
+In short: two years of helpdesk tickets from a fictional Indian appliance brand. Clean the export and find which products, couriers, agents and seasons drive complaints, refunds and low CSAT.
