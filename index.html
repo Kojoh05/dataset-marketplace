@@ -162,6 +162,15 @@
   <p class="page-sub" id="foldersSub">Each folder is a job track. Open one to see what's inside.</p>
 
   <div class="folder-grid" id="jobFolders">
+    <a class="folder f-creators" href="/folder?slug=creators-data" data-folder="creators-data">
+      <div class="folder-tab"><span class="folder-count">New &middot; free</span></div>
+      <div class="folder-body">
+        <div class="k-ticker" role="marquee" aria-label="Learn from people with real industry experience"><div class="k-ticker-track"><span>Learn from people with real industry experience</span><span>Dataset ideas from working analysts, managers and founders</span><span>Built to the KOJOH data standard</span><span>Free projects, credited to their creators</span><span aria-hidden="true">Learn from people with real industry experience</span><span aria-hidden="true">Dataset ideas from working analysts, managers and founders</span><span aria-hidden="true">Built to the KOJOH data standard</span><span aria-hidden="true">Free projects, credited to their creators</span></div></div>
+        <span class="folder-title">Creators data</span>
+        <p class="folder-desc">Projects built from dataset ideas by people who work in the industry, checked by the KOJOH data team. Free to practise.</p>
+        <span class="folder-link">View datasets &rarr;</span>
+      </div>
+    </a>
     <a class="folder f-analyst" href="/folder?slug=data-analyst" data-folder="data-analyst">
       <div class="folder-tab"><span class="folder-count">4 datasets</span></div>
       <div class="folder-body">
@@ -407,6 +416,7 @@
       var el = card.querySelector('.folder-count');
       if (!el) return;
       var n = bySlug[slug];
+      if (!n && slug === 'creators-data') { el.textContent = 'First projects coming'; return; }
       if (!n) {
         el.textContent = 'Coming soon';
         card.classList.add('is-soon');

@@ -122,13 +122,23 @@
     if (dRes.error) { empty(kIcon('alert'), 'Could not load datasets', esc((window.kojohFriendly || String)(dRes.error.message))); return; }
     var rows = dRes.data || [];
 
+    var CREATORS_DATA = folder.slug === 'creators-data';
     var html = '';
+    if (CREATORS_DATA) html += '<div class="k-ticker k-ticker-band" role="marquee" aria-label="Learn from people with real industry experience"><div class="k-ticker-track"><span>Learn from people with real industry experience</span><span>Dataset ideas from working analysts, managers and founders</span><span>Built to the KOJOH data standard</span><span>Free projects, credited to their creators</span><span aria-hidden="true">Learn from people with real industry experience</span><span aria-hidden="true">Dataset ideas from working analysts, managers and founders</span><span aria-hidden="true">Built to the KOJOH data standard</span><span aria-hidden="true">Free projects, credited to their creators</span></div></div>';
     html += '<nav class="k-crumbs" aria-label="Breadcrumb"><a href="/#categories">All folders</a><span aria-hidden="true">/</span><span>' + esc(folder.title) + '</span></nav>';
     html += '<div class="page-lead"><h1>' + esc(folder.title) + '</h1>';
     html += '<p>' + esc(folder.description || '') + '</p></div>';
 
+    if (CREATORS_DATA) html += '<div class="k-creator-cta"><p><b>Work in an industry and know a dataset students should practise on?</b> Share the idea, our data team builds it to the KOJOH data standard, and the project goes live free with your name on it.</p><a href="/creators">Become a creator</a></div>';
     html += buildHero(rows.length);
 
+    if (!rows.length && CREATORS_DATA) {
+      html += '<div class="empty-state"><div class="empty-state-icon">' + kIcon('folder') + '</div><h3>The first creator projects are being built</h3>'
+           +  '<p>Ideas from working analysts and managers are with our data team right now. Meet the creators while you wait.</p>'
+           +  '<div class="k-btnrow" style="justify-content:center;"><a class="k-btn k-btn-brand" href="/creators#wall">Meet the creators</a><a class="k-btn" href="/#categories">Other folders</a></div></div>';
+      root.innerHTML = html;
+      return;
+    }
     if (!rows.length) {
       html += '<div class="empty-state"><div class="empty-state-icon">' + kIcon('folder') + '</div>'
            +  '<h3>Nothing in here yet</h3><p>This track is still being built. Tell us the problem you want to practise on and it moves up the list.</p>'
@@ -171,6 +181,7 @@
       var g = '<div class="k-dsgrid">';
       list.forEach(function(d){ g += window.kojohDsCard(d, { owned: OWNED[d.id], shelf: SHELF[d.id], reveal: true }); });
       document.getElementById('fdGrid').innerHTML = g + '</div>';
+      if (CREATORS_DATA) bylines(list);
       observeReveal();
     }
     Array.prototype.forEach.call(root.querySelectorAll('.k-fchip'), function(b){
@@ -185,6 +196,20 @@
     });
     document.getElementById('fdSort').addEventListener('change', function(){ state.sort = this.value; draw(); });
     draw();
+  }
+
+  // Creators Data: "Idea by <creator>" on each project card
+  var CREATOR_CACHE = null;
+  async function bylines(list){
+    var ids = list.map(function(d){ return d.creator_id; }).filter(Boolean);
+    if (!ids.length) return;
+    if (!CREATOR_CACHE) { var r = await SUPA.from('creators').select('id, name, headline'); CREATOR_CACHE = {}; ((r && r.data) || []).forEach(function(c){ CREATOR_CACHE[c.id] = c; }); }
+    list.forEach(function(d){
+      var c = d.creator_id && CREATOR_CACHE[d.creator_id]; if (!c) return;
+      var a = document.querySelector('#fdGrid [data-ds="' + d.id + '"]'); if (!a) return;
+      var h = a.querySelector('.k-dscard-title'); if (!h || a.querySelector('.k-byline')) return;
+      h.insertAdjacentHTML('afterend', '<div class="k-byline">Idea by <b>' + esc(c.name) + '</b>' + (c.headline ? ', ' + esc(c.headline) : '') + '</div>');
+    });
   }
 
   function chip(key, label, n, on){
