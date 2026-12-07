@@ -113,6 +113,7 @@ html.cert-embed .cert{border-radius:0; box-shadow:none;}
   if (r.error || !r.data) return fail('There is no issued certificate with ID ' + code + '.');
   var c = r.data, isCreator = c.level === 'creator', isProject = c.level === 'project' || isCreator, lvName = { beginner: 'Beginner', intermediate: 'Intermediate', hard: 'Hard', project: 'Portfolio project', creator: 'Creator' }[c.level] || c.level;
   var theme = /^(sand|mint|sky|rose|lilac|ink)$/.test(c.theme || '') ? c.theme : 'classic', custom = /^(#[0-9a-f]{6})\|(#[0-9a-f]{6})$/i.exec(c.theme || ''), cStyle = '', darkBg = theme === 'ink';
+  if (isCreator) { theme = 'classic'; custom = null; darkBg = false; }   // creator certificates: always white, with gold boxes
   if (custom) {
     var lum = function (h) { return [1, 3, 5].reduce(function (a, i, k) { var v = parseInt(h.substr(i, 2), 16) / 255; v = v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + v * [0.2126, 0.7152, 0.0722][k]; }, 0); };
     darkBg = lum(custom[1]) < 0.3; theme = 'custom';
