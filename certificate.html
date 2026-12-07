@@ -53,6 +53,16 @@
 .cert.th-custom .c-line{background:var(--cfg)}
 .cert.th-custom .c-line, .cert.th-custom .c-cell .v, .cert.th-custom .c-sig{border-color:var(--cfg)}
 .cert.th-custom .c-tools, .cert.th-custom .c-id{color:var(--cfg); opacity:0.75}
+.cert.lv-creator .px{box-shadow:inset 0 0 0 0.12cqw rgba(255,255,255,0.18)}
+.c-gold-frame{position:absolute; inset:1.4cqw; border:0.4cqw solid transparent; border-image:linear-gradient(135deg,#8A6A12,#F1D27A 25%,#B8901E 50%,#FFF3C4 70%,#8A6A12) 1; pointer-events:none; z-index:0}
+.c-gold-frame::after{content:''; position:absolute; inset:0.7cqw; border:0.12cqw solid #D4AF37; opacity:0.7}
+.c-badge{display:inline-block; margin-top:1.3cqw; padding:0.65cqw 2.2cqw; background:linear-gradient(135deg,#8A6A12,#D4AF37 38%,#F7E7B0 52%,#B8901E 75%,#8A6A12); color:#2A1E00; font-weight:800; font-size:1.25cqw; letter-spacing:0.55cqw; padding-left:2.75cqw; border-radius:0.35cqw; box-shadow:0 0.2cqw 0.6cqw rgba(0,0,0,0.25)}
+.cert.lv-creator .c-pre{margin-top:2.2cqw}
+.cert.lv-creator .c-line{background:linear-gradient(90deg,#8A6A12,#F1D27A,#8A6A12) !important; height:0.25cqw; border:0}
+.cert.lv-creator .c-cell .v, .cert.lv-creator .c-sig{border-bottom-color:#D4AF37 !important}
+.c-seal{position:absolute; right:7.5cqw; top:8.5cqw; width:9cqw; height:9cqw; border-radius:50%; z-index:1; display:flex; align-items:center; justify-content:center; text-align:center;
+  background:radial-gradient(circle at 35% 30%,#FFF3C4,#D4AF37 45%,#8A6A12); color:#2A1E00; font-weight:800; font-size:1.05cqw; letter-spacing:0.12cqw; line-height:1.25; box-shadow:0 0.3cqw 0.9cqw rgba(0,0,0,0.3)}
+.c-seal::before{content:''; position:absolute; inset:0.6cqw; border-radius:50%; border:0.15cqw dashed rgba(42,30,0,0.55)}
 html.cert-embed, html.cert-embed body{background:transparent !important; margin:0 !important; padding:0 !important; overflow:hidden;}
 html.cert-embed .ksb-rail, html.cert-embed .ksb-edge, html.cert-embed .ksb-overlay, html.cert-embed .ksb-mobile-trigger, html.cert-embed .page-header,
 html.cert-embed .cert-tools, html.cert-embed .cert-note, html.cert-embed .k-legal-foot, html.cert-embed footer{display:none !important;}
@@ -82,10 +92,17 @@ html.cert-embed .cert{border-radius:0; box-shadow:none;}
   var TR = [[0,0,L],[1,0,G],[2,0,D],[0,1,P],[1,1,M],[3,1,L],[0,2,G],[0,3,L],[1,3,D],[0,4,G],[2,4,P],[1,5,P],[1,6,P],[2,7,P],[1,8,P]];
   var BL = [[0,0,L],[2,0,G],[0,1,G],[1,1,L],[0,2,D],[1,2,P],[2,3,P],[1,4,P],[0,5,P],[2,5,P],[1,6,P]];
   var BR = [[0,0,G],[1,0,L],[1,1,D],[0,1,G],[2,1,P],[0,2,M],[1,2,P],[2,3,P],[0,4,P],[1,5,P],[0,6,P]];
-  var h = '', S = 3.8, O = 2.5;
-  function put(list, xk, yk) { list.forEach(function (q) { h += '<div class="px" style="' + xk + ':' + (O + q[0] * S) + 'cqw;' + yk + ':' + (O + q[1] * S) + 'cqw;background:' + q[2] + '"></div>'; }); }
-  put(TL, 'left', 'top'); put(TR, 'right', 'top'); put(BL, 'left', 'bottom'); put(BR, 'right', 'bottom');
-  window.KOJOH_PIXELS = h;
+  var S = 3.8, O = 2.5;
+  function build(pal) {
+    var h = '';
+    function put(list, xk, yk) { list.forEach(function (q) { h += '<div class="px" style="' + xk + ':' + (O + q[0] * S) + 'cqw;' + yk + ':' + (O + q[1] * S) + 'cqw;background:' + (pal[q[2]] || q[2]) + '"></div>'; }); }
+    put(TL, 'left', 'top'); put(TR, 'right', 'top'); put(BL, 'left', 'bottom'); put(BR, 'right', 'bottom');
+    return h;
+  }
+  window.KOJOH_PIXELS = build({});
+  // creator certificates: the same pixel corners in gold
+  var GOLD = {}; GOLD[D] = '#8A6A12'; GOLD[M] = '#B8901E'; GOLD[G] = '#D4AF37'; GOLD[L] = '#E9CD6F'; GOLD[P] = '#F7E7B0';
+  window.KOJOH_PIXELS_GOLD = build(GOLD);
 })();
 (async function () {
   var app = document.getElementById('certApp'), esc = window.kojohEsc;
@@ -115,9 +132,9 @@ html.cert-embed .cert{border-radius:0; box-shadow:none;}
   app.innerHTML = '<div class="cert-tools"><button class="k-btn" type="button" id="cCopy">Copy link</button>'
     + '<a class="k-btn" target="_blank" rel="noopener" href="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=' + encodeURIComponent(isCreator ? 'KOJOH Creator: ' + role : isProject ? 'KOJOH Portfolio Project: ' + role : 'KOJOH Practice: ' + role + ', ' + lvName) + '&organizationName=KOJOH&issueYear=' + new Date(c.issued_at).getFullYear() + '&issueMonth=' + (new Date(c.issued_at).getMonth() + 1) + '&certUrl=' + encodeURIComponent(url) + '&certId=' + c.code + '">Add to LinkedIn</a>'
     + '<button class="k-btn k-btn-brand" type="button" onclick="window.print()">Download PDF</button></div>'
-    + '<div class="cert lv-' + esc(c.level) + ' th-' + theme + '" id="cert"' + cStyle + '>' + window.KOJOH_PIXELS
+    + '<div class="cert lv-' + esc(c.level) + ' th-' + theme + '" id="cert"' + cStyle + '>' + (isCreator ? '<div class="c-gold-frame"></div>' + window.KOJOH_PIXELS_GOLD + '<div class="c-seal">KOJOH<br>CREATOR<br>' + new Date(c.issued_at).getFullYear() + '</div>' : window.KOJOH_PIXELS)
     + '<div class="cert-in"><img class="c-logo" src="/assets/cert/kojoh-wordmark-' + (darkBg ? 'light' : 'dark') + '.png" alt="KOJOH">'
-    + '<div class="c-big">CERTIFICATE</div><div class="c-sub">' + (isCreator ? 'OF CONTRIBUTION' : isProject ? 'OF ACHIEVEMENT' : 'OF COMPLETION') + '</div>'
+    + '<div class="c-big">CERTIFICATE</div><div class="c-sub">' + (isCreator ? 'OF CONTRIBUTION' : isProject ? 'OF ACHIEVEMENT' : 'OF COMPLETION') + '</div>' + (isCreator ? '<div class="c-badge">KOJOH CREATOR</div>' : '')
     + '<div class="c-pre">THIS CERTIFICATE IS PRESENTED TO</div><div class="c-name">' + esc(c.name) + '</div><div class="c-line"></div>'
     + '<div class="c-what">' + what + '</div><div class="c-tools" id="cTools">SQL &middot; Python &middot; Excel &middot; Power BI</div></div>'
     + '<div class="c-foot"><div class="c-cell"><div class="v">' + issued + '</div><div class="k">Date</div></div>'
