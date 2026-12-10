@@ -420,6 +420,11 @@ h2.section-title{font-size:1.5rem; margin-bottom:0.375rem;}
 .k-ticker-track{display:inline-flex; gap:2.2rem; padding-right:2.2rem; animation:kTicker 26s linear infinite; font-family:'Space Grotesk',sans-serif; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;}
 .k-ticker-track span::after{content:'\2726'; margin-left:2.2rem; color:#D4AF37;}
 .k-ticker:hover .k-ticker-track{animation-play-state:paused;}
+/* the moving title must never widen its card (phones) */
+.k-ticker{max-width:100%; min-width:0; contain:inline-size;}
+.f-creators .k-ticker{max-width:none; width:auto;}
+.folder, .folder-body{min-width:0; max-width:100%;}
+@media (max-width:640px){ .folder-grid > .folder{align-self:stretch; width:100%;} }
 @keyframes kTicker{from{transform:translateX(0)} to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.k-ticker-track{animation:none}}
 .f-creators .k-ticker{font-size:0.72rem; color:#D4AF37; margin:-0.4rem -1.5rem 0.9rem; padding:0.35rem 0; border-bottom:1px solid #3a3220;}
