@@ -256,6 +256,9 @@
 .ksb-overlay {
   display: none;
 }
+.ksb-mobile-bar {
+  display: none;
+}
 
 /* Mobile off-canvas trigger: an independent fixed button so it's always
    reachable even when the rail itself is collapsed to width 0. Hidden on
@@ -330,6 +333,38 @@ body.ksb-has-rail.ksb-expanded {
   }
   .ksb-mobile-trigger {
     display: flex;
+  }
+  /* Slim top bar behind the trigger while scrolled, so the button never covers a heading. */
+  .ksb-mobile-bar {
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 66px;
+    padding-left: 66px;
+    z-index: 940;
+    background: color-mix(in srgb, var(--bg, #F4F1EA) 92%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line, #E4E0D6);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    color: var(--text, #1C1A1E);
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-size: 1rem;
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--ksb-duration) var(--ksb-ease), opacity var(--ksb-duration) var(--ksb-ease);
+  }
+  body.ksb-scrolled:not(.ksb-tucked) .ksb-mobile-bar {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
   }
   /* On a phone there's no "scroll up a little" muscle memory, so the
      edge handle is how you pull the drawer back. */

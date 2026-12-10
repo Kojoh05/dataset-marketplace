@@ -186,6 +186,7 @@
     window.requestAnimationFrame(function () {
       scrollTicking = false;
       var y = window.scrollY || window.pageYOffset || 0;
+      document.body.classList.toggle('ksb-scrolled', y > 24);
       var dir = y > lastScrollY ? 1 : (y < lastScrollY ? -1 : scrollDir);
 
       if (dir !== scrollDir) {
@@ -268,6 +269,18 @@
     trigger.setAttribute('aria-label', 'Open navigation');
     trigger.innerHTML = '<span></span><span></span><span></span>';
     document.body.appendChild(trigger);
+
+    // Phones: a slim top bar behind the trigger once the page is scrolled,
+    // so the button never sits on top of a heading.
+    var mbar = document.getElementById('ksbMobileBar');
+    if (mbar) mbar.remove();
+    mbar = document.createElement('a');
+    mbar.id = 'ksbMobileBar';
+    mbar.className = 'ksb-mobile-bar';
+    mbar.href = '/';
+    mbar.setAttribute('aria-label', 'KOJOH home');
+    mbar.innerHTML = '<span>KOJOH</span>';
+    document.body.appendChild(mbar);
 
     // Edge handle: only visible once the rail has tucked itself away.
     var edge = document.getElementById('ksbEdge');
