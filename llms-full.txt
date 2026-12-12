@@ -353,6 +353,13 @@ Interview questions it prepares you for: How do you check that a dashboard metri
 
 Phases: Phase 1, Excel and Power Query: Clean the Exports | Phase 2, SQL: Where the Minutes Go | Phase 3a, Dashboard: Store Scorecard | Phase 3b, Dashboard: Control Tower | Phase 4, Documentation
 
+## Expiring Shelves: Pharmacy Stock and Expiry Analysis, Indore
+URL: https://www.kojohhi.com/projects/expiring-shelves-pharmacy-inventory
+Track: Business / Ops | Level: intermediate | Price: Rs 99 | Tools: SQL, Excel, Power BI, Python | Good for: Data Analyst, Business Analyst, Operations Analyst
+Dataset: 104,089 rows, 42 columns | Tasks: 18 plus 3 stretch | Time: about 10 to 15 hours
+
+In short: A year of billing exports, goods received notes, opening stock and the expiry register from six fictional pharmacies in Indore. Medicines expire on the shelf every month and nobody knows why. You clean six messy files, rebuild stock by batch and find which stores, distributors, schemes and habits turn stock into expiry loss.
+
 ## KOJOH Creators
 - [KOJOH Creators](https://www.kojohhi.com/creators): anyone can suggest a dataset idea or share synthetic or openly licensed sample data. KOJOH picks the best ideas each month, builds them into free projects on KOJOH and Kaggle credited to the creator, and issues a verifiable creator certificate.
 
