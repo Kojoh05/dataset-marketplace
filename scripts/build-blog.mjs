@@ -106,7 +106,7 @@ export function postPage(p, all) {
   const data = [
     { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: desc, image: [img], datePublished: p.published_at, dateModified: p.updated_at || p.published_at,
       author: p.author === 'KOJOH team' ? ORG : { '@type': 'Person', name: p.author }, publisher: ORG, mainEntityOfPage: canon, url: canon, wordCount: r.words, inLanguage: 'en',
-      keywords: (p.tags || []).join(', '), ...(pr ? { about: { '@type': 'Dataset', name: pr.title, url: `${SITE}/projects/${pr.slug}` } } : {}) },
+      keywords: (p.tags || []).join(', '), ...(pr ? { about: { '@type': 'CreativeWork', name: pr.title, url: `${SITE}/projects/${pr.slug}` } } : {}) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Blog', item: `${SITE}/blog` },
       { '@type': 'ListItem', position: 2, name: p.title, item: canon }] }
