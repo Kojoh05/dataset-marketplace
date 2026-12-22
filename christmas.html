@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="KOJOH">
 <meta property="og:title" content="KOJOH Christmas sale: every project at half price">
 <meta property="og:description" content="Every paid portfolio project at half price till 31 December. Build a real data project over the holidays.">
-<meta property="og:image" content="https://www.kojohhi.com/og-image.png">
+<meta property="og:image" content="https://www.kojohhi.com/assets/christmas/xmas-hero.webp">
 <link rel="canonical" href="https://www.kojohhi.com/christmas">
 <script src="theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,8 @@
 <link rel="stylesheet" href="kojoh-ui.css">
 <script src="nav.js"></script>
 <style>
-.xm-hero{position:relative;overflow:hidden;border-radius:24px;background:#14532D;color:#fff;padding:2.4rem 2.2rem 2.2rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center}
+.xm-hero{position:relative;overflow:hidden;border-radius:24px;background:#015529;color:#fff;padding:2.4rem 2.2rem 2.2rem;display:grid;grid-template-columns:1.15fr 1fr;gap:1.5rem;align-items:center}
+.xm-art-hero{position:relative;width:100%;max-width:440px;height:auto;justify-self:end;display:block}
 .xm-hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,5vw,3.1rem);line-height:1.05;margin:.4rem 0 .8rem;color:#fff}
 .xm-kicker{font-family:'Space Mono',ui-monospace,monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#F3B63A}
 .xm-hero p{margin:0;max-width:34rem;line-height:1.6;color:#E7F5EC}
@@ -34,7 +35,6 @@
 .xm-clock div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:.55rem .8rem;min-width:4.2rem;text-align:center}
 .xm-clock b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.6rem;line-height:1.1}
 .xm-clock span{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
-.xm-tree{width:150px;height:auto;image-rendering:pixelated}
 .xm-snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.2px,transparent 1.4px),radial-gradient(#fff 1px,transparent 1.2px);background-size:46px 46px,29px 29px;background-position:0 0,13px 19px;opacity:.16}
 .xm-ended{background:#3a3a3a}
 .xm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1.1rem;margin-top:1.4rem}
@@ -53,7 +53,7 @@
 .xm-filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.6rem}
 .xm-filters button{font:inherit;font-size:.85rem;padding:.4rem .85rem;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--text);cursor:pointer}
 .xm-filters button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
-@media (max-width:640px){.xm-hero{grid-template-columns:1fr;padding:1.8rem 1.3rem}.xm-tree{display:none}}
+@media (max-width:820px){.xm-hero{grid-template-columns:1fr;padding:1.8rem 1.3rem}.xm-art-hero{justify-self:center;max-width:340px}}
 </style>
 <link rel="stylesheet" href="/projects.css">
 </head>
@@ -70,15 +70,7 @@
       <p id="xmLead">Spend the holidays building one real project for your portfolio. Every paid KOJOH project is 50% off till 31 December, 11:59 pm. No code needed, the lower price is already applied at checkout.</p>
       <div class="xm-clock" id="xmClock" aria-live="off"></div>
     </div>
-    <svg class="xm-tree" viewBox="0 0 13 15" shape-rendering="crispEdges" aria-hidden="true">
-      <rect x="6" y="0" width="1" height="1" fill="#F3B63A"/><rect x="5" y="1" width="3" height="1" fill="#F3B63A"/><rect x="6" y="2" width="1" height="1" fill="#F3B63A"/>
-      <rect x="5" y="3" width="3" height="1" fill="#4ADE80"/><rect x="4" y="4" width="5" height="1" fill="#22C55E"/><rect x="3" y="5" width="7" height="1" fill="#4ADE80"/>
-      <rect x="4" y="6" width="5" height="1" fill="#22C55E"/><rect x="3" y="7" width="7" height="1" fill="#4ADE80"/><rect x="2" y="8" width="9" height="1" fill="#22C55E"/>
-      <rect x="3" y="9" width="7" height="1" fill="#4ADE80"/><rect x="1" y="10" width="11" height="1" fill="#22C55E"/><rect x="0" y="11" width="13" height="1" fill="#4ADE80"/>
-      <rect x="6" y="4" width="1" height="1" fill="#EF4444"/><rect x="4" y="7" width="1" height="1" fill="#F3B63A"/><rect x="8" y="7" width="1" height="1" fill="#EF4444"/>
-      <rect x="3" y="10" width="1" height="1" fill="#EF4444"/><rect x="9" y="10" width="1" height="1" fill="#F3B63A"/><rect x="6" y="9" width="1" height="1" fill="#F3B63A"/>
-      <rect x="5" y="12" width="3" height="3" fill="#A16207"/>
-    </svg>
+    <img class="xm-art-hero" src="/assets/christmas/xmas-hero.webp" width="755" height="660" alt="A data analyst in a Santa hat working on a laptop next to a Christmas tree and a 50% off gift">
   </section>
 
   <div class="xm-filters" id="xmFilters" role="group" aria-label="Filter projects"></div>
