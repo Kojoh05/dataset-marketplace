@@ -38,6 +38,30 @@ function clearFace(){
   if(faceLayer) faceLayer.innerHTML = '';
 }
 
+
+// Christmas 2026: a Santa hat on the K while the sale runs (ends 31 Dec, 11:59 pm IST).
+const HAT_ON = Date.now() <= Date.parse('2026-12-31T23:59:59+05:30');
+const HAT_SVG = '<svg viewBox="0 0 120 96" aria-hidden="true">'
+  + '<path d="M14 74 Q 34 14 84 12 Q 104 12 108 34 Q 92 26 80 34 Q 88 54 92 74 Z" fill="#D62828" stroke="#1C1A1E" stroke-width="4" stroke-linejoin="round"/>'
+  + '<path d="M40 30 Q 52 22 66 22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>'
+  + '<rect x="6" y="66" width="94" height="22" rx="11" fill="#fff" stroke="#1C1A1E" stroke-width="4"/>'
+  + '<circle cx="108" cy="36" r="11" fill="#fff" stroke="#1C1A1E" stroke-width="4"/></svg>';
+function addHat(){
+  if(!HAT_ON || !target || !faceLayer) return;
+  const k = target.querySelector('.char');
+  if(!k || k.textContent !== 'K') return;
+  const w = k.offsetWidth, h = k.offsetHeight;
+  const hat = document.createElement('div');
+  hat.className = 'santa-hat';
+  const hw = w * 1.25;
+  hat.style.width = hw + 'px';
+  hat.style.left = (k.offsetLeft - w * 0.2) + 'px';
+  hat.style.top = (k.offsetTop + h * 0.26 - hw * 0.62) + 'px';
+  hat.innerHTML = HAT_SVG;
+  faceLayer.appendChild(hat);
+  requestAnimationFrame(() => hat.classList.add('show'));
+}
+
 function buildFace(){
   if(!target || !faceLayer) return;
   clearFace();
@@ -67,6 +91,8 @@ function buildFace(){
     faceLayer.appendChild(pupil);
     requestAnimationFrame(() => pupil.classList.add('show'));
   });
+
+  addHat();
 
   // mouth: bold rounded smile, sits right under the letters
   const wordLeft = target.offsetLeft;

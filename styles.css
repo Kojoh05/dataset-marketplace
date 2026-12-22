@@ -665,3 +665,8 @@ html[data-theme="dark"] .nv-next:hover{color:#141317; background:rgba(20,19,23,0
 html[data-theme="dark"] .nv-item-xmas .nv-ico{background:#14532D;}
 html[data-theme="dark"] .nv-stat-xmas{color:#14532D;}
 
+
+/* Christmas 2026: Santa hat on the K of the hero wordmark */
+.santa-hat{position:absolute; pointer-events:none; transform:rotate(-14deg) translateY(-12px); transform-origin:30% 90%; opacity:0; transition:opacity .35s ease, transform .5s cubic-bezier(.2,.9,.3,1.3);}
+.santa-hat.show{opacity:1; transform:rotate(-14deg) translateY(0);}
+.santa-hat svg{display:block; width:100%; height:auto;}
