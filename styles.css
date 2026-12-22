@@ -658,3 +658,10 @@ html[data-theme="dark"] .nv-stat{color:#4A4741; border-left-color:rgba(20,19,23,
 html[data-theme="dark"] .nv-stat-low{color:#B5562A;}
 html[data-theme="dark"] .nv-item:hover{background:rgba(20,19,23,0.06);}
 html[data-theme="dark"] .nv-next:hover{color:#141317; background:rgba(20,19,23,0.08);}
+/* Seasonal sale card in the notch (Christmas 2026) */
+.nv-item-xmas .nv-ico{background:#14532D;}
+.nv-rank-xmas{font-size:0.5625rem; font-weight:700; letter-spacing:0.04em; color:#14532D; background:#F3B63A; border-radius:999px; padding:0.18rem 0.4rem; min-width:auto;}
+.nv-stat-xmas{color:#F3B63A;}
+html[data-theme="dark"] .nv-item-xmas .nv-ico{background:#14532D;}
+html[data-theme="dark"] .nv-stat-xmas{color:#14532D;}
+

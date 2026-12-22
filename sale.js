@@ -97,12 +97,13 @@
     });
   }
 
-  function ensure() { css(); strip(); prices(); }
+  // The strip at the top was dropped: the sale now shows inside the home page notch (index.html).
+  function ensure() { css(); prices(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensure); else ensure();
   try {
     // Soft navigation replaces the body's content, so put the strip and prices back after each swap.
     new MutationObserver(function () {
-      if (!document.getElementById('kSale') || document.querySelector('.pj-price:not([data-sale]), .pj-card-top:not([data-sale])')) ensure();
+      if (document.querySelector('.pj-price:not([data-sale]), .pj-card-top:not([data-sale]), .pj-rel li > span:not([data-sale])')) ensure();
     }).observe(document.body, { childList: true });
   } catch (e) {}
   setInterval(function () {
