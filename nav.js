@@ -474,6 +474,8 @@
   window.kReady(ensureSidebar);
 
   // Floating Instagram and LinkedIn buttons (bottom right).
+  // Seasonal sale strip and sale prices (does nothing outside the sale dates).
+  if (!document.getElementById('kSaleJs')) { var sl = document.createElement('script'); sl.id = 'kSaleJs'; sl.src = '/sale.js'; sl.defer = true; document.head.appendChild(sl); }
   if (!document.getElementById('kSocialJs')) { var sj = document.createElement('script'); sj.id = 'kSocialJs'; sj.src = '/social-float.js'; sj.defer = true; document.head.appendChild(sj); }
 
   // ---------- Legal footer on every page (payment gateways look for these links) ----------
