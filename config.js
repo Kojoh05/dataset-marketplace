@@ -95,6 +95,9 @@ window.kojohEsc = function(s){
 // Both versions are rendered; <html class="k-repeat"> switches which one shows.
 // ---------------------------------------------------------------------------
 window.kojohMrp = function(d){
+  // During a timed sale the normal price is the one shown struck through.
+  var pre = d && d.meta && Number(d.meta.pre_sale_price);
+  if (pre && pre > Number(d.price)) return pre;
   var m = d && d.meta && Number(d.meta.mrp);
   return (m && m > Number(d.price)) ? m : 0;
 };
@@ -119,6 +122,13 @@ window.kojohMoney = function(d){
   if (d.is_free || !Number(d.price)) return 'Free';
   var p = '&#8377;' + Number(d.price).toFixed(0), mrp = window.kojohMrp(d);
   var was = '<s class="k-mrp">&#8377;' + (mrp || Number(d.price)).toFixed(0) + '</s> ';
+  // During a timed sale the struck price is the normal price (green) and the sale price is red.
+  var pre = d.meta && Number(d.meta.pre_sale_price);
+  if (pre && pre > Number(d.price)) {
+    was = '<s class="k-mrp k-sale-old" style="color:#15803D;opacity:1">&#8377;' + pre.toFixed(0) + '</s> ';
+    p = '<span class="k-sale-new" style="color:#DC2626">' + p + '</span>';
+    mrp = pre;
+  }
   return '<span class="k-price"><span class="k-p-offer">' + (mrp ? was : '') + p + '</span>'
     + '<span class="k-p-mem">' + was + '&#8377;' + window.kojohMemberPrice(d).toFixed(0) + '</span></span>';
 };

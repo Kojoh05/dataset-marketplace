@@ -35,7 +35,10 @@
       '@media (max-width:720px){.k-sale{padding-left:3.6rem;font-size:.8125rem;gap:.45rem}.k-sale-tree{display:none}}' +
       '@media print{.k-sale{display:none}}' +
       '.k-sale-tag{display:inline-block;margin-left:.4rem;font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;background:#14532D;color:#fff;vertical-align:middle}' +
-      '.k-sale-was{opacity:.55;font-weight:500;margin-right:.15rem}';
+      '.k-sale-was{font-weight:500;margin-right:.15rem}' +
+      '.k-sale-old,.pj-price s.k-sale-old{color:#15803D !important;opacity:1 !important}' +
+      '.k-sale-new{color:#DC2626 !important}' +
+      'html[data-theme="dark"] .k-sale-old{color:#4ADE80 !important}html[data-theme="dark"] .k-sale-new{color:#F87171 !important}';
     (document.head || document.documentElement).appendChild(st);
   }
 
@@ -81,18 +84,17 @@
       var s = el.querySelector('s'), mrp = s ? num(s.textContent) : 0;
       var offer = num(s ? el.textContent.replace(s.textContent, '') : el.textContent);
       if (!offer) return;
-      var now = half(offer), was = mrp || offer;
-      el.innerHTML = '<s>' + money(was) + '</s> ' + money(now);
+      var now = half(offer), was = offer;
+      el.innerHTML = '<s class="k-sale-old">' + money(was) + '</s> <span class="k-sale-new">' + money(now) + '</span>';
       var off = el.parentNode && el.parentNode.querySelector('.pj-off');
-      var pct = Math.round(100 * (was - now) / was);
-      if (off) off.textContent = pct + '% off';
+      if (off) off.textContent = SALE.pct + '% off';
       if (off && !off.nextElementSibling?.classList.contains('k-sale-tag')) off.insertAdjacentHTML('afterend', '<span class="k-sale-tag">Christmas price</span>');
     });
     document.querySelectorAll('.pj-card-top:not([data-sale]), .pj-rel li > span:not([data-sale])').forEach(function (el) {
       el.setAttribute('data-sale', '1');
       el.innerHTML = el.innerHTML.replace(/(₹|&#8377;)\s?([\d,]+)/, function (all, sym, n) {
         var v = Number(n.replace(/,/g, ''));
-        return v > 0 ? '<s class="k-sale-was">' + money(v) + '</s>' + money(half(v)) : all;
+        return v > 0 ? '<s class="k-sale-was k-sale-old">' + money(v) + '</s> <span class="k-sale-new">' + money(half(v)) + '</span>' : all;
       });
     });
   }
