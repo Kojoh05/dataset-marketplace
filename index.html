@@ -517,11 +517,11 @@
     });
 
     // Seasonal sale card (see sale.js): first, then again after every third dataset.
-    var sale = window.kojohSale || { info: { href: '/christmas', end: Date.parse('2026-12-31T23:59:59+05:30') },
-      active: function(){ var t = Date.now(); return t >= Date.parse('2026-12-22T00:00:00+05:30') && t <= Date.parse('2026-12-31T23:59:59+05:30'); } };
+    var sale = window.kojohSale || { info: { href: '/christmas', end: Date.parse('2027-01-01T23:59:59+05:30') },
+      active: function(){ var t = Date.now(); return t >= Date.parse('2026-12-22T00:00:00+05:30') && t <= Date.parse('2027-01-01T23:59:59+05:30'); } };
     if (sale.active()) {
       var xm = { xmas: true, href: sale.info.href, title: 'Christmas sale: every project at half price',
-        badge: '50% OFF', stat: 'See the sale \u2192', sub: function(){ return 'Ends 31 Dec &#183; ' + saleLeft(sale.info.end) + ' left'; } };
+        badge: '50% OFF', stat: 'See the sale \u2192', sub: function(){ return 'Ends 1 Jan &#183; ' + saleLeft(sale.info.end) + ' left'; } };
       var mixed = [xm];
       items.forEach(function(it, i){ mixed.push(it); if ((i + 1) % 3 === 0 && i < items.length - 1) mixed.push(xm); });
       items = mixed;

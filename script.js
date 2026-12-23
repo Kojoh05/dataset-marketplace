@@ -39,8 +39,8 @@ function clearFace(){
 }
 
 
-// Christmas 2026: a Santa hat on the K while the sale runs (ends 31 Dec, 11:59 pm IST).
-const HAT_ON = Date.now() <= Date.parse('2026-12-31T23:59:59+05:30');
+// Christmas 2026: a Santa hat on the K while the sale runs (ends 1 Jan, 11:59 pm IST).
+const HAT_ON = Date.now() <= Date.parse('2027-01-01T23:59:59+05:30');
 const HAT_SVG = '<svg viewBox="0 0 120 96" aria-hidden="true">'
   + '<path d="M14 74 Q 34 14 84 12 Q 104 12 108 34 Q 92 26 80 34 Q 88 54 92 74 Z" fill="#D62828" stroke="#1C1A1E" stroke-width="4" stroke-linejoin="round"/>'
   + '<path d="M40 30 Q 52 22 66 22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>'

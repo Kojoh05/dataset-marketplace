@@ -1,6 +1,6 @@
-// KOJOH Christmas sale: 50% off every paid project, 22 to 31 December 2026 (IST).
+// KOJOH Christmas sale: 50% off every paid project, 22 December 2026 to 1 January 2027 (IST).
 // The real price cut lives in the database (datasets.price is halved and put back on
-// 1 January by a scheduled job). This file only does the visible parts:
+// 2 January by a scheduled job). This file only does the visible parts:
 //   1. a festive strip at the top of every page with a countdown,
 //   2. the half price on the static project pages, which have their prices written in.
 // After the end time it does nothing, so it can stay in the code.
@@ -8,7 +8,7 @@
   var SALE = {
     id: 'christmas-2026',
     start: Date.parse('2026-12-22T00:00:00+05:30'),
-    end: Date.parse('2026-12-31T23:59:59+05:30'),
+    end: Date.parse('2027-01-01T23:59:59+05:30'),
     pct: 50,
     href: '/christmas'
   };
