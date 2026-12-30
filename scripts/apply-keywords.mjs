@@ -52,6 +52,8 @@ function projectPage(html, kws, primary) {
   // 2. meta keywords + Dataset schema keywords
   html = setMetaKeywords(html, kws);
   html = editLd(html, o => { if (o && o['@type'] === 'Dataset') o.keywords = uniq([...kws, ...(o.keywords || [])]); });
+  // a block written into the page by hand gives way to the one built from Admin
+  html = html.replace(/<!--kw--><section[\s\S]*?<\/section>\n?/, '');
   // 3. visible "people also search for" block
   const block = `<!--kw--><section class="pj-sec"><h2>People also search for this project as</h2><div class="pj-chips">${chips(kws, 'k-chip')}</div></section>\n`;
   const anchor = '<section class="pj-sec"><h2>More projects</h2>';
