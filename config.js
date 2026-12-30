@@ -415,11 +415,19 @@ window.kojohLoadMe = function(){
   var esc = function(s){ return window.kojohEsc ? window.kojohEsc(s) : String(s == null ? '' : s); };
 
   window.kojohArt = function(){ return lsGet() === 'girl' ? 'girl' : 'boy'; };
+  // The January 2027 projects keep their art at a fixed address, so nothing has to be set per project.
+  function withArt(d){
+    if (!d || d.art_boy_url || d.art_girl_url || !d.slug || (d.meta || {}).batch !== '2027-01') return d;
+    var base = '/assets/art/new/' + d.slug;
+    return Object.assign({}, d, { art_boy_url: base + '-boy.webp', art_girl_url: base + '-girl.webp' });
+  }
   window.kojohArtUrl = function(d, who){
+    d = withArt(d);
     who = who || window.kojohArt();
     return (who === 'girl' ? d.art_girl_url : d.art_boy_url) || d.art_boy_url || d.art_girl_url || '';
   };
   window.kojohArtImg = function(d, cls){
+    d = withArt(d);
     if (!d || (!d.art_boy_url && !d.art_girl_url)) return '';
     return '<img class="' + cls + '" data-art data-boy="' + esc(d.art_boy_url || '') + '" data-girl="' + esc(d.art_girl_url || '')
       + '" src="' + esc(window.kojohArtUrl(d)) + '" alt="" loading="lazy">';

@@ -114,7 +114,7 @@
   }
   function cleanTitle(t){ return String(t || '').replace(/\s*\(Free\)\s*$/i, ''); }
   async function load(){
-    var r = await SUPA.from('datasets').select('id, slug, title, short_description, difficulty, preview_rows, locked_preview, folder_id, art_boy_url, art_girl_url, created_at').eq('is_free', true).order('created_at', { ascending:true });
+    var r = await SUPA.from('datasets').select('id, slug, title, short_description, difficulty, preview_rows, locked_preview, folder_id, meta, art_boy_url, art_girl_url, created_at').eq('is_free', true).order('created_at', { ascending:true });
     var rows = (r.data || []);
     if (!rows.length) { grid.innerHTML = '<p class="k-resultmeta">No free projects right now. Check back soon.</p>'; return; }
     var ids = rows.map(function(d){ return d.id; });
