@@ -293,6 +293,7 @@
     STATE.folder = (extra[0] && extra[0].data) || null;
     STATE.shelf = (extra[1] || {})[STATE.ds.id] || null;
     render();
+    if (charged(STATE.ds) && !STATE.lic) step('project');
     mountReviews();
     // Free projects: suggest the next, paid step for the learner's goal.
     if (STATE.ds.is_free && window.kojohRecs) {
@@ -1226,6 +1227,7 @@
 
   // ---------------------------------------------------------------- unlock chain
   function onUnlockClick(){
+    if (charged(STATE.ds)) step('unlock');
     if (!STATE.session) {
       askSignIn('Sign in to continue',
         'Your challenge pack is generated against your account, so you need to be signed in before you unlock this project.');
@@ -1241,6 +1243,7 @@
       ? 'Secure payment by Razorpay: UPI, cards, netbanking and wallets. Your license unlocks the moment the payment goes through. By paying you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/refund" target="_blank" rel="noopener">Refund Policy</a>.'
       : 'Beta pricing. Nothing is charged and no card details are collected while the purchase flow is being tested.';
     document.getElementById('payGo').textContent = charged(ds) ? 'Pay ' + payAmount(ds) + ' and unlock' : (ds.is_free ? 'Unlock for free' : 'Unlock');
+    if (charged(STATE.ds)) step('pay_open');
     openDialog('payModal');
     if (charged(ds)) initCheckout();
     else document.getElementById('payCodeWrap').hidden = true;
@@ -1325,6 +1328,12 @@
     }
   }
 
+  // Visit counts for Admin > Traffic (traffic.js). Never blocks the page.
+  function step(n, tries){
+    if (window.kojohTrack) { try { window.kojohTrack(n); } catch (e) {} }
+    else if ((tries || 0) < 5) setTimeout(function(){ step(n, (tries || 0) + 1); }, 800);
+  }
+
   function goAuth(tab){
     try {
       sessionStorage.setItem('kojoh_after_auth', window.location.pathname + window.location.search);
@@ -1407,6 +1416,8 @@
       return;
     }
 
+    step(charged(STATE.ds) ? 'paid' : 'free_unlock');
+
     // Read the license back. Right after a payment the session can be mid-refresh, so retry a few times.
     var licRes = null, uid = null;
     for (var tryN = 0; tryN < 4; tryN++) {
@@ -1427,7 +1438,6 @@
       return;
     }
     STATE.submission = null;
-
     STATE.lic = licRes.data;
     if (window.kojohRefreshBuyer) window.kojohRefreshBuyer();
     btn.disabled = false;

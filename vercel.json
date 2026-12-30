@@ -53,6 +53,15 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/admin/sw.js",
+      "headers": [
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/admin"
+        }
+      ]
     }
   ]
 }

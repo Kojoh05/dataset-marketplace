@@ -475,6 +475,7 @@
 
   // Floating Instagram and LinkedIn buttons (bottom right).
   // Seasonal sale strip and sale prices (does nothing outside the sale dates).
+  if (!document.getElementById('kTrafficJs')) { var tj = document.createElement('script'); tj.id = 'kTrafficJs'; tj.src = '/traffic.js'; tj.defer = true; document.head.appendChild(tj); }
   if (!document.getElementById('kSaleJs')) { var sl = document.createElement('script'); sl.id = 'kSaleJs'; sl.src = '/sale.js'; sl.defer = true; document.head.appendChild(sl); }
   if (!document.getElementById('kSocialJs')) { var sj = document.createElement('script'); sj.id = 'kSocialJs'; sj.src = '/social-float.js'; sj.defer = true; document.head.appendChild(sj); }
 
