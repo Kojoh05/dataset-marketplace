@@ -139,7 +139,7 @@ html.cert-embed .cert{border-radius:0; box-shadow:none;}
     + '<button class="k-btn k-btn-brand" type="button" onclick="window.print()">Download PDF</button></div>'
     + '<div class="cert lv-' + esc(c.level) + ' th-' + theme + '" id="cert"' + cStyle + '>' + (isCreator ? '<div class="c-gold-frame"></div>' + window.KOJOH_PIXELS_GOLD + '<div class="c-seal">KOJOH<br>CREATOR<br>' + new Date(c.issued_at).getFullYear() + '</div>' : window.KOJOH_PIXELS)
     + '<div class="cert-in"><img class="c-logo" src="/assets/cert/kojoh-wordmark-' + (darkBg ? 'light' : 'dark') + '.png" alt="KOJOH">'
-    + '<div class="c-big">CERTIFICATE</div><div class="c-sub">' + (isPart ? 'OF PARTICIPATION' : isCreator ? 'OF CONTRIBUTION' : isProject ? 'OF ACHIEVEMENT' : 'OF COMPLETION') + '</div>' + (isCreator ? '<div class="c-badge">KOJOH CREATOR</div>' : isPart && isEvent ? '<div class="c-badge c-badge-ny">NEW YEAR DATA CHALLENGE 2027</div>' : '')
+    + '<div class="c-big">CERTIFICATE</div><div class="c-sub">' + (isPart ? 'OF PARTICIPATION' : isCreator ? 'OF CONTRIBUTION' : isProject ? 'OF ACHIEVEMENT' : 'OF COMPLETION') + '</div>' + (isCreator ? '<div class="c-badge">KOJOH CREATOR</div>' : '')
     + '<div class="c-pre">THIS CERTIFICATE IS PRESENTED TO</div><div class="c-name">' + esc(c.name) + '</div><div class="c-line"></div>'
     + '<div class="c-what">' + what + '</div><div class="c-tools" id="cTools">' + (isPart ? esc(skillName) : 'SQL &middot; Python &middot; Excel &middot; Power BI') + '</div></div>'
     + '<div class="c-foot"><div class="c-cell"><div class="v">' + issued + '</div><div class="k">Date</div></div>'
