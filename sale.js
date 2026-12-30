@@ -36,9 +36,9 @@
       '@media print{.k-sale{display:none}}' +
       '.k-sale-tag{display:inline-block;margin-left:.4rem;font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;background:#14532D;color:#fff;vertical-align:middle}' +
       '.k-sale-was{font-weight:500;margin-right:.15rem}' +
-      '.k-sale-old,.pj-price s.k-sale-old{color:#15803D !important;opacity:1 !important}' +
-      '.k-sale-new{color:#DC2626 !important}' +
-      'html[data-theme="dark"] .k-sale-old{color:#4ADE80 !important}html[data-theme="dark"] .k-sale-new{color:#F87171 !important}';
+      '.k-sale-old,.pj-price s.k-sale-old{color:#777 !important;opacity:1 !important}' +
+      '.k-sale-new{color:#F3B63A !important;font-weight:700}' +
+      'html[data-theme="dark"] .k-sale-old{color:#9A9A9A !important}html[data-theme="dark"] .k-sale-new{color:#F3B63A !important}';
     (document.head || document.documentElement).appendChild(st);
   }
 

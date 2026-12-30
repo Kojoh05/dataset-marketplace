@@ -122,11 +122,11 @@ window.kojohMoney = function(d){
   if (d.is_free || !Number(d.price)) return 'Free';
   var p = '&#8377;' + Number(d.price).toFixed(0), mrp = window.kojohMrp(d);
   var was = '<s class="k-mrp">&#8377;' + (mrp || Number(d.price)).toFixed(0) + '</s> ';
-  // During a timed sale the struck price is the normal price (green) and the sale price is red.
+  // During a timed sale the struck price is the normal price (grey) and the sale price is orange.
   var pre = d.meta && Number(d.meta.pre_sale_price);
   if (pre && pre > Number(d.price)) {
-    was = '<s class="k-mrp k-sale-old" style="color:#15803D;opacity:1">&#8377;' + pre.toFixed(0) + '</s> ';
-    p = '<span class="k-sale-new" style="color:#DC2626">' + p + '</span>';
+    was = '<s class="k-mrp k-sale-old" style="color:#777;opacity:1">&#8377;' + pre.toFixed(0) + '</s> ';
+    p = '<span class="k-sale-new" style="color:#F3B63A;font-weight:700">' + p + '</span>';
     mrp = pre;
   }
   return '<span class="k-price"><span class="k-p-offer">' + (mrp ? was : '') + p + '</span>'
