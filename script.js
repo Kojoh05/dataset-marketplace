@@ -39,13 +39,15 @@ function clearFace(){
 }
 
 
-// Christmas 2026: a Santa hat on the K while the sale runs (ends 1 Jan, 11:59 pm IST).
+// New Year 2027: a party hat on the K while the sale runs (ends 1 Jan, 11:59 pm IST). It was a Santa hat at Christmas.
 const HAT_ON = Date.now() <= Date.parse('2027-01-01T23:59:59+05:30');
-const HAT_SVG = '<svg viewBox="0 0 120 96" aria-hidden="true">'
-  + '<path d="M14 74 Q 34 14 84 12 Q 104 12 108 34 Q 92 26 80 34 Q 88 54 92 74 Z" fill="#D62828" stroke="#1C1A1E" stroke-width="4" stroke-linejoin="round"/>'
-  + '<path d="M40 30 Q 52 22 66 22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>'
-  + '<rect x="6" y="66" width="94" height="22" rx="11" fill="#fff" stroke="#1C1A1E" stroke-width="4"/>'
-  + '<circle cx="108" cy="36" r="11" fill="#fff" stroke="#1C1A1E" stroke-width="4"/></svg>';
+const HAT_SVG = '<svg viewBox="0 0 120 120" aria-hidden="true">'
+  + '<path d="M20 108 L60 8 L100 108 Z" fill="#F3B63A" stroke="#1C1A1E" stroke-width="5" stroke-linejoin="round"/>'
+  + '<path d="M44 48 L76 48 M34 74 L86 74 M26 96 L94 96" stroke="#1C1A1E" stroke-width="7"/>'
+  + '<path d="M52 30 L68 30 M40 61 L80 61 M30 85 L90 85" stroke="#EF4444" stroke-width="7"/>'
+  + '<rect x="12" y="100" width="96" height="16" rx="8" fill="#fff" stroke="#1C1A1E" stroke-width="5"/>'
+  + '<circle cx="60" cy="9" r="9" fill="#fff" stroke="#1C1A1E" stroke-width="5"/>'
+  + '<path d="M60 -4 L60 -14 M72 0 L80 -8 M48 0 L40 -8" stroke="#F3B63A" stroke-width="4" stroke-linecap="round"/></svg>';
 function addHat(){
   if(!HAT_ON || !target || !faceLayer) return;
   const k = target.querySelector('.char');
@@ -53,10 +55,10 @@ function addHat(){
   const w = k.offsetWidth, h = k.offsetHeight;
   const hat = document.createElement('div');
   hat.className = 'santa-hat';
-  const hw = w * 1.25;
+  const hw = w * 0.95;
   hat.style.width = hw + 'px';
-  hat.style.left = (k.offsetLeft - w * 0.2) + 'px';
-  hat.style.top = (k.offsetTop + h * 0.26 - hw * 0.62) + 'px';
+  hat.style.left = (k.offsetLeft - w * 0.02) + 'px';
+  hat.style.top = (k.offsetTop + h * 0.24 - hw * 0.92) + 'px';
   hat.innerHTML = HAT_SVG;
   faceLayer.appendChild(hat);
   requestAnimationFrame(() => hat.classList.add('show'));

@@ -5,6 +5,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/christmas",
+      "destination": "/new-year",
+      "permanent": false
+    },
+    {
       "source": "/welcome",
       "destination": "/",
       "permanent": true

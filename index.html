@@ -517,15 +517,22 @@
     });
 
     // Seasonal sale card (see sale.js): first, then again after every third dataset.
-    var sale = window.kojohSale || { info: { href: '/christmas', end: Date.parse('2027-01-01T23:59:59+05:30') },
+    var sale = window.kojohSale || { info: { href: '/new-year', end: Date.parse('2027-01-01T23:59:59+05:30') },
       active: function(){ var t = Date.now(); return t >= Date.parse('2026-12-22T00:00:00+05:30') && t <= Date.parse('2027-01-01T23:59:59+05:30'); } };
     if (sale.active()) {
-      var xm = { xmas: true, href: sale.info.href, title: 'Christmas sale: every project at half price',
+      var xm = { xmas: true, href: sale.info.href, title: 'New Year sale: every project at half price',
         badge: '50% OFF', stat: 'See the sale \u2192', sub: function(){ return 'Ends 1 Jan &#183; ' + saleLeft(sale.info.end) + ' left'; } };
       var mixed = [xm];
       items.forEach(function(it, i){ mixed.push(it); if ((i + 1) % 3 === 0 && i < items.length - 1) mixed.push(xm); });
       items = mixed;
     }
+    // Free certificate card (New Year Data Challenge until 15 Jan, then a plain skill check certificate).
+    var nyc = Date.now() <= Date.parse('2027-01-15T23:59:59+05:30');
+    var cert = { xmas: true, href: '/skills', badge: 'FREE', stat: 'Get yours \u2192',
+      title: nyc ? 'Free certificate: New Year Data Challenge' : 'Free certificate: take a skill check',
+      sub: function(){ return '5-minute skill check &#183; share it on LinkedIn'; } };
+    items.splice(Math.min(2, items.length), 0, cert);
+    if (items.length > 9) items.splice(9, 0, cert);
 
     show(0);
     start();
@@ -536,12 +543,12 @@
     var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
     return d > 0 ? d + 'd ' + h + 'h' : h + 'h ' + m + 'm';
   }
-  var TREE = '<svg width="13" height="14" viewBox="0 0 9 10" shape-rendering="crispEdges" aria-hidden="true">'
-    + '<rect x="4" y="0" width="1" height="1" fill="#F3B63A"/><rect x="3" y="1" width="3" height="1" fill="#4ADE80"/>'
-    + '<rect x="2" y="2" width="5" height="1" fill="#22C55E"/><rect x="3" y="3" width="3" height="1" fill="#4ADE80"/>'
-    + '<rect x="1" y="4" width="7" height="1" fill="#22C55E"/><rect x="2" y="5" width="5" height="1" fill="#4ADE80"/>'
-    + '<rect x="0" y="6" width="9" height="1" fill="#22C55E"/><rect x="2" y="4" width="1" height="1" fill="#EF4444"/>'
-    + '<rect x="6" y="6" width="1" height="1" fill="#F3B63A"/><rect x="4" y="7" width="1" height="2" fill="#A16207"/></svg>';
+  var TREE = '<svg width="14" height="14" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">'
+    + '<rect x="4" y="0" width="1" height="2" fill="#F3B63A"/><rect x="4" y="7" width="1" height="2" fill="#F3B63A"/>'
+    + '<rect x="0" y="4" width="2" height="1" fill="#F3B63A"/><rect x="7" y="4" width="2" height="1" fill="#F3B63A"/>'
+    + '<rect x="1" y="1" width="1" height="1" fill="#fff"/><rect x="7" y="1" width="1" height="1" fill="#EF4444"/>'
+    + '<rect x="1" y="7" width="1" height="1" fill="#EF4444"/><rect x="7" y="7" width="1" height="1" fill="#fff"/>'
+    + '<rect x="3" y="3" width="3" height="3" fill="#F3B63A"/><rect x="4" y="4" width="1" height="1" fill="#fff"/></svg>';
 
   // The anchor is built once and then updated in place. Replacing the node on
   // every tick would pull the link out from under a click already in flight.

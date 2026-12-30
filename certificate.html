@@ -57,6 +57,7 @@
 .c-gold-frame{position:absolute; inset:1.4cqw; border:0.4cqw solid transparent; border-image:linear-gradient(135deg,#8A6A12,#F1D27A 25%,#B8901E 50%,#FFF3C4 70%,#8A6A12) 1; pointer-events:none; z-index:0}
 .c-gold-frame::after{content:''; position:absolute; inset:0.7cqw; border:0.12cqw solid #D4AF37; opacity:0.7}
 .c-badge{display:inline-block; margin-top:1.3cqw; padding:0.65cqw 2.2cqw; background:linear-gradient(135deg,#8A6A12,#D4AF37 38%,#F7E7B0 52%,#B8901E 75%,#8A6A12); color:#2A1E00; font-weight:800; font-size:1.25cqw; letter-spacing:0.55cqw; padding-left:2.75cqw; border-radius:0.35cqw; box-shadow:0 0.2cqw 0.6cqw rgba(0,0,0,0.25)}
+.c-badge-ny{background:#141317; color:#F3B63A}
 .cert.lv-creator .c-pre{margin-top:2.2cqw}
 .cert.lv-creator .c-line{background:linear-gradient(90deg,#8A6A12,#F1D27A,#8A6A12) !important; height:0.25cqw; border:0}
 .cert.lv-creator .c-cell .v, .cert.lv-creator .c-sig{border-bottom-color:#D4AF37 !important}
@@ -111,7 +112,7 @@ html.cert-embed .cert{border-radius:0; box-shadow:none;}
   if (!/^KJ-[A-Z0-9]{8}$/.test(code)) return fail('Check the certificate ID. It looks like KJ-1A2B3C4D.');
   var r = await window.kojohSupa().from('practice_certificates').select('code, name, role, role_title, level, skipped, score, issued_at, status, theme').eq('code', code).eq('status', 'issued').maybeSingle();
   if (r.error || !r.data) return fail('There is no issued certificate with ID ' + code + '.');
-  var c = r.data, isCreator = c.level === 'creator', isProject = c.level === 'project' || isCreator, lvName = { beginner: 'Beginner', intermediate: 'Intermediate', hard: 'Hard', project: 'Portfolio project', creator: 'Creator' }[c.level] || c.level;
+  var c = r.data, isPart = c.level === 'participation', isCreator = c.level === 'creator', isProject = c.level === 'project' || isCreator, lvName = { beginner: 'Beginner', intermediate: 'Intermediate', hard: 'Hard', project: 'Portfolio project', creator: 'Creator' }[c.level] || c.level;
   var theme = /^(sand|mint|sky|rose|lilac|ink)$/.test(c.theme || '') ? c.theme : 'classic', custom = /^(#[0-9a-f]{6})\|(#[0-9a-f]{6})$/i.exec(c.theme || ''), cStyle = '', darkBg = theme === 'ink';
   if (isCreator) { theme = 'classic'; custom = null; darkBg = false; }   // creator certificates: always white, with gold boxes
   if (custom) {
@@ -122,8 +123,11 @@ html.cert-embed .cert{border-radius:0; box-shadow:none;}
   var role = c.role_title || c.role.replace(/-/g, ' ').replace(/\b\w/g, function (x) { return x.toUpperCase(); });
   var url = 'https://www.kojohhi.com/certificate?id=' + c.code;
   var issued = new Date(c.issued_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase();
-  var title = isProject ? role : role + ' Practice, ' + lvName + ' Level';
-  var what = isCreator
+  var title = (isProject || isPart) ? role : role + ' Practice, ' + lvName + ' Level';
+  var isEvent = /New Year Data Challenge/.test(role), skillName = String(role).split(' Skill Check')[0];
+  var what = isPart
+    ? 'For taking part in the KOJOH <b>' + esc(skillName) + ' Skill Check</b>' + (isEvent ? ' during the <b>KOJOH New Year Data Challenge 2027</b>' : '') + ', answering <b>' + Math.round((c.score || 0) / 10) + ' of 10</b> questions correctly.'
+    : isCreator
     ? 'For the dataset idea behind <b>' + esc(String(role).split(': ')[0]) + '</b>, built with the KOJOH data team and published free for learners to build portfolio projects with.'
     : isProject
     ? 'For successfully completing the data project <b>' + esc(String(role).split(': ')[0]) + '</b>, reviewed by the KOJOH team.'
@@ -131,13 +135,13 @@ html.cert-embed .cert{border-radius:0; box-shadow:none;}
                  : 'For completing the <b>' + esc(lvName) + ' level</b> of KOJOH Practice for <b>' + esc(role) + '</b>, with a final score of <b>' + c.score + '%</b>.');
   document.title = 'KOJOH | ' + c.name + ', ' + title;
   app.innerHTML = '<div class="cert-tools"><button class="k-btn" type="button" id="cCopy">Copy link</button>'
-    + '<a class="k-btn" target="_blank" rel="noopener" href="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=' + encodeURIComponent(isCreator ? 'KOJOH Creator: ' + role : isProject ? 'KOJOH Portfolio Project: ' + role : 'KOJOH Practice: ' + role + ', ' + lvName) + '&organizationName=KOJOH&issueYear=' + new Date(c.issued_at).getFullYear() + '&issueMonth=' + (new Date(c.issued_at).getMonth() + 1) + '&certUrl=' + encodeURIComponent(url) + '&certId=' + c.code + '">Add to LinkedIn</a>'
+    + '<a class="k-btn" target="_blank" rel="noopener" href="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=' + encodeURIComponent(isPart ? 'KOJOH ' + role : isCreator ? 'KOJOH Creator: ' + role : isProject ? 'KOJOH Portfolio Project: ' + role : 'KOJOH Practice: ' + role + ', ' + lvName) + '&organizationName=KOJOH&issueYear=' + new Date(c.issued_at).getFullYear() + '&issueMonth=' + (new Date(c.issued_at).getMonth() + 1) + '&certUrl=' + encodeURIComponent(url) + '&certId=' + c.code + '">Add to LinkedIn</a>'
     + '<button class="k-btn k-btn-brand" type="button" onclick="window.print()">Download PDF</button></div>'
     + '<div class="cert lv-' + esc(c.level) + ' th-' + theme + '" id="cert"' + cStyle + '>' + (isCreator ? '<div class="c-gold-frame"></div>' + window.KOJOH_PIXELS_GOLD + '<div class="c-seal">KOJOH<br>CREATOR<br>' + new Date(c.issued_at).getFullYear() + '</div>' : window.KOJOH_PIXELS)
     + '<div class="cert-in"><img class="c-logo" src="/assets/cert/kojoh-wordmark-' + (darkBg ? 'light' : 'dark') + '.png" alt="KOJOH">'
-    + '<div class="c-big">CERTIFICATE</div><div class="c-sub">' + (isCreator ? 'OF CONTRIBUTION' : isProject ? 'OF ACHIEVEMENT' : 'OF COMPLETION') + '</div>' + (isCreator ? '<div class="c-badge">KOJOH CREATOR</div>' : '')
+    + '<div class="c-big">CERTIFICATE</div><div class="c-sub">' + (isPart ? 'OF PARTICIPATION' : isCreator ? 'OF CONTRIBUTION' : isProject ? 'OF ACHIEVEMENT' : 'OF COMPLETION') + '</div>' + (isCreator ? '<div class="c-badge">KOJOH CREATOR</div>' : isPart && isEvent ? '<div class="c-badge c-badge-ny">NEW YEAR DATA CHALLENGE 2027</div>' : '')
     + '<div class="c-pre">THIS CERTIFICATE IS PRESENTED TO</div><div class="c-name">' + esc(c.name) + '</div><div class="c-line"></div>'
-    + '<div class="c-what">' + what + '</div><div class="c-tools" id="cTools">SQL &middot; Python &middot; Excel &middot; Power BI</div></div>'
+    + '<div class="c-what">' + what + '</div><div class="c-tools" id="cTools">' + (isPart ? esc(skillName) : 'SQL &middot; Python &middot; Excel &middot; Power BI') + '</div></div>'
     + '<div class="c-foot"><div class="c-cell"><div class="v">' + issued + '</div><div class="k">Date</div></div>'
     + '<div class="c-mid"><div class="c-qr" id="cQr"></div><div class="c-id">ID ' + esc(c.code) + '</div></div>'
     + '<div class="c-cell"><div class="c-sig">Danzai</div><div class="k">Founder, KOJOH</div></div></div></div>'

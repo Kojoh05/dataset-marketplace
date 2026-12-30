@@ -1,4 +1,4 @@
-// KOJOH Christmas sale: 50% off every paid project, 22 December 2026 to 1 January 2027 (IST).
+// KOJOH Christmas / New Year sale: 50% off every paid project, 22 December 2026 to 1 January 2027 (IST).
 // The real price cut lives in the database (datasets.price is halved and put back on
 // 2 January by a scheduled job). This file only does the visible parts:
 //   1. a festive strip at the top of every page with a countdown,
@@ -6,11 +6,11 @@
 // After the end time it does nothing, so it can stay in the code.
 (function () {
   var SALE = {
-    id: 'christmas-2026',
+    id: 'christmas-2026',   // same sale, shown as the New Year sale from 30 Dec
     start: Date.parse('2026-12-22T00:00:00+05:30'),
     end: Date.parse('2027-01-01T23:59:59+05:30'),
     pct: 50,
-    href: '/christmas'
+    href: '/new-year'
   };
   // Same rounding as the database: half, rounded up, and a price ending in 0 becomes 9 (99 -> 49, 149 -> 75, 249 -> 125).
   function half(p) { var n = Math.ceil(Number(p) / 2); if (n % 10 === 0) n -= 1; return n; }
@@ -60,7 +60,7 @@
 
   function strip() {
     if (!document.body || document.getElementById('kSale') || dismissed()) return;
-    if (/^\/christmas\/?$/.test(location.pathname)) return; // the sale page has its own header
+    if (/^\/(christmas|new-year)\/?$/.test(location.pathname)) return; // the sale page has its own header
     var bar = document.createElement('div');
     bar.className = 'k-sale'; bar.id = 'kSale'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Christmas sale');
     bar.innerHTML = TREE + '<span><span class="k-sale-pill">Christmas sale: every project at half price.</span> ' +
@@ -88,7 +88,7 @@
       el.innerHTML = '<s class="k-sale-old">' + money(was) + '</s> <span class="k-sale-new">' + money(now) + '</span>';
       var off = el.parentNode && el.parentNode.querySelector('.pj-off');
       if (off) off.textContent = SALE.pct + '% off';
-      if (off && !off.nextElementSibling?.classList.contains('k-sale-tag')) off.insertAdjacentHTML('afterend', '<span class="k-sale-tag">Christmas price</span>');
+      if (off && !off.nextElementSibling?.classList.contains('k-sale-tag')) off.insertAdjacentHTML('afterend', '<span class="k-sale-tag">New Year price</span>');
     });
     document.querySelectorAll('.pj-card-top:not([data-sale]), .pj-rel li > span:not([data-sale])').forEach(function (el) {
       el.setAttribute('data-sale', '1');

@@ -54,6 +54,15 @@
 .sk-ctas{display:flex; flex-wrap:wrap; gap:0.55rem;}
 .sk-pass{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.8rem; border:1.5px dashed var(--line); border-radius:14px; padding:0.9rem 1.1rem; margin-top:1.1rem; font-size:0.875rem;}
 .sk-pass b{font-weight:600;}
+.sk-cert{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.9rem; background:#141317; color:#fff; border-radius:16px; padding:1.1rem 1.25rem; margin-top:1.1rem;}
+.sk-cert b{font-family:'Space Grotesk', sans-serif; font-size:1.05rem; display:block; margin-bottom:0.15rem;}
+.sk-cert span{font-size:0.85rem; color:#C9C6C0;}
+.sk-cert .k-btn{background:#F3B63A; color:#141317; border-color:#F3B63A;}
+.sk-cert .k-btn.sk-ghost{background:transparent; color:#fff; border-color:#5a5860;}
+.sk-cert-acts{display:flex; flex-wrap:wrap; gap:0.5rem;}
+html[data-theme="dark"] .sk-cert{background:#F4F1EA; color:#141317;}
+html[data-theme="dark"] .sk-cert span{color:#4A4741;}
+html[data-theme="dark"] .sk-cert .k-btn.sk-ghost{color:#141317; border-color:#B5B2AC;}
 .sk-review{list-style:none; margin:1.4rem 0 0; padding:0; display:flex; flex-direction:column; gap:0.7rem;}
 .sk-review li{border:1px solid var(--line); border-radius:12px; padding:0.8rem 0.95rem; font-size:0.85rem; line-height:1.5;}
 .sk-review .ok{color:#2F7D4F; font-weight:600;} .sk-review .no{color:#B5562A; font-weight:600;}
@@ -69,7 +78,7 @@ html[data-theme="dark"] .sk-review .ok{color:#6FCF97;} html[data-theme="dark"] .
 <main class="page-wrap" id="skApp">
   <div class="page-lead">
     <h1>Where do you stand?</h1>
-    <p>Pick a skill and answer 10 questions, from easy to hard. It takes about 5 minutes, it's free and you don't need an account. You get your level and a clear next step.</p>
+    <p>Pick a skill and answer 10 questions, from easy to hard. It takes about 5 minutes, it's free and you don't need an account. You get your level, a clear next step and a free certificate to share on LinkedIn.</p>
   </div>
   <div class="sk-grid" id="skGrid"></div>
 </main>
@@ -96,7 +105,7 @@ html[data-theme="dark"] .sk-review .ok{color:#6FCF97;} html[data-theme="dark"] .
   function home(){
     S = null; setUrl('');
     var last = saved();
-    app.innerHTML = '<div class="page-lead"><h1>Where do you stand?</h1><p>Pick a skill and answer 10 questions, from easy to hard. It takes about 5 minutes, it\'s free and you don\'t need an account. You get your level and a clear next step.</p></div>'
+    app.innerHTML = '<div class="page-lead"><h1>Where do you stand?</h1><p>Pick a skill and answer 10 questions, from easy to hard. It takes about 5 minutes, it\'s free and you don\'t need an account. You get your level, a clear next step and a free certificate to share on LinkedIn.</p></div>'
       + '<div class="sk-grid">' + SK.map(function(s){
         var r = last[s.id];
         return '<button class="sk-card" type="button" data-s="' + s.id + '">' + (r ? '<span class="sk-last">Last time: ' + LV[r.level] + '</span>' : '')
@@ -137,6 +146,7 @@ html[data-theme="dark"] .sk-review .ok{color:#6FCF97;} html[data-theme="dark"] .
       + '<div class="sk-meter-l"><span>Beginner</span><span style="text-align:center">Intermediate</span><span style="text-align:right">Advanced</span></div>'
       + '<p class="sk-h" style="margin-top:0">Your next step</p><div class="sk-next">' + esc(nx.text) + '</div>'
       + '<div class="sk-ctas"><a class="k-btn k-btn-brand" href="' + nx.practice + '">Practise in your browser &rarr;</a><a class="k-btn" href="' + nx.project + '">' + (nx.project === '/free' ? 'Try a free project' : 'See matching projects') + '</a><button type="button" class="k-btn" data-act="home">Check another skill</button></div>'
+      + '<div class="sk-cert" id="skCert"><div><b>Get your free certificate</b><span>A shareable KOJOH Skill Check certificate for ' + esc(sk.name) + ', with your score. Add it to LinkedIn in one click.</span></div><div class="sk-cert-acts"><button type="button" class="k-btn" data-act="cert">Get my certificate</button></div></div>'
       + '<div class="sk-pass"><span>Want every Practice question, all levels, for a week? <b>7-day pass, &#8377;45.</b></span><a class="k-btn" href="/practice#pass">See the pass</a></div>'
       + '<p class="sk-h">Your answers</p><ul class="sk-review">' + sk.qs.map(function(q, i){
         var ok = S.pick[i] === q.a;
@@ -144,6 +154,7 @@ html[data-theme="dark"] .sk-review .ok{color:#6FCF97;} html[data-theme="dark"] .
           + (ok ? '' : '<div class="sk-why">Answer: <b style="color:var(--text)">' + esc(q.o[q.a]) + '</b></div>')
           + '<div class="sk-why">' + esc(q.why) + '</div></li>';
       }).join('') + '</ul></div><div id="skRecs"></div>';
+    LAST = { id: sk.id, right: right, level: lv };
     if (window.kojohRecs) window.kojohRecs(document.getElementById('skRecs'), { skill: sk.id, title: 'To grow your ' + sk.name + ': try this for your portfolio' });
     window.scrollTo(0, 0);
   }
@@ -157,7 +168,41 @@ html[data-theme="dark"] .sk-review .ok{color:#6FCF97;} html[data-theme="dark"] .
     if (act === 'next') { if (S.i === 9) result(); else { S.i++; question(); } }
     else if (act === 'back') { S.i--; question(); }
     else if (act === 'quit' || act === 'home') home();
+    else if (act === 'cert' && LAST) claim(LAST.id, LAST.right, LAST.level, a);
   });
+
+  // ---- Free participation certificate (needs sign-in; the server issues it) ----
+  var LAST = null;
+  async function claim(id, right, level, btn){
+    var box = document.getElementById('skCert');
+    var SUPA = window.kojohSupa && window.kojohSupa();
+    if (!SUPA) return;
+    var u = await SUPA.auth.getUser();
+    if (!u.data || !u.data.user) {
+      try { sessionStorage.setItem('kojoh_after_auth', '/skills?claim=' + id); } catch (e) {}
+      location.href = '/auth';
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = 'Making your certificate...'; }
+    var r = await SUPA.rpc('claim_skill_certificate', { p_skill: id, p_right: right, p_level: level });
+    if (r.error || !r.data) {
+      if (btn) { btn.disabled = false; btn.textContent = 'Try again'; }
+      if (box) box.querySelector('span').textContent = (window.kojohFriendly ? window.kojohFriendly(r.error && r.error.message) : 'Something went wrong.') ;
+      return null;
+    }
+    var url = '/certificate?id=' + r.data;
+    if (box) box.innerHTML = '<div><b>Your certificate is ready</b><span>ID ' + esc(r.data) + '. Share it on LinkedIn and tag KOJOH.</span></div>'
+      + '<div class="sk-cert-acts"><a class="k-btn" href="' + url + '">View certificate</a><a class="k-btn sk-ghost" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent('https://www.kojohhi.com' + url) + '">Share on LinkedIn</a></div>';
+    return r.data;
+  }
+  // Back from sign-in: claim the certificate for the check they just took.
+  var cl = new URLSearchParams(location.search).get('claim');
+  if (cl && saved()[cl]) {
+    (window.kReady || function(f){ f(); })(async function(){
+      var code = await claim(cl, saved()[cl].right, saved()[cl].level, null);
+      if (code) location.replace('/certificate?id=' + code);
+    });
+  }
 
   var q = new URLSearchParams(location.search).get('s');
   if (q) start(q); else home();
