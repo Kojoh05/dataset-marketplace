@@ -88,8 +88,16 @@ async function main() {
   for (const [slug, v] of Object.entries(bySlug)) {
     const f = path.join(ROOT, 'projects', `${slug}.html`);
     if (!fs.existsSync(f)) continue;
-    const kws = uniq(v.kws);
-    fs.writeFileSync(f, projectPage(fs.readFileSync(f, 'utf8'), kws, v.primary)); n++;
+    const html = fs.readFileSync(f, 'utf8');
+    // "free dataset" goes on every project. Free projects also get "free <topic> dataset", first in the visible list.
+    // On paid projects it stays in the page's keyword tag only, so no visitor or AI assistant is told a paid project is free.
+    const free = /<span class="k-chip k-chip-brand">Free<\/span>/.test(html);
+    const topic = v.kws.find(k => / dataset$/i.test(k) && !/^free /i.test(k));
+    const kws = uniq(free ? ['free dataset', ...(topic ? ['free ' + topic] : []), ...v.kws] : v.kws);
+    if (free) v.kws = kws;
+    let out = projectPage(html, kws, v.primary);
+    if (!free) out = setMetaKeywords(out, uniq([...kws, 'free dataset']));
+    fs.writeFileSync(f, out); n++;
   }
   const site = uniq(siteKw);
   if (site.length) for (const p of ['index.html', 'projects/index.html']) {
