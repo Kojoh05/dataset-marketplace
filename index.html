@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="kojoh-ui.css">
+<link rel="stylesheet" href="home.css">
 <script src="nav.js"></script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#141317">
@@ -82,45 +83,31 @@
 
   <!-- HERO -->
   <div class="hero-block">
-    <div class="hero-stack">
-      <h1 class="hero-ghost brand-size" aria-hidden="true">KOJOH</h1>
-      <h1 class="hero-ghost">Datasets nobody else's portfolio is built on.</h1>
-      <h1 id="heroTitle"><span id="typeTarget"></span><span class="cursor"></span><span class="face-layer" id="faceLayer"></span></h1>
-    </div>
+    <div class="hm-brand" id="heroTitle" role="img" aria-label="KOJOH"><span id="typeTarget"></span><span class="cursor"></span><span class="face-layer" id="faceLayer"></span></div>
+    <h1>Datasets nobody else's portfolio is built on.</h1>
     <p>Every dataset here is built around a business problem, not a random CSV. Get the data, the story and the challenge.</p>
-    <div class="hero-cta"><a class="k-btn k-btn-brand k-btn-lg" id="heroFreeBtn" href="/free">Try a free dataset</a><a class="hero-sublink" href="/skills">Not sure where to start? Take the free skill check &rarr;</a></div>
+    <div class="hero-cta"><a class="k-btn k-btn-brand k-btn-lg" id="heroFreeBtn" href="/free">Try a free dataset</a><a class="k-btn k-btn-lg" href="/skills">Take the skill check</a></div>
+    <ul class="hm-facts" id="hmFacts" hidden></ul>
 
-    <div class="hero-scene" aria-hidden="true">
-      <img class="scene-planet" src="icons/scene/planet.png" alt="">
-
-      <svg class="scene-svg scene-planet2" viewBox="0 0 120 120">
-        <circle class="scene-stroke" cx="55" cy="60" r="34"/>
-        <circle class="scene-fill" cx="46" cy="50" r="4.5"/>
-        <circle class="scene-fill" cx="64" cy="70" r="3.5"/>
-        <circle class="scene-stroke" cx="98" cy="30" r="9"/>
-        <circle class="scene-stroke" cx="14" cy="68" r="6"/>
+    <!-- One idea: the KOJOH planet, with data in orbit around it. home.js moves the four cards. -->
+    <div class="hero-scene hm-orbit" aria-hidden="true">
+      <svg id="hmOrbit" viewBox="0 0 460 400">
+        <g class="hm-stars"><path d="M62 70q2 13 14 15q-12 2-14 15q-2-13-14-15q12-2 14-15Z"/><path d="M398 52q2 11 12 13q-10 2-12 13q-2-11-12-13q10-2 12-13Z"/><path d="M414 318q2 13 13 15q-11 2-13 15q-2-13-13-15q11-2 13-15Z"/><path d="M96 330q1 9 10 10q-9 1-10 10q-1-9-10-10q9-1 10-10Z"/><circle cx="142" cy="40" r="3"/><circle cx="326" cy="28" r="2.5"/><circle cx="28" cy="236" r="3"/><circle cx="436" cy="196" r="2.5"/><circle cx="236" cy="382" r="3"/></g>
+        <g transform="rotate(-14 230 205)"><path class="hm-line" d="M36 205A194 78 0 0 1 424 205"/></g>
+        <g id="hmBack"></g>
+        <g class="hm-planet"><circle class="hm-globe" cx="230" cy="205" r="92"/>
+          <g class="hm-brows"><path d="M172 164q18-13 38-5"/><path d="M250 159q20-8 38 5"/></g>
+          <g class="hm-eyes"><circle cx="193" cy="198" r="21"/><circle cx="267" cy="198" r="21"/><g id="hmPupils"><circle cx="193" cy="198" r="8"/><circle cx="267" cy="198" r="8"/></g></g>
+          <path class="hm-smile" d="M200 240q30 26 60 0"/></g>
+        <g transform="rotate(-14 230 205)"><path class="hm-line" d="M424 205A194 78 0 0 1 36 205"/></g>
+        <g id="hmFront"></g>
+        <defs>
+          <g id="hmTable"><rect x="-31" y="-25" width="62" height="50" rx="8" fill="#F3B63A"/><path d="M-31 -9H31M-31 8H31M-10 -9V25M11 -9V25"/></g>
+          <g id="hmChart"><rect x="-29" y="-27" width="58" height="54" rx="8" fill="#B9A6F0"/><path d="M-15 16V4M0 16V-6M15 16V-15" stroke-width="7"/></g>
+          <g id="hmCoin"><circle r="25" fill="#F2B48A"/><path d="M-9 -12H9M-9 -4H9M-9 -12Q6 -12 6 -4T-9 4L6 15"/></g>
+          <g id="hmMedal"><path d="M-10 14L-15 34L0 26L15 34L10 14" fill="#8FD3E8"/><circle r="22" cy="-4" fill="#8FD3E8"/><path d="M-9 -4L-2 3L10 -10" stroke-width="4"/></g>
+        </defs>
       </svg>
-      <svg class="scene-svg scene-moon" viewBox="0 0 80 80">
-        <circle class="scene-stroke" cx="42" cy="42" r="22"/>
-        <circle class="scene-fill" cx="34" cy="32" r="3"/>
-        <circle class="scene-stroke" cx="14" cy="16" r="6"/>
-      </svg>
-
-      <img class="scene-star scene-pos-1" src="icons/scene/star.png" alt="">
-      <img class="scene-star scene-pos-2 scene-s2" src="icons/scene/star.png" alt="">
-      <img class="scene-star scene-pos-3 scene-s3" src="icons/scene/star.png" alt="">
-      <img class="scene-star scene-pos-4 scene-s4" src="icons/scene/star.png" alt="">
-
-      <span class="scene-dot scene-dot-1 scene-s2"></span>
-      <span class="scene-dot scene-dot-2 scene-s3"></span>
-      <span class="scene-dot scene-dot-3 scene-s4"></span>
-      <span class="scene-dot scene-dot-4"></span>
-
-      <img class="scene-burst scene-burst-1" src="icons/scene/burst.png" alt="">
-      <img class="scene-burst scene-burst-2" src="icons/scene/burst.png" alt="">
-
-      <img class="scene-meteor scene-meteor-1" src="icons/scene/meteor.png" alt="">
-      <img class="scene-meteor scene-meteor-2" src="icons/scene/meteor.png" alt="">
     </div>
 
     <div class="hero-scene-workspace" aria-hidden="true">
@@ -133,18 +120,28 @@
   </div>
 
   <!-- FREE PROJECTS -->
-  <h2 class="section-title" id="free-projects">Free data analyst projects</h2>
-  <p class="page-sub">Full datasets, a business brief and step by step tasks. No payment needed. <a href="/free">See all free projects</a> &middot; <a href="/datasets">All datasets</a> &middot; <a href="/skills">Practice questions</a> &middot; <a href="/sql-project-ideas">SQL project ideas</a> &middot; <a href="/blog">Guides</a></p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:12px;margin:0 0 2rem">
-    <a href="/projects/kirana-store-sales-free" style="display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;background:var(--card,#fff)"><b style="display:block;font-family:'Space Grotesk',sans-serif">Kirana Store Sales</b><span style="color:var(--muted);font-size:0.9rem">A year of a Lucknow general store&#39;s bills. Python, SQL, Power BI.</span></a>
-    <a href="/projects/returns-eating-profit-free" style="display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;background:var(--card,#fff)"><b style="display:block;font-family:'Space Grotesk',sans-serif">Returns Are Eating Our Profit</b><span style="color:var(--muted);font-size:0.9rem">E-commerce returns in three currencies, with a certificate.</span></a>
-    <a href="/projects/the-funnel-that-leaked-free" style="display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;background:var(--card,#fff)"><b style="display:block;font-family:'Space Grotesk',sans-serif">The Funnel That Leaked</b><span style="color:var(--muted);font-size:0.9rem">41,000 app events and an A/B test that looks wrong.</span></a>
-    <a href="/projects/aai-tiffin-service-free" style="display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;background:var(--card,#fff)"><b style="display:block;font-family:'Space Grotesk',sans-serif">Aai's Tiffin Service</b><span style="color:var(--muted);font-size:0.9rem">A home kitchen&#39;s orders in Excel and Power BI.</span></a>
-    <a href="/projects/migration-lost-students-free" style="display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;background:var(--card,#fff)"><b style="display:block;font-family:'Space Grotesk',sans-serif">The Migration That Lost Students</b><span style="color:var(--muted);font-size:0.9rem">SQL reconciliation of two systems that should match.</span></a>
-    <a href="/projects/ozora-support-tickets-free" style="display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;background:var(--card,#fff)"><b style="display:block;font-family:'Space Grotesk',sans-serif">Ozora Support Tickets</b><span style="color:var(--muted);font-size:0.9rem">Two years of customer support tickets. SQL, Excel, Power BI.</span></a>
-  </div>
+  <section class="hm-sec">
+    <div class="hm-head"><div><h2 class="section-title" id="free-projects">Free data analyst projects</h2>
+      <p class="page-sub">Full datasets, a business brief and step by step tasks. No payment needed.</p></div>
+      <a class="k-btn" href="/free">See all free projects</a></div>
+    <div class="hm-free">
+      <a class="hm-fcard" href="/projects/kirana-store-sales-free"><img src="/assets/art/thumb/kirana.webp" alt="" width="220" height="190" loading="lazy"><span><b>Kirana Store Sales</b><span>A year of a Lucknow general store's bills.</span><small>Python, SQL, Power BI</small></span></a>
+      <a class="hm-fcard" href="/projects/returns-eating-profit-free"><img src="/assets/art/thumb/returns.webp" alt="" width="220" height="190" loading="lazy"><span><b>Returns Are Eating Our Profit</b><span>E-commerce returns in three currencies.</span><small>Excel, SQL, certificate</small></span></a>
+      <a class="hm-fcard" href="/projects/the-funnel-that-leaked-free"><img src="/assets/art/thumb/funnel.webp" alt="" width="220" height="190" loading="lazy"><span><b>The Funnel That Leaked</b><span>41,000 app events and an A/B test that looks wrong.</span><small>Python, SQL</small></span></a>
+      <a class="hm-fcard" href="/projects/aai-tiffin-service-free"><img src="/assets/art/thumb/tiffin.webp" alt="" width="220" height="190" loading="lazy"><span><b>Aai's Tiffin Service</b><span>A home kitchen's order sheet.</span><small>Excel, Power BI</small></span></a>
+      <a class="hm-fcard" href="/projects/migration-lost-students-free"><img src="/assets/art/thumb/migration.webp" alt="" width="220" height="190" loading="lazy"><span><b>The Migration That Lost Students</b><span>Two systems that should match and do not.</span><small>SQL</small></span></a>
+      <a class="hm-fcard" href="/projects/ozora-support-tickets-free"><img src="/assets/art/thumb/ozora.webp" alt="" width="220" height="190" loading="lazy"><span><b>Ozora Support Tickets</b><span>Two years of customer support tickets.</span><small>SQL, Excel, Power BI</small></span></a>
+    </div>
+  </section>
 
-  <!-- SEARCH -->
+  <!-- FOLDERS -->
+  <section class="hm-sec">
+  <div class="hm-head"><div><h2 class="section-title" id="categories">Browse by folder</h2>
+    <p class="page-sub" id="foldersSub">Each folder is a job track. Open one to see what's inside.</p></div>
+    <div class="view-toggle" role="tablist" aria-label="What to browse">
+      <button class="view-btn active" id="jobsToggleBtn" onclick="showFolderView('jobs')" role="tab" aria-selected="true">Datasets</button>
+      <button class="view-btn" id="practiceToggleBtn" onclick="showFolderView('practice')" role="tab" aria-selected="false">Practice</button>
+    </div></div>
   <div class="search-row">
     <div class="searchbox">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7A7772" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
@@ -152,110 +149,67 @@
     </div>
   </div>
 
-  <!-- VIEW TOGGLE -->
-  <div class="view-toggle" role="tablist">
-    <button class="view-btn active" id="jobsToggleBtn" onclick="showFolderView('jobs')" role="tab" aria-selected="true">Datasets</button>
-    <button class="view-btn" id="practiceToggleBtn" onclick="showFolderView('practice')" role="tab" aria-selected="false">Practice</button>
-  </div>
-
-  <!-- FOLDERS -->
-  <h2 class="section-title" id="categories">Browse by folder</h2>
-  <p class="page-sub" id="foldersSub">Each folder is a job track. Open one to see what's inside.</p>
-
   <div class="folder-grid" id="jobFolders">
-    <a class="folder f-creators" href="/folder?slug=creators-data" data-folder="creators-data">
-      <div class="folder-tab"><span class="folder-count">New &middot; free</span></div>
-      <div class="folder-body">
-        <div class="k-ticker" role="marquee" aria-label="Learn from people with real industry experience"><div class="k-ticker-track"><span>Learn from people with real industry experience</span><span>Dataset ideas from working analysts, managers and founders</span><span>Built to the KOJOH data standard</span><span>Free projects, credited to their creators</span><span aria-hidden="true">Learn from people with real industry experience</span><span aria-hidden="true">Dataset ideas from working analysts, managers and founders</span><span aria-hidden="true">Built to the KOJOH data standard</span><span aria-hidden="true">Free projects, credited to their creators</span></div></div>
-        <span class="folder-title">Creators data</span>
-        <p class="folder-desc">Projects built from dataset ideas by people who work in the industry, checked by the KOJOH data team. Free to practise.</p>
-        <span class="folder-link">View datasets &rarr;</span>
-      </div>
+    <a class="folder fd f-creators" href="/folder?slug=creators-data" data-folder="creators-data">
+      <span class="folder-tab"><span class="folder-count">New &middot; free</span></span><span class="fd-paper fd-p1" style="background-image:url(/assets/art/thumb/cr1.webp)" aria-hidden="true"></span><span class="fd-paper fd-p2" style="background-image:url(/assets/art/thumb/cr2.webp)" aria-hidden="true"></span>
+      <span class="folder-body"><span class="folder-title">Creators data</span><span class="folder-desc">Project ideas from people who work in the industry, checked by the KOJOH data team.</span><span class="fd-foot"><span class="folder-link">View datasets</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
     </a>
-    <a class="folder f-analyst" href="/folder?slug=data-analyst" data-folder="data-analyst">
-      <div class="folder-tab"><span class="folder-count">4 datasets</span></div>
-      <div class="folder-body">
-        <span class="folder-title">Data analyst</span>
-        <p class="folder-desc">UPI fraud detection, churn, quotation drop-off, and AI adoption ROI, the highest-demand track for job-seekers.</p>
-        <span class="folder-link">View datasets &rarr;</span>
-      </div>
+    <a class="folder fd f-analyst" href="/folder?slug=data-analyst" data-folder="data-analyst">
+      <span class="folder-tab"><span class="folder-count">&nbsp;</span></span><span class="fd-paper fd-p1" style="background-image:url(/assets/art/thumb/da1.webp)" aria-hidden="true"></span><span class="fd-paper fd-p2" style="background-image:url(/assets/art/thumb/da2.webp)" aria-hidden="true"></span>
+      <span class="folder-body"><span class="folder-title">Data analyst</span><span class="folder-desc">Sales, margins, discounts and targets from hotels, shops, airlines and more.</span><span class="fd-foot"><span class="folder-link">View datasets</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
     </a>
-    <a class="folder f-viz" href="/folder?slug=data-scientist" data-folder="data-scientist">
-      <div class="folder-tab"><span class="folder-count">1 dataset &middot; more coming</span></div>
-      <div class="folder-body">
-        <span class="folder-title">Data scientist</span>
-        <p class="folder-desc">Prediction done properly: honest labels, leak-free features, time-based tests and models worth rupees.</p>
-        <span class="folder-link">View datasets &rarr;</span>
-      </div>
+    <a class="folder fd f-viz" href="/folder?slug=data-scientist" data-folder="data-scientist">
+      <span class="folder-tab"><span class="folder-count">&nbsp;</span></span><span class="fd-paper fd-p1" style="background-image:url(/assets/art/thumb/ds1.webp)" aria-hidden="true"></span><span class="fd-paper fd-p2" style="background-image:url(/assets/art/thumb/ds2.webp)" aria-hidden="true"></span>
+      <span class="folder-body"><span class="folder-title">Data scientist</span><span class="folder-desc">Fraud, churn and price prediction with honest labels and time-based tests.</span><span class="fd-foot"><span class="folder-link">View datasets</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
     </a>
-    <a class="folder f-sql" href="/folder?slug=business-ops" data-folder="business-ops">
-      <div class="folder-tab"><span class="folder-count">2 datasets &middot; more coming</span></div>
-      <div class="folder-body">
-        <span class="folder-title">Business / Ops</span>
-        <p class="folder-desc">Procurement, logistics and operations: transit trackers, cash plans and why things run late.</p>
-        <span class="folder-link">View datasets &rarr;</span>
-      </div>
+    <a class="folder fd f-sql" href="/folder?slug=business-ops" data-folder="business-ops">
+      <span class="folder-tab"><span class="folder-count">&nbsp;</span></span><span class="fd-paper fd-p1" style="background-image:url(/assets/art/thumb/op1.webp)" aria-hidden="true"></span><span class="fd-paper fd-p2" style="background-image:url(/assets/art/thumb/op2.webp)" aria-hidden="true"></span>
+      <span class="folder-body"><span class="folder-title">Business / Ops</span><span class="folder-desc">Delays, promises kept and what running late costs, from call centers to trucks.</span><span class="fd-foot"><span class="folder-link">View datasets</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
     </a>
-    <a class="folder f-engineer" href="/folder?slug=data-engineer" data-folder="data-engineer">
-      <div class="folder-tab"><span class="folder-count">3 datasets</span></div>
-      <div class="folder-body">
-        <span class="folder-title">Data engineer</span>
-        <p class="folder-desc">Messy multi-source ETL, slowly-changing dimensions, and broken referential integrity to untangle.</p>
-        <span class="folder-link">View datasets &rarr;</span>
-      </div>
+    <a class="folder fd f-engineer" href="/folder?slug=data-engineer" data-folder="data-engineer">
+      <span class="folder-tab"><span class="folder-count">&nbsp;</span></span><span class="fd-paper fd-p1" style="background-image:url(/assets/art/thumb/de1.webp)" aria-hidden="true"></span><span class="fd-paper fd-p2" style="background-image:url(/assets/art/thumb/de2.webp)" aria-hidden="true"></span>
+      <span class="folder-body"><span class="folder-title">Data engineer</span><span class="folder-desc">Two systems that should match. Find the gap and write the checks.</span><span class="fd-foot"><span class="folder-link">View datasets</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
     </a>
-    <a class="folder f-product" href="/folder?slug=product-analyst" data-folder="product-analyst">
-      <div class="folder-tab"><span class="folder-count">3 datasets</span></div>
-      <div class="folder-body">
-        <span class="folder-title">Product analyst</span>
-        <p class="folder-desc">Ambiguous A/B tests, silent onboarding drop-off, and feature adoption metrics that mislead.</p>
-        <span class="folder-link">View datasets &rarr;</span>
-      </div>
+    <a class="folder fd f-product" href="/folder?slug=product-analyst" data-folder="product-analyst">
+      <span class="folder-tab"><span class="folder-count">&nbsp;</span></span><span class="fd-paper fd-p1" style="background-image:url(/assets/art/thumb/pa1.webp)" aria-hidden="true"></span><span class="fd-paper fd-p2" style="background-image:url(/assets/art/thumb/pa2.webp)" aria-hidden="true"></span>
+      <span class="folder-body"><span class="folder-title">Product analyst</span><span class="folder-desc">Funnels, retention and A/B tests that are not what they seem.</span><span class="fd-foot"><span class="folder-link">View datasets</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
     </a>
-    <a class="folder f-qa" href="/folder?slug=quality-analyst" data-folder="quality-analyst">
-      <div class="folder-tab"><span class="folder-count">3 datasets</span></div>
-      <div class="folder-body">
-        <span class="folder-title">Quality analyst</span>
-        <p class="folder-desc">Defect clustering across releases, coverage vs. incidents, and customer issue triage.</p>
-        <span class="folder-link">View datasets &rarr;</span>
-      </div>
+    <a class="folder fd f-qa is-soon" href="/folder?slug=quality-analyst" data-folder="quality-analyst">
+      <span class="folder-tab"><span class="folder-count">&nbsp;</span></span><span class="fd-paper fd-p1" aria-hidden="true"></span><span class="fd-paper fd-p2" aria-hidden="true"></span>
+      <span class="folder-body"><span class="folder-title">Quality analyst</span><span class="folder-desc">Defects, coverage and customer issues.</span><span class="fd-foot"><span class="folder-link">Coming soon, tell us what you need</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
     </a>
   </div>
 
   <div class="folder-grid" id="practiceFolders" style="display:none;">
-    <a class="folder f-sql" href="/practice?role=data-analyst">
-      <div class="folder-tab"><span class="folder-count">SQL, Python, Excel, Power BI</span></div>
-      <div class="folder-body">
-        <span class="folder-title">Data Analyst</span>
-        <p class="folder-desc">Bazaarline, an online store: SQL and Python, plus Excel pivots and a Power BI dashboard.</p>
-        <span class="folder-link">Start practising &rarr;</span>
-      </div>
+    <a class="folder fd f-sql" href="/practice?role=data-analyst">
+      <span class="folder-tab"><span class="folder-count">SQL, Python, Excel, Power BI</span></span><span class="fd-paper fd-p1" style="background-image:url(/assets/art/thumb/da1.webp)" aria-hidden="true"></span><span class="fd-paper fd-p2" style="background-image:url(/assets/art/thumb/da2.webp)" aria-hidden="true"></span>
+      <span class="folder-body"><span class="folder-title">Data Analyst</span><span class="folder-desc">Bazaarline, an online store: SQL, Python, Excel pivots and a Power BI dashboard.</span><span class="fd-foot"><span class="folder-link">Start practising</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
     </a>
-    <a class="folder f-python" href="/practice?role=business-analyst">
-      <div class="folder-tab"><span class="folder-count">SQL + Python</span></div>
-      <div class="folder-body">
-        <span class="folder-title">Business Analyst</span>
-        <p class="folder-desc">Urbanmart, a retail chain: targets vs actuals, footfall, SLA breaches and store rankings.</p>
-        <span class="folder-link">Start practising &rarr;</span>
-      </div>
+    <a class="folder fd f-python" href="/practice?role=business-analyst">
+      <span class="folder-tab"><span class="folder-count">SQL + Python</span></span><span class="fd-paper fd-p1" style="background-image:url(/assets/art/thumb/op1.webp)" aria-hidden="true"></span><span class="fd-paper fd-p2" style="background-image:url(/assets/art/thumb/op2.webp)" aria-hidden="true"></span>
+      <span class="folder-body"><span class="folder-title">Business Analyst</span><span class="folder-desc">Urbanmart, a retail chain: targets, footfall, late orders and store rankings.</span><span class="fd-foot"><span class="folder-link">Start practising</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
     </a>
-    <a class="folder f-excel" href="/practice?role=data-scientist">
-      <div class="folder-tab"><span class="folder-count">SQL + Python</span></div>
-      <div class="folder-body">
-        <span class="folder-title">Data Scientist</span>
-        <p class="folder-desc">Streamly, a subscription app: churn drivers, A/B test readout, feature tables and baselines.</p>
-        <span class="folder-link">Start practising &rarr;</span>
-      </div>
+    <a class="folder fd f-excel" href="/practice?role=data-scientist">
+      <span class="folder-tab"><span class="folder-count">SQL + Python</span></span><span class="fd-paper fd-p1" style="background-image:url(/assets/art/thumb/ds1.webp)" aria-hidden="true"></span><span class="fd-paper fd-p2" style="background-image:url(/assets/art/thumb/ds2.webp)" aria-hidden="true"></span>
+      <span class="folder-body"><span class="folder-title">Data Scientist</span><span class="folder-desc">Streamly, a subscription app: churn, an A/B test and feature tables.</span><span class="fd-foot"><span class="folder-link">Start practising</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
     </a>
-    <a class="folder f-viz" href="/practice?role=data-engineer">
-      <div class="folder-tab"><span class="folder-count">SQL + Python</span></div>
-      <div class="folder-body">
-        <span class="folder-title">Data Engineer</span>
-        <p class="folder-desc">Cartwheel, an event pipeline: deduplication, slowly changing dimensions and incremental loads.</p>
-        <span class="folder-link">Start practising &rarr;</span>
-      </div>
+    <a class="folder fd f-viz" href="/practice?role=data-engineer">
+      <span class="folder-tab"><span class="folder-count">SQL + Python</span></span><span class="fd-paper fd-p1" style="background-image:url(/assets/art/thumb/de1.webp)" aria-hidden="true"></span><span class="fd-paper fd-p2" style="background-image:url(/assets/art/thumb/de2.webp)" aria-hidden="true"></span>
+      <span class="folder-body"><span class="folder-title">Data Engineer</span><span class="folder-desc">Cartwheel, an event pipeline: duplicates, history tables and daily loads.</span><span class="fd-foot"><span class="folder-link">Start practising</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
     </a>
   </div>
+  </section>
+
+  <!-- MORE WAYS TO START -->
+  <section class="hm-sec">
+    <div class="hm-head"><div><h2 class="section-title">More ways to start</h2></div></div>
+    <div class="hm-more">
+      <a href="/datasets"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></svg><b>All datasets</b><span>Every topic in one list, by industry</span></a>
+      <a href="/skills"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><b>Practice questions</b><span>SQL, Excel, Python and Power BI</span></a>
+      <a href="/sql-project-ideas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.800 1-2.500A6 6 0 0 0 12 3Z"/></svg><b>SQL project ideas</b><span>With the datasets to build them</span></a>
+      <a href="/blog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2ZM20 5a2 2 0 0 0-2-2h-5v18h5a2 2 0 0 0 2-2Z"/></svg><b>Guides</b><span>Short reads with working code</span></a>
+    </div>
+  </section>
 
   <!-- RECENTLY ADDED -->
   <div class="list-card">
@@ -274,50 +228,25 @@
 <!-- PROFILE PANEL -->
 <div class="overlay" id="overlay" onclick="if(event.target===this) closePanel()">
   <div class="panel">
-    <button class="panel-close" onclick="closePanel()">&times;</button>
-
-    <div class="panel-profile">
-      <div class="panel-avatar" id="panelAvatar">YC</div>
-      <div class="panel-display-name" id="panelDisplayName">Guest</div>
-      <div class="panel-handle" id="panelUsername"></div>
-      <a href="/settings#profile" class="panel-edit-link" id="panelEditLink">Edit profile</a>
+    <button class="panel-close" onclick="closePanel()" aria-label="Close">&times;</button>
+    <div class="pf-card">
+      <div class="panel-avatar" id="panelAvatar">?</div>
+      <div class="pf-who"><div class="panel-display-name" id="panelDisplayName">Guest</div><div class="panel-handle" id="panelUsername"></div><div class="pf-mail" id="panelEmailRow"><span id="panelEmail"></span></div></div>
+      <a href="/settings#profile" class="panel-edit-link" id="panelEditLink">Edit</a>
     </div>
-
-    <div class="panel-section">
-      <div class="panel-section-title">ACCOUNT</div>
-      <a href="/settings#email" class="panel-menu-row" id="panelEmailRow">
-        <div class="panel-menu-info">
-          <div class="panel-menu-label">Email</div>
-          <div class="panel-menu-value" id="panelEmail">Not logged in</div>
-        </div>
-        <span class="panel-menu-arrow">&rsaquo;</span>
-      </a>
+    <div class="pf-guest" id="pfGuest" hidden><p>Save projects, keep your progress and earn certificates.</p><a class="k-btn k-btn-brand k-btn-lg" href="/auth" id="panelLoginBtn">Log in or sign up</a></div>
+    <div id="pfUser" hidden>
+      <div class="pf-stats"><a href="/purchases"><b id="pfProjects">&ndash;</b><span>Projects</span></a><a href="/settings#certificates"><b id="pfCerts">&ndash;</b><span>Certificates</span></a><a href="/leaderboard"><b id="pfPoints">&ndash;</b><span>Points</span></a></div>
+      <a class="pf-next" id="pfNext" href="/free" hidden><small id="pfNextK">Continue</small><b id="pfNextT"></b><i>&rarr;</i></a>
     </div>
-
-    <div class="panel-section">
-      <div class="panel-section-title">PREFERENCES</div>
-      <a href="/settings" class="panel-menu-row panel-menu-link">
-        <span class="panel-menu-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </span>
-        <span class="panel-menu-text">Settings</span>
-        <span class="panel-menu-arrow">&rsaquo;</span>
-      </a>
-
-      <button type="button" class="panel-menu-row panel-menu-link panel-menu-danger" id="panelLogoutBtn" onclick="handleLogout()" hidden>
-        <span class="panel-menu-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        </span>
-        <span class="panel-menu-text">Log out</span>
-      </button>
-
-      <a href="/auth" class="panel-menu-row panel-menu-link" id="panelLoginBtn">
-        <span class="panel-menu-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-        </span>
-        <span class="panel-menu-text">Log in</span>
-      </a>
-    </div>
+    <nav class="pf-list" aria-label="Your account">
+      <a href="/purchases" class="pf-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5ZM9 7a3 3 0 0 1 6 0"/></svg><span>Your library</span><i>&rsaquo;</i></a>
+      <a href="/saved" class="pf-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg><span>Saved</span><i>&rsaquo;</i></a>
+      <a href="/leaderboard" class="pf-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg><span>Leaderboard</span><i>&rsaquo;</i></a>
+      <a href="/settings" class="pf-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span><i>&rsaquo;</i></a>
+      <button type="button" class="pf-row" id="pfTheme" onclick="pfToggleTheme()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6.500 6.500 0 0 0 10 10Z"/></svg><span>Dark theme</span><em class="pf-switch" id="pfSwitch"></em></button>
+      <button type="button" class="pf-row pf-out" id="panelLogoutBtn" onclick="handleLogout()" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Log out</span></button>
+    </nav>
 
     <div style="flex:1;"></div>
 
@@ -352,6 +281,7 @@
 <script src="config.js"></script>
 <script src="profile.js"></script>
 <script src="script.js"></script>
+<script src="home.js"></script>
 <script>
 // Home search goes to the search page with the query filled in.
 (function(){
@@ -426,6 +356,7 @@
         if (lk) lk.textContent = 'Coming soon, tell us what you need';
         return;
       }
+      if (card.classList.contains('is-soon')) { card.classList.remove('is-soon'); card.querySelector('.folder-link').textContent = 'View datasets'; }
       el.textContent = n + (n === 1 ? ' dataset' : ' datasets');
       if (n < 3) { el.textContent += ' \u00b7 more coming'; card.classList.add('is-thin'); }
       if (card.getAttribute('href') === '#categories') {

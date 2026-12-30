@@ -1,23 +1,9 @@
 (function(){
 // === TYPEWRITER + FACE ANIMATION ===
-const phrases = [
-  "KOJOH",
-  "Datasets nobody else's portfolio is built on."
-];
 const target = document.getElementById('typeTarget');
 const heroTitle = document.getElementById('heroTitle');
 const faceLayer = document.getElementById('faceLayer');
-let phraseIndex = 0, charIndex = 0, deleting = false;
-
-function updateSizeClass(){
-  if(!heroTitle) return;
-  if(phraseIndex === 0){
-    heroTitle.classList.add('brand-size');
-  } else {
-    heroTitle.classList.remove('brand-size');
-  }
-}
-updateSizeClass();
+let charIndex = 0;
 
 function renderText(str){
   if(!target) return;
@@ -149,41 +135,30 @@ function buildFace(){
   }, 1600);
 }
 
+// The word is typed once and stays. After that only the face moves: a blink now and then.
 function typeLoop(){
-  const current = phrases[phraseIndex];
-  if(!deleting){
-    charIndex++;
-    renderText(current.slice(0, charIndex));
-    if(charIndex === current.length){
-      deleting = true;
-      if(phraseIndex === 0) buildFace();
-      setTimeout(() => { clearFace(); typeLoop(); }, 3200);
-      return;
-    }
-    setTimeout(typeLoop, phraseIndex === 0 ? 130 : 50);
-  } else {
-    charIndex--;
-    renderText(current.slice(0, charIndex));
-    if(charIndex === 0){
-      deleting = false;
-      phraseIndex = (phraseIndex + 1) % phrases.length;
-      updateSizeClass();
-      setTimeout(typeLoop, 600);
-      return;
-    }
-    setTimeout(typeLoop, 30);
-  }
+  charIndex++;
+  renderText('KOJOH'.slice(0, charIndex));
+  if(charIndex < 5){ setTimeout(typeLoop, 120); return; }
+  const cur = heroTitle.querySelector('.cursor'); if(cur) cur.style.display = 'none';
+  buildFace();
+  if(window.__kojohBlink) clearInterval(window.__kojohBlink);
+  window.__kojohBlink = setInterval(() => {
+    if(!document.contains(faceLayer)){ clearInterval(window.__kojohBlink); return; }
+    faceLayer.classList.add('blink'); setTimeout(() => faceLayer.classList.remove('blink'), 170);
+  }, 4200);
 }
 
 if (target && heroTitle && faceLayer) {
-  const prefersReducedType = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(prefersReducedType){
-    phraseIndex = 1;
-    renderText(phrases[1]);
-    updateSizeClass();
-  } else {
-    typeLoop();
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Letter widths change when the web font arrives, so place the face after it.
+  const go = () => { if(still){ renderText('KOJOH'); const c = heroTitle.querySelector('.cursor'); if(c) c.style.display = 'none'; buildFace(); } else typeLoop(); };
+  (document.fonts && document.fonts.load ? Promise.race([document.fonts.load('700 80px "Space Grotesk"'), new Promise(r => setTimeout(r, 1200))]) : Promise.resolve()).then(go, go);
+  if(!window.__kojohFaceResize){
+    window.__kojohFaceResize = true; let t = null, w = innerWidth;
+    window.addEventListener('resize', () => { if(innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(() => window.kojohPlaceFace && window.kojohPlaceFace(), 200); });
   }
+  window.kojohPlaceFace = () => { if(charIndex >= 5 || still) buildFace(); };
 }
 
 // === SERVICE WORKER (register once per browser session) ===

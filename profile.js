@@ -19,12 +19,14 @@
     setText('navAvatar', '?');
     setText('navAvatarMobile', '?');
     setText('navName', 'Log in');
+    setText('welcomeName', 'Welcome to');
     var ml = $('menuLogin'); if (ml) ml.hidden = false;
     var ww = $('welcomeWord'); if (ww) ww.hidden = true;
     setText('panelAvatar', '?');
     setText('panelDisplayName', 'Guest');
     setText('panelUsername', 'Not signed in');
-    setText('panelEmail', 'Sign in to see your email');
+    setText('panelEmail', '');
+    var pg = $('pfGuest'), pu = $('pfUser'); if (pg) pg.hidden = false; if (pu) pu.hidden = true;
     var editLink = $('panelEditLink'); if (editLink) editLink.hidden = true;
     var emailRow = $('panelEmailRow'); if (emailRow) emailRow.style.pointerEvents = 'none';
     var logoutBtn = $('panelLogoutBtn'); if (logoutBtn) logoutBtn.hidden = true;
@@ -52,7 +54,18 @@
     var emailRow = $('panelEmailRow'); if (emailRow) emailRow.style.pointerEvents = '';
     var logoutBtn = $('panelLogoutBtn'); if (logoutBtn) logoutBtn.hidden = false;
     if (window.kojohLoadMe) window.kojohLoadMe();
+    var pg = $('pfGuest'), pu = $('pfUser'); if (pg) pg.hidden = true; if (pu) pu.hidden = false;
+    if (window.kojohMyStats) window.kojohMyStats().then(paintStats);
     var loginBtn = $('panelLoginBtn'); if (loginBtn) loginBtn.hidden = true;
+  }
+
+  function paintStats(st) {
+    if (!st) return;
+    setText('pfProjects', st.projects); setText('pfCerts', st.certs); setText('pfPoints', st.points);
+    var n = $('pfNext'); if (!n) return;
+    setText('pfNextK', st.last ? 'Continue' : 'Start here');
+    setText('pfNextT', st.last ? st.last.title.split(':')[0] : 'Pick your first free project');
+    n.setAttribute('href', st.last ? '/dataset?slug=' + encodeURIComponent(st.last.slug) : '/free'); n.hidden = false;
   }
 
   window.handleLogout = async function () {

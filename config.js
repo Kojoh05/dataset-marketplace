@@ -371,7 +371,7 @@ window.kojohInitials = function(first, last, username, email){
 };
 window.kojohPaintAvatars = function(me){
   var wn = document.getElementById('welcomeName');
-  if (wn) wn.textContent = (me && (me.first || me.name)) || 'there';
+  if (wn) wn.textContent = me ? (me.first || me.name || 'back') : 'Welcome to';
   ['navAvatar', 'navAvatarMobile', 'panelAvatar'].forEach(function(id){
     var el = document.getElementById(id);
     if (!el) return;
@@ -380,6 +380,22 @@ window.kojohPaintAvatars = function(me){
       el.style.overflow = 'hidden';
     } else if (me) el.textContent = me.initials;
   });
+};
+// Projects, certificates and points of the signed-in learner. Shown on the profile card.
+window.kojohMyStats = function(){
+  var s = window.kojohSupa && window.kojohSupa(); if (!s) return Promise.resolve(null);
+  return s.auth.getSession().then(function(r){
+    var u = r.data && r.data.session && r.data.session.user; if (!u) return null;
+    return Promise.all([
+      s.from('purchases').select('dataset_id, purchased_at, datasets(title, slug)').eq('user_id', u.id).order('purchased_at', { ascending: false }),
+      s.from('practice_certificates').select('code').eq('user_id', u.id).eq('status', 'issued'),
+      s.from('challenge_submissions').select('points').eq('user_id', u.id)
+    ]).then(function(q){
+      var last = (q[0].data || []).filter(function(x){ return x.datasets; })[0];
+      return { projects: (q[0].data || []).length, certs: (q[1].data || []).length, last: last ? last.datasets : null,
+        points: (q[2].data || []).reduce(function(a, x){ return a + (Number(x.points) || 0); }, 0) };
+    });
+  }).catch(function(){ return null; });
 };
 window.kojohLoadMe = function(){
   var s = window.kojohSupa && window.kojohSupa();
