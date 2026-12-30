@@ -453,6 +453,8 @@
   function stockLine(){
     var sh = STATE.shelf;
     if (!sh || !sh.licenses_total) return '';
+    // Packs repeat after they run out on these, so a "left" counter would not be true.
+    if (((STATE.ds || {}).meta || {}).overflow === 'clone') return '';
     var pct = Math.max(0, Math.min(100, 100 * sh.licenses_left / sh.licenses_total));
     var low = pct <= 20;
     return '<div class="k-buy-stock' + (low ? ' low' : '') + '"><span>' + nf(sh.licenses_left) + ' of ' + nf(sh.licenses_total) + ' licenses left</span>'
@@ -633,7 +635,7 @@
       });
       return lockWrap(inner, (lp.total_tasks || 0) + ' challenges, locked',
         'Unlock to get your own personalised task pack. Every buyer works the identical task set '
-        + 'in their own shuffled order, so no two people can copy each other.');
+        + 'in a shuffled order, with a personal brief.');
     }
 
     var pack = STATE.lic.task_pack || { phases: [] };

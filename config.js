@@ -241,7 +241,7 @@ window.kojohDsCard = function(d, opts){
     if (pv.columns) h += '<span class="k-chip">' + pv.columns.length + ' cols</span>';
   }
   var s = opts.shelf;
-  if (!opts.owned && s && s.licenses_total && (s.licenses_left / s.licenses_total) <= 0.2) {
+  if (!opts.owned && s && s.licenses_total && (d.meta || {}).overflow !== 'clone' && (s.licenses_left / s.licenses_total) <= 0.2) {
     h += '<span class="k-dscard-flag k-dscard-flag-low">' + s.licenses_left + ' left</span>';
   }
   h += '</div>';

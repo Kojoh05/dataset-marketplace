@@ -361,7 +361,7 @@ Dataset: 104,089 rows, 42 columns | Tasks: 18 plus 3 stretch | Time: about 10 to
 In short: A year of billing exports, goods received notes, opening stock and the expiry register from six fictional pharmacies in Indore. Medicines expire on the shelf every month and nobody knows why. You clean six messy files, rebuild stock by batch and find which stores, distributors, schemes and habits turn stock into expiry loss.
 
 ## Datasets and practice questions
-- [Datasets for data analyst projects](https://www.kojohhi.com/datasets): 20 messy datasets, 6 free, plus a small practice CSV with no sign-in
+- [Datasets for data analyst projects](https://www.kojohhi.com/datasets): 66 messy datasets, 13 free, plus a small practice CSV with no sign-in
 - [SQL practice questions](https://www.kojohhi.com/sql-practice-questions): 25 questions with answers and 8 tasks with solutions
 - [Excel practice questions](https://www.kojohhi.com/excel-practice-questions)
 - [Python and pandas practice questions](https://www.kojohhi.com/python-pandas-practice-questions)
@@ -376,3 +376,371 @@ URL: https://www.kojohhi.com/projects/ozora-support-tickets-free
 Folder: Creators Data | Level: intermediate | Price: free | Tools: SQL, Excel, Power BI, Python
 Idea by Yash Chauhan (KOJOH Creators). Data built and checked by the KOJOH data team.
 In short: two years of helpdesk tickets from a fictional Indian appliance brand. Clean the export and find which products, couriers, agents and seasons drive complaints, refunds and low CSAT.
+
+## Empty Rooms: Goa Hotel Bookings
+URL: https://www.kojohhi.com/projects/empty-rooms-goa-hotel-bookings
+Track: Data Analyst | Level: intermediate | Price: Rs 149 | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Hotel booking dataset, 28,374 rows, 17 columns, CSV | Tasks: 17 | Time: about 8 to 12 hours
+
+In short: Ten hotels, full calendars in December and still not enough profit. Meera thinks one property is giving rooms away and one room type keeps getting cancelled. Synthetic data; Sagar Stays is a fictional company.
+Project ideas it covers: Hotel booking analysis; Margin by hotel and room type; Discount leakage against a policy; Cancelled rate analysis; Monthly targets against actual sales.
+
+## Biryani and Bills: A Hyderabad Restaurant Chain
+URL: https://www.kojohhi.com/projects/biryani-billing-restaurant-sales-free
+Track: Data Analyst | Level: beginner | Price: free | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Restaurant sales dataset, 12,164 rows, 17 columns, CSV | Tasks: 17 | Time: about 5 to 8 hours
+
+In short: Eight outlets sell the same menu, but the profit is very different. Farhan wants to know which outlet, which dish type and which month hurt him. Synthetic data; Nawab Handi is a fictional company.
+Project ideas it covers: Restaurant sales analysis; Margin by outlet and dish type; Discount leakage against a policy; Cancelled rate analysis; Monthly targets against actual sales.
+
+## Cold Brew, Thin Margin: Bengaluru Coffee Shops
+URL: https://www.kojohhi.com/projects/cold-brew-coffee-shop-sales
+Track: Data Analyst | Level: beginner | Price: Rs 49 | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Coffee shop sales dataset, 16,217 rows, 17 columns, CSV | Tasks: 17 | Time: about 5 to 8 hours
+
+In short: Nine cafes, long queues and a thin margin. Ananya wants to see which cafe over-discounts and which drink keeps getting remade. Synthetic data; Filter & Foam is a fictional company.
+Project ideas it covers: Coffee shop sales analysis; Margin by cafe and drink type; Discount leakage against a policy; Refunded rate analysis; Monthly targets against actual sales.
+
+## Friday First Show: Cinema Ticket Sales
+URL: https://www.kojohhi.com/projects/friday-first-show-movie-tickets
+Track: Data Analyst | Level: beginner | Price: Rs 79 | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Movie ticket sales dataset, 22,296 rows, 17 columns, CSV | Tasks: 17 | Time: about 5 to 8 hours
+
+In short: Ten cinemas, big opening weekends and empty Tuesday halls. Rohit wants to know where seats are sold too cheap and which films people cancel. Synthetic data; Chitra Screens is a fictional company.
+Project ideas it covers: Movie ticket sales analysis; Margin by cinema and film type; Discount leakage against a policy; Cancelled rate analysis; Monthly targets against actual sales.
+
+## The January Rush: Gym Membership Sales
+URL: https://www.kojohhi.com/projects/january-gym-membership-sales
+Track: Data Analyst | Level: beginner | Price: Rs 99 | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Gym membership dataset, 11,153 rows, 17 columns, CSV | Tasks: 17 | Time: about 5 to 8 hours
+
+In short: Everybody joins in January and the money is gone by March. Vikram wants to know which gym discounts too much and which plan gets refunded. Synthetic data; Loha Fitness is a fictional company.
+Project ideas it covers: Gym membership analysis; Margin by gym and plan; Discount leakage against a policy; Refunded rate analysis; Monthly targets against actual sales.
+
+## Basket Case: UK Supermarket Sales
+URL: https://www.kojohhi.com/projects/basket-case-uk-supermarket-sales
+Track: Data Analyst | Level: intermediate | Price: Rs 149 | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Supermarket sales dataset, 48,636 rows, 17 columns, CSV | Tasks: 17 | Time: about 8 to 12 hours
+
+In short: Twelve stores across England and Scotland, one shared price list and very different results. Harriet needs the reasons store by store. Synthetic data; Fenwick Fresh is a fictional company.
+Project ideas it covers: Supermarket sales analysis; Margin by store and aisle; Discount leakage against a policy; Refunded rate analysis; Monthly targets against actual sales.
+
+## Booked, Not Built: Pune Flat Bookings
+URL: https://www.kojohhi.com/projects/booked-not-built-pune-real-estate
+Track: Data Analyst | Level: hard | Price: Rs 249 | Tools: SQL, Excel, Power BI, Python | Good for: Data Analyst, Business Analyst
+Dataset: Real estate sales dataset, 7,303 rows, 17 columns, CSV | Tasks: 17 | Time: about 12 to 18 hours
+
+In short: The board celebrates bookings. The bank account does not agree. Nilesh needs cancellations, discounts and targets told honestly, project by project. Synthetic data; Sahyadri Homes is a fictional company.
+Project ideas it covers: Real estate sales analysis; Margin by project and flat type; Discount leakage against a policy; Cancelled rate analysis; Monthly targets against actual sales.
+
+## Middle Seat: Airline Ticket Bookings
+URL: https://www.kojohhi.com/projects/middle-seat-airline-ticket-bookings
+Track: Data Analyst | Level: hard | Price: Rs 299 | Tools: SQL, Power BI, Python | Good for: Data Analyst, Business Analyst
+Dataset: Airline booking dataset, 62,818 rows, 17 columns, CSV | Tasks: 17 | Time: about 12 to 18 hours
+
+In short: A regional airline fills its planes and still misses its route targets. Kavya wants the fare leakage, the cancellations and one bad month explained. Synthetic data; Udaan Setu Air is a fictional company.
+Project ideas it covers: Airline booking analysis; Margin by route and fare class; Discount leakage against a policy; Cancelled rate analysis; Monthly targets against actual sales.
+
+## Policy and Promises: Insurance Branch Sales
+URL: https://www.kojohhi.com/projects/policy-and-promises-insurance-sales
+Track: Data Analyst | Level: intermediate | Price: Rs 199 | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Insurance sales dataset, 19,257 rows, 17 columns, CSV | Tasks: 17 | Time: about 8 to 12 hours
+
+In short: Branches chase premium, then customers cancel in the free-look period. Sunita wants to know which branch and which product to fix first. Synthetic data; Bharosa Cover is a fictional company.
+Project ideas it covers: Insurance sales analysis; Margin by branch and product; Discount leakage against a policy; Cancelled rate analysis; Monthly targets against actual sales.
+
+## Making Charges: Jewellery Showroom Sales
+URL: https://www.kojohhi.com/projects/making-charges-jewellery-sales
+Track: Data Analyst | Level: intermediate | Price: Rs 199 | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Jewellery sales dataset, 9,632 rows, 17 columns, CSV | Tasks: 17 | Time: about 8 to 12 hours
+
+In short: Gold prices went up, and so did the discounts on making charges. Lakshmi wants to know which showroom gives away the margin. Synthetic data; Kanchan & Daughters is a fictional company.
+Project ideas it covers: Jewellery sales analysis; Margin by showroom and jewellery type; Discount leakage against a policy; Returned rate analysis; Monthly targets against actual sales.
+
+## Full Signal: Mobile Phone Shop Sales
+URL: https://www.kojohhi.com/projects/five-g-mobile-phone-sales-free
+Track: Data Analyst | Level: beginner | Price: free | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Mobile phone sales dataset, 9,125 rows, 17 columns, CSV | Tasks: 17 | Time: about 5 to 8 hours
+
+In short: Eight mobile shops in Gujarat, one owner and a cupboard full of returned phones. Imran wants to see which shop and which price band cause trouble. Synthetic data; Bijli Mobiles is a fictional company.
+Project ideas it covers: Mobile phone sales analysis; Margin by shop and price band; Discount leakage against a policy; Returned rate analysis; Monthly targets against actual sales.
+
+## Flat Pack, Big Problem: US Furniture Store
+URL: https://www.kojohhi.com/projects/flat-pack-us-furniture-ecommerce
+Track: Data Analyst | Level: intermediate | Price: Rs 149 | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Furniture sales dataset, 26,348 rows, 17 columns, CSV | Tasks: 17 | Time: about 8 to 12 hours
+
+In short: Sofas sell well online and come back even better. Danielle needs the true profit after returns for every fulfilment centre. Synthetic data; Maple & Pine Home is a fictional company.
+Project ideas it covers: Furniture sales analysis; Margin by warehouse and product line; Discount leakage against a policy; Returned rate analysis; Monthly targets against actual sales.
+
+## Dog-Eared: Independent Bookstore Sales
+URL: https://www.kojohhi.com/projects/dog-eared-bookstore-sales
+Track: Data Analyst | Level: beginner | Price: Rs 49 | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Bookstore sales dataset, 8,617 rows, 17 columns, CSV | Tasks: 17 | Time: about 5 to 8 hours
+
+In short: Seven bookshops, one loved brand and a stock room of returns. Debjani wants the numbers behind each shop and shelf. Synthetic data; Panna Books is a fictional company.
+Project ideas it covers: Bookstore sales analysis; Margin by bookshop and genre; Discount leakage against a policy; Returned rate analysis; Monthly targets against actual sales.
+
+## Meter Down: Petrol Pump Sales
+URL: https://www.kojohhi.com/projects/meter-down-petrol-pump-sales
+Track: Data Analyst | Level: intermediate | Price: Rs 99 | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Petrol pump sales dataset, 38,504 rows, 17 columns, CSV | Tasks: 17 | Time: about 8 to 12 hours
+
+In short: Ten pumps on Punjab highways. Fuel margins are tiny, so one careless discount or one bad month eats the year. Gurpreet wants to see it. Synthetic data; Highway Fuels is a fictional company.
+Project ideas it covers: Petrol pump sales analysis; Margin by pump and product; Discount leakage against a policy; Voided rate analysis; Monthly targets against actual sales.
+
+## No Show, No Glow: Salon Appointments
+URL: https://www.kojohhi.com/projects/no-show-salon-appointments
+Track: Data Analyst | Level: beginner | Price: Rs 79 | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Salon appointment dataset, 14,190 rows, 17 columns, CSV | Tasks: 17 | Time: about 5 to 8 hours
+
+In short: The appointment book is full and the chairs are not. Neha wants to know who cancels, which salon discounts and which service pays. Synthetic data; Roop Studio is a fictional company.
+Project ideas it covers: Salon appointment analysis; Margin by salon and service; Discount leakage against a policy; No-show rate analysis; Monthly targets against actual sales.
+
+## Watched 10 Percent: Online Course Sales
+URL: https://www.kojohhi.com/projects/watched-ten-percent-online-course-sales-free
+Track: Data Analyst | Level: beginner | Price: free | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Online course sales dataset, 9,935 rows, 17 columns, CSV | Tasks: 17 | Time: about 5 to 8 hours
+
+In short: Course sales look great on launch day. Then the refunds arrive. Aditya wants to know which team, which course and which month caused them. Synthetic data; Seekho Circle is a fictional company.
+Project ideas it covers: Online course sales analysis; Margin by sales team and course; Discount leakage against a policy; Refunded rate analysis; Monthly targets against actual sales.
+
+## Notice Period: Employee Attrition Prediction
+URL: https://www.kojohhi.com/projects/notice-period-employee-attrition
+Track: Data Scientist | Level: hard | Price: Rs 249 | Tools: Python, Machine Learning, SQL | Good for: Data Scientist, Data Analyst
+Dataset: Employee attrition dataset, 14,190 rows, 15 columns, CSV | Tasks: 18 | Time: about 12 to 18 hours
+
+In short: People leave, and HR hears about it on the last day. Pooja wants to know who is likely to resign in the next quarter, and why. Synthetic data; Ananta Tech Services is a fictional company.
+Project ideas it covers: Employee attrition prediction; Finding a column that leaks the answer; Time based train and test split; Missing values that look like numbers; Choosing a cut-off from costs.
+
+## Swipe, Stop: Credit Card Fraud Detection
+URL: https://www.kojohhi.com/projects/swipe-stop-credit-card-fraud
+Track: Data Scientist | Level: hard | Price: Rs 499 | Tools: Python, Machine Learning, SQL | Good for: Data Scientist, Data Analyst
+Dataset: Credit card fraud dataset, 91,179 rows, 15 columns, CSV | Tasks: 18 | Time: about 12 to 18 hours
+
+In short: Fraud is under 2% of transactions and costs crores. Block too much and good customers leave. Arvind needs a model and a sensible cut-off. Synthetic data; Suraksha Cards is a fictional company.
+Project ideas it covers: Credit card fraud prediction; Finding a column that leaks the answer; Time based train and test split; Missing values that look like numbers; Choosing a cut-off from costs.
+
+## A Bumper Story: Insurance Claim Fraud
+URL: https://www.kojohhi.com/projects/bumper-story-insurance-claim-fraud
+Track: Data Scientist | Level: hard | Price: Rs 399 | Tools: Python, Machine Learning, SQL | Good for: Data Scientist, Data Analyst
+Dataset: Insurance claim dataset, 24,321 rows, 15 columns, CSV | Tasks: 18 | Time: about 12 to 18 hours
+
+In short: Investigators can check only one claim in ten. Shalini wants them to check the right one. Synthetic data; Kavach Motor Insurance is a fictional company.
+Project ideas it covers: Insurance claim prediction; Finding a column that leaks the answer; Time based train and test split; Missing values that look like numbers; Choosing a cut-off from costs.
+
+## Last Recharge: Telecom Customer Churn
+URL: https://www.kojohhi.com/projects/last-recharge-telecom-churn
+Track: Data Scientist | Level: hard | Price: Rs 299 | Tools: Python, Machine Learning, SQL | Good for: Data Scientist, Data Analyst
+Dataset: Telecom churn dataset, 42,556 rows, 15 columns, CSV | Tasks: 18 | Time: about 12 to 18 hours
+
+In short: Customers do not say goodbye, they just stop recharging. Joseph can call 10% of them each month. Which 10%? Synthetic data; Taar Mobile is a fictional company.
+Project ideas it covers: Telecom churn prediction; Finding a column that leaks the answer; Time based train and test split; Missing values that look like numbers; Choosing a cut-off from costs.
+
+## Square Feet: House Price Prediction, Hyderabad
+URL: https://www.kojohhi.com/projects/square-feet-house-price-prediction
+Track: Data Scientist | Level: intermediate | Price: Rs 199 | Tools: Python, Machine Learning, SQL | Good for: Data Scientist, Data Analyst
+Dataset: House price dataset, 12,165 rows, 15 columns, CSV | Tasks: 18 | Time: about 8 to 12 hours
+
+In short: Agents quote prices by feeling. Srinivas wants a fair price for every flat, and a list of the ones that are badly quoted. Synthetic data; GharDekho Realty is a fictional company.
+Project ideas it covers: House price prediction; Finding a column that leaks the answer; Time based train and test split; Missing values that look like numbers; Error size and bias checks.
+
+## Second Owner: Used Car Price Prediction
+URL: https://www.kojohhi.com/projects/second-owner-used-car-price-free
+Track: Data Scientist | Level: beginner | Price: free | Tools: Python, Machine Learning, SQL | Good for: Data Scientist, Data Analyst
+Dataset: Used car price dataset, 7,604 rows, 15 columns, CSV | Tasks: 18 | Time: about 5 to 8 hours
+
+In short: A used car dealer buys too high and sells too low. Harpreet wants a simple price model he can trust at the auction. Synthetic data; Purani Gaadi is a fictional company.
+Project ideas it covers: Used car price prediction; Finding a column that leaks the answer; Time based train and test split; Missing values that look like numbers; Error size and bias checks.
+
+## The Back Bench: Student Dropout Prediction
+URL: https://www.kojohhi.com/projects/back-bench-student-dropout-prediction
+Track: Data Scientist | Level: intermediate | Price: Rs 149 | Tools: Python, Machine Learning, SQL | Good for: Data Scientist, Data Analyst
+Dataset: Student performance dataset, 11,150 rows, 15 columns, CSV | Tasks: 18 | Time: about 8 to 12 hours
+
+In short: By the time a student stops coming, it is too late. Dr. Pillai wants a list of students to help in the first eight weeks. Synthetic data; Vidya Sagar Colleges is a fictional company.
+Project ideas it covers: Student performance prediction; Finding a column that leaks the answer; Time based train and test split; Missing values that look like numbers; Choosing a cut-off from costs.
+
+## Do Not Disturb: Bank Marketing Calls
+URL: https://www.kojohhi.com/projects/do-not-disturb-bank-marketing-calls
+Track: Data Scientist | Level: intermediate | Price: Rs 199 | Tools: Python, Machine Learning, SQL | Good for: Data Scientist, Data Analyst
+Dataset: Bank marketing dataset, 30,397 rows, 15 columns, CSV | Tasks: 18 | Time: about 8 to 12 hours
+
+In short: A call centre dials thousands of people to sell fixed deposits, and most hang up. Ritu wants fewer calls and the same deposits. Synthetic data; Janata Nidhi Bank is a fictional company.
+Project ideas it covers: Bank marketing prediction; Finding a column that leaks the answer; Time based train and test split; Missing values that look like numbers; Choosing a cut-off from costs.
+
+## Before It Breaks: Predictive Maintenance
+URL: https://www.kojohhi.com/projects/before-it-breaks-predictive-maintenance
+Track: Data Scientist | Level: hard | Price: Rs 399 | Tools: Python, Machine Learning, SQL | Good for: Data Scientist, Data Analyst
+Dataset: Predictive maintenance dataset, 48,632 rows, 15 columns, CSV | Tasks: 18 | Time: about 12 to 18 hours
+
+In short: One broken machine stops a whole line. Manoj gets sensor readings every shift and wants a warning one week before a failure. Synthetic data; Trishul Auto Parts is a fictional company.
+Project ideas it covers: Predictive maintenance model; Finding a column that leaks the answer; Time based train and test split; Missing values that look like numbers; Choosing a cut-off from costs.
+
+## A Good Monsoon: Crop Yield Prediction
+URL: https://www.kojohhi.com/projects/good-monsoon-crop-yield-prediction
+Track: Data Scientist | Level: intermediate | Price: Rs 149 | Tools: Python, Machine Learning, SQL | Good for: Data Scientist, Data Analyst
+Dataset: Crop yield dataset, 10,138 rows, 15 columns, CSV | Tasks: 18 | Time: about 8 to 12 hours
+
+In short: A farmer group wants to plan storage and trucks before the harvest, not after it. Balasaheb needs yield per acre, field by field. Synthetic data; Krishi Mitra is a fictional company.
+Project ideas it covers: Crop yield prediction; Finding a column that leaks the answer; Time based train and test split; Missing values that look like numbers; Error size and bias checks.
+
+## Peak Hour: Electricity Consumption Forecast
+URL: https://www.kojohhi.com/projects/peak-hour-electricity-consumption
+Track: Data Scientist | Level: hard | Price: Rs 249 | Tools: Python, Machine Learning, SQL | Good for: Data Scientist, Data Analyst
+Dataset: Electricity consumption dataset, 26,347 rows, 15 columns, CSV | Tasks: 18 | Time: about 12 to 18 hours
+
+In short: Buy too much power and money burns, buy too little and lights go off. Deepa needs the daily demand of each feeder. Synthetic data; Roshni Power is a fictional company.
+Project ideas it covers: Electricity consumption prediction; Finding a column that leaks the answer; Time based train and test split; Missing values that look like numbers; Error size and bias checks.
+
+## Please Hold: Call Centre Performance
+URL: https://www.kojohhi.com/projects/please-hold-call-centre-performance
+Track: Business / Ops | Level: intermediate | Price: Rs 149 | Tools: SQL, Excel, Power BI | Good for: Operations Analyst, Data Analyst, Business Analyst
+Dataset: Call centre dataset, 36,480 rows, 16 columns, CSV | Tasks: 18 | Time: about 8 to 12 hours
+
+In short: Customers wait, complain and call again. Tanvi has every ticket the call centre raised and one question: where does the time go? Synthetic data; Awaaz Connect is a fictional company.
+Project ideas it covers: Call centre analysis; Turnaround time and promised time; Late share by site and team; The cost of delay in money; Finding impossible timestamps.
+
+## Pick, Pack, Panic: Warehouse Orders
+URL: https://www.kojohhi.com/projects/pick-pack-panic-warehouse-orders
+Track: Business / Ops | Level: hard | Price: Rs 249 | Tools: SQL, Power BI, Python | Good for: Operations Analyst, Data Analyst, Business Analyst
+Dataset: Warehouse order dataset, 56,741 rows, 16 columns, CSV | Tasks: 18 | Time: about 12 to 18 hours
+
+In short: Orders promise next-day dispatch. Some warehouses keep the promise, one never does, and the penalties are growing. Suresh wants proof. Synthetic data; Godaam Express is a fictional company.
+Project ideas it covers: Warehouse order analysis; Turnaround time and promised time; Late share by warehouse and shift crew; The cost of delay in money; Finding impossible timestamps.
+
+## Door to Doctor: Hospital Waiting Time
+URL: https://www.kojohhi.com/projects/door-to-doctor-hospital-waiting-time
+Track: Business / Ops | Level: hard | Price: Rs 299 | Tools: SQL, Power BI, Python | Good for: Operations Analyst, Data Analyst, Business Analyst
+Dataset: Hospital waiting time dataset, 44,583 rows, 16 columns, CSV | Tasks: 18 | Time: about 12 to 18 hours
+
+In short: In an emergency room, minutes matter. Dr. Trivedi wants to know which hospital, which hour and which kind of case waits too long. Synthetic data; Arogya Dhara Hospitals is a fictional company.
+Project ideas it covers: Hospital waiting time analysis; Turnaround time and promised time; Late share by hospital and duty team; The cost of delay in money; Finding impossible timestamps.
+
+## Have You Tried Restarting It? IT Helpdesk Tickets
+URL: https://www.kojohhi.com/projects/have-you-tried-restarting-it-helpdesk-free
+Track: Business / Ops | Level: beginner | Price: free | Tools: SQL, Excel, Power BI | Good for: Operations Analyst, Data Analyst, Business Analyst
+Dataset: IT helpdesk ticket dataset, 9,633 rows, 16 columns, CSV | Tasks: 18 | Time: about 5 to 8 hours
+
+In short: Nobody notices IT until the laptop dies. Karthik wants to show which tickets are late and what to fix first. Synthetic data; Nimbus Softworks is a fictional company.
+Project ideas it covers: IT helpdesk ticket analysis; Turnaround time and promised time; Late share by office and support team; The cost of delay in money; Finding impossible timestamps.
+
+## The Pothole Files: City Complaint Records
+URL: https://www.kojohhi.com/projects/pothole-files-municipal-complaints
+Track: Business / Ops | Level: beginner | Price: Rs 79 | Tools: SQL, Excel, Power BI | Good for: Operations Analyst, Data Analyst, Business Analyst
+Dataset: Civic complaint dataset, 15,206 rows, 16 columns, CSV | Tasks: 18 | Time: about 5 to 8 hours
+
+In short: Potholes, garbage, street lights. Citizens complain, wards reply "resolved". The commissioner wants to see how long it really takes. Synthetic data; Nagar Seva Cell is a fictional company.
+Project ideas it covers: Civic complaint analysis; Turnaround time and promised time; Late share by ward and contractor; The cost of delay in money; Finding impossible timestamps.
+
+## Token Number 47: Bank Service Requests
+URL: https://www.kojohhi.com/projects/token-number-bank-service-requests
+Track: Business / Ops | Level: beginner | Price: Rs 99 | Tools: SQL, Excel, Power BI | Good for: Operations Analyst, Data Analyst, Business Analyst
+Dataset: Bank service request dataset, 13,180 rows, 16 columns, CSV | Tasks: 18 | Time: about 5 to 8 hours
+
+In short: A new cheque book should not take two weeks. Prakash wants to find the branch, the request and the desk that slow everyone down. Synthetic data; Gramin Vikas Bank is a fictional company.
+Project ideas it covers: Bank service request analysis; Turnaround time and promised time; Late share by branch and processing desk; The cost of delay in money; Finding impossible timestamps.
+
+## Concrete Delay: Construction Site Tasks
+URL: https://www.kojohhi.com/projects/concrete-delay-construction-tasks
+Track: Business / Ops | Level: intermediate | Price: Rs 199 | Tools: Excel, Power BI, SQL | Good for: Operations Analyst, Data Analyst, Business Analyst
+Dataset: Construction project dataset, 12,674 rows, 16 columns, CSV | Tasks: 18 | Time: about 8 to 12 hours
+
+In short: Every site says it is "almost done". Rajesh has the task log of nine sites and wants to know which delays are real and who causes them. Synthetic data; Setu Infra is a fictional company.
+Project ideas it covers: Construction project analysis; Turnaround time and promised time; Late share by site and contractor; The cost of delay in money; Finding impossible timestamps.
+
+## Night Highway: Truck Trip Delays
+URL: https://www.kojohhi.com/projects/night-highway-truck-trip-delays
+Track: Business / Ops | Level: intermediate | Price: Rs 199 | Tools: SQL, Excel, Power BI | Good for: Operations Analyst, Data Analyst, Business Analyst
+Dataset: Truck trip dataset, 21,285 rows, 16 columns, CSV | Tasks: 18 | Time: about 8 to 12 hours
+
+In short: Trucks leave on time and reach late. Tolls, breakdowns, loading queues, everybody has a reason. Baldev wants the data to choose one. Synthetic data; Marg Roadlines is a fictional company.
+Project ideas it covers: Truck trip analysis; Turnaround time and promised time; Late share by loading hub and transporter; The cost of delay in money; Finding impossible timestamps.
+
+## Where Is My Refund? Refund Processing Times
+URL: https://www.kojohhi.com/projects/where-is-my-refund-processing-time
+Track: Business / Ops | Level: intermediate | Price: Rs 149 | Tools: SQL, Excel, Power BI | Good for: Operations Analyst, Data Analyst, Business Analyst
+Dataset: Refund processing dataset, 31,413 rows, 16 columns, CSV | Tasks: 18 | Time: about 8 to 12 hours
+
+In short: A slow refund loses a customer for ever. Isha has every refund request and wants to know which step to repair first. Synthetic data; Bazaar Bay is a fictional company.
+Project ideas it covers: Refund processing analysis; Turnaround time and promised time; Late share by processing hub and payment partner; The cost of delay in money; Finding impossible timestamps.
+
+## Your Sample Is Ready: Lab Test Turnaround
+URL: https://www.kojohhi.com/projects/sample-is-ready-lab-test-turnaround
+Track: Business / Ops | Level: intermediate | Price: Rs 129 | Tools: SQL, Excel, Power BI | Good for: Operations Analyst, Data Analyst, Business Analyst
+Dataset: Lab test turnaround dataset, 27,362 rows, 16 columns, CSV | Tasks: 18 | Time: about 8 to 12 hours
+
+In short: Doctors wait for reports and patients wait for doctors. Dr. Khan wants to find the lab, the test and the machine that make everyone wait. Synthetic data; Nidaan Labs is a fictional company.
+Project ideas it covers: Lab test turnaround analysis; Turnaround time and promised time; Late share by lab and analyser; The cost of delay in money; Finding impossible timestamps.
+
+## Stuck on Level 7: Mobile Game Retention
+URL: https://www.kojohhi.com/projects/level-seven-mobile-game-retention
+Track: Product Analyst | Level: intermediate | Price: Rs 199 | Tools: SQL, Python, Statistics | Good for: Product Analyst, Data Analyst
+Dataset: Mobile game dataset, 124,816 rows, 11 columns, CSV | Tasks: 18 | Time: about 8 to 12 hours
+
+In short: Thousands install the kite game every week, and most vanish before level 7. A new tutorial is being tested. Zoya wants the truth about it. Synthetic data; Patang Games is a fictional company.
+Project ideas it covers: Mobile game analysis; Funnel analysis step by step; Day 1, 7 and 30 retention; A/B test with a trap in the dates; Channel quality, not only size.
+
+## Day Three: EdTech App Engagement
+URL: https://www.kojohhi.com/projects/day-three-edtech-app-engagement
+Track: Product Analyst | Level: intermediate | Price: Rs 149 | Tools: SQL, Python, Statistics | Good for: Product Analyst, Data Analyst
+Dataset: Edtech app dataset, 111,532 rows, 11 columns, CSV | Tasks: 18 | Time: about 8 to 12 hours
+
+In short: Students sign up with energy and stop on day three. The team tested a shorter first lesson. Nikhil wants to know if it helped anyone stay. Synthetic data; Padhai Pal is a fictional company.
+Project ideas it covers: Edtech app analysis; Funnel analysis step by step; Day 1, 7 and 30 retention; A/B test with a trap in the dates; Channel quality, not only size.
+
+## Upload Failed: FinTech App KYC Funnel
+URL: https://www.kojohhi.com/projects/upload-failed-fintech-kyc-funnel
+Track: Product Analyst | Level: hard | Price: Rs 249 | Tools: SQL, Python, Statistics | Good for: Product Analyst, Data Analyst
+Dataset: Fintech app dataset, 190,661 rows, 11 columns, CSV | Tasks: 18 | Time: about 12 to 18 hours
+
+In short: A wallet app loses most new users at the document upload. A new camera screen is in test. Sana needs a decision she can defend to the CEO. Synthetic data; Batua Pay is a fictional company.
+Project ideas it covers: Fintech app analysis; Funnel analysis step by step; Day 1, 7 and 30 retention; A/B test with a trap in the dates; Channel quality, not only size.
+
+## One Tap Checkout: An A/B Test
+URL: https://www.kojohhi.com/projects/one-tap-checkout-ab-test-free
+Track: Product Analyst | Level: beginner | Price: free | Tools: SQL, Python, Statistics | Good for: Product Analyst, Data Analyst
+Dataset: Checkout A/B testing dataset, 72,218 rows, 11 columns, CSV | Tasks: 18 | Time: about 5 to 8 hours
+
+In short: A grocery app moved to a one tap checkout for half its users. The dashboard says it won. Ravi wants a second opinion before the launch. Synthetic data; Thela Mart is a fictional company.
+Project ideas it covers: Checkout A/B testing analysis; Funnel analysis step by step; Day 1, 7 and 30 retention; A/B test with a trap in the dates; Channel quality, not only size.
+
+## Skip, Skip, Skip: Music App Usage
+URL: https://www.kojohhi.com/projects/skip-skip-skip-music-app-usage
+Track: Product Analyst | Level: beginner | Price: Rs 99 | Tools: SQL, Python, Statistics | Good for: Product Analyst, Data Analyst
+Dataset: Music streaming app dataset, 143,617 rows, 11 columns, CSV | Tasks: 18 | Time: about 5 to 8 hours
+
+In short: People open the app, skip four songs and leave. A new home screen is being tested. Aisha wants to know who it helps and who it hurts. Synthetic data; Sargam is a fictional company.
+Project ideas it covers: Music streaming app analysis; Funnel analysis step by step; Day 1, 7 and 30 retention; A/B test with a trap in the dates; Channel quality, not only size.
+
+## Two Ledgers: Bank Transaction Reconciliation
+URL: https://www.kojohhi.com/projects/two-ledgers-bank-reconciliation
+Track: Data Engineer | Level: hard | Price: Rs 349 | Tools: SQL, Python, Data Quality | Good for: Data Engineer, Data Analyst
+Dataset: Bank reconciliation dataset, 76,200 rows, 18 columns, CSV | Tasks: 17 | Time: about 12 to 18 hours
+
+In short: The bank moved to a new core system over one weekend. The totals do not match, and the auditor arrives on Monday. Gauri needs every difference explained. Synthetic data; Sahakar Setu Bank is a fictional company.
+Project ideas it covers: Bank reconciliation project; Matching two systems with different keys; Missing, extra and repeated rows; A bridge between two totals; Data quality checks in SQL.
+
+## Payday Panic: Payroll Data Migration
+URL: https://www.kojohhi.com/projects/payday-panic-payroll-migration
+Track: Data Engineer | Level: intermediate | Price: Rs 199 | Tools: SQL, Python, Data Quality | Good for: Data Engineer, Data Analyst
+Dataset: Payroll data dataset, 38,078 rows, 18 columns, CSV | Tasks: 17 | Time: about 8 to 12 hours
+
+In short: A new payroll system went live and some salaries went missing. Mohit needs a list of every wrong payslip before the next payday. Synthetic data; Kisan Agro Foods is a fictional company.
+Project ideas it covers: Payroll data project; Matching two systems with different keys; Missing, extra and repeated rows; A bridge between two totals; Data quality checks in SQL.
+
+## In Stock, Not in Stock: Inventory Sync Check
+URL: https://www.kojohhi.com/projects/in-stock-not-in-stock-inventory-sync-free
+Track: Data Engineer | Level: beginner | Price: free | Tools: SQL, Python, Data Quality | Good for: Data Engineer, Data Analyst
+Dataset: Inventory sync dataset, 16,033 rows, 18 columns, CSV | Tasks: 17 | Time: about 5 to 8 hours
+
+In short: The website sells things the warehouse does not have. Every night two systems should match, and they never do. Priyanka wants the checks written once and for all. Synthetic data; Chhota Cart is a fictional company.
+Project ideas it covers: Inventory sync project; Matching two systems with different keys; Missing, extra and repeated rows; A bridge between two totals; Data quality checks in SQL.
+
+## Settlement Day: Payment Gateway Matching
+URL: https://www.kojohhi.com/projects/settlement-day-payment-gateway-data
+Track: Data Engineer | Level: hard | Price: Rs 299 | Tools: SQL, Python, Data Quality | Good for: Data Engineer, Data Analyst
+Dataset: Payment gateway dataset, 84,128 rows, 18 columns, CSV | Tasks: 17 | Time: about 12 to 18 hours
+
+In short: The orders table says one number and the payment gateway settles another. Varun wants to know which orders were paid, which were not and who owes whom. Synthetic data; Dukaan Hub is a fictional company.
+Project ideas it covers: Payment gateway project; Matching two systems with different keys; Missing, extra and repeated rows; A bridge between two totals; Data quality checks in SQL.

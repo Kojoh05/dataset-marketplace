@@ -23,7 +23,7 @@ Key facts:
 - [Messy datasets for data cleaning practice](https://www.kojohhi.com/messy-datasets-for-data-cleaning-practice)
 
 ## Datasets and practice questions
-- [Datasets for data analyst projects](https://www.kojohhi.com/datasets): 20 messy datasets, 6 free, plus a small practice CSV with no sign-in
+- [Datasets for data analyst projects](https://www.kojohhi.com/datasets): 66 messy datasets, 13 free, plus a small practice CSV with no sign-in
 - [SQL practice questions](https://www.kojohhi.com/sql-practice-questions): 25 questions with answers and 8 tasks with solutions
 - [Excel practice questions](https://www.kojohhi.com/excel-practice-questions)
 - [Python and pandas practice questions](https://www.kojohhi.com/python-pandas-practice-questions)
@@ -58,3 +58,49 @@ Key facts:
 - [Eleven Minutes: Quick Commerce Dark Store Operations, India](https://www.kojohhi.com/projects/eleven-minutes-dark-store-operations): Business / Ops, intermediate, Rs 249, Excel, SQL, Power BI. Covers: On-time delivery analysis from the customer's clock; Staffing and queue analysis for dark stores; Out-of-stock and refund cost analysis; Dark store unit economics by shift; Perishable wastage and over-ordering analysis.
 - [Expiring Shelves: Pharmacy Stock and Expiry Analysis, Indore](https://www.kojohhi.com/projects/expiring-shelves-pharmacy-inventory): Business / Ops, intermediate, Rs 99, SQL, Excel, Power BI, Python. Covers: pharmacy inventory and expiry analysis; batch-level stock flow; first-expiry-first-out checks; distributor schemes and short-dated stock; near-expiry returns and cold chain loss.
 - [Where Are Our Complaints Coming From? Ozora Home Appliances Support Tickets (Free)](https://www.kojohhi.com/projects/ozora-support-tickets-free): Creators Data, free, intermediate, SQL, Excel, Power BI, Python. Idea by Yash Chauhan, data built by the KOJOH team. Covers: customer support ticket analysis; CSAT and survey bias; agent speed versus quality; courier damage and refund leakage; product defect trends.
+- [Empty Rooms: Goa Hotel Bookings](https://www.kojohhi.com/projects/empty-rooms-goa-hotel-bookings): Data Analyst, intermediate, Rs 149, SQL, Excel, Power BI. Hotel booking dataset, 28,374 rows.
+- [Biryani and Bills: A Hyderabad Restaurant Chain](https://www.kojohhi.com/projects/biryani-billing-restaurant-sales-free): Data Analyst, beginner, free, SQL, Excel, Power BI. Restaurant sales dataset, 12,164 rows.
+- [Cold Brew, Thin Margin: Bengaluru Coffee Shops](https://www.kojohhi.com/projects/cold-brew-coffee-shop-sales): Data Analyst, beginner, Rs 49, SQL, Excel, Power BI. Coffee shop sales dataset, 16,217 rows.
+- [Friday First Show: Cinema Ticket Sales](https://www.kojohhi.com/projects/friday-first-show-movie-tickets): Data Analyst, beginner, Rs 79, SQL, Excel, Power BI. Movie ticket sales dataset, 22,296 rows.
+- [The January Rush: Gym Membership Sales](https://www.kojohhi.com/projects/january-gym-membership-sales): Data Analyst, beginner, Rs 99, SQL, Excel, Power BI. Gym membership dataset, 11,153 rows.
+- [Basket Case: UK Supermarket Sales](https://www.kojohhi.com/projects/basket-case-uk-supermarket-sales): Data Analyst, intermediate, Rs 149, SQL, Excel, Power BI. Supermarket sales dataset, 48,636 rows.
+- [Booked, Not Built: Pune Flat Bookings](https://www.kojohhi.com/projects/booked-not-built-pune-real-estate): Data Analyst, hard, Rs 249, SQL, Excel, Power BI, Python. Real estate sales dataset, 7,303 rows.
+- [Middle Seat: Airline Ticket Bookings](https://www.kojohhi.com/projects/middle-seat-airline-ticket-bookings): Data Analyst, hard, Rs 299, SQL, Power BI, Python. Airline booking dataset, 62,818 rows.
+- [Policy and Promises: Insurance Branch Sales](https://www.kojohhi.com/projects/policy-and-promises-insurance-sales): Data Analyst, intermediate, Rs 199, SQL, Excel, Power BI. Insurance sales dataset, 19,257 rows.
+- [Making Charges: Jewellery Showroom Sales](https://www.kojohhi.com/projects/making-charges-jewellery-sales): Data Analyst, intermediate, Rs 199, SQL, Excel, Power BI. Jewellery sales dataset, 9,632 rows.
+- [Full Signal: Mobile Phone Shop Sales](https://www.kojohhi.com/projects/five-g-mobile-phone-sales-free): Data Analyst, beginner, free, SQL, Excel, Power BI. Mobile phone sales dataset, 9,125 rows.
+- [Flat Pack, Big Problem: US Furniture Store](https://www.kojohhi.com/projects/flat-pack-us-furniture-ecommerce): Data Analyst, intermediate, Rs 149, SQL, Excel, Power BI. Furniture sales dataset, 26,348 rows.
+- [Dog-Eared: Independent Bookstore Sales](https://www.kojohhi.com/projects/dog-eared-bookstore-sales): Data Analyst, beginner, Rs 49, SQL, Excel, Power BI. Bookstore sales dataset, 8,617 rows.
+- [Meter Down: Petrol Pump Sales](https://www.kojohhi.com/projects/meter-down-petrol-pump-sales): Data Analyst, intermediate, Rs 99, SQL, Excel, Power BI. Petrol pump sales dataset, 38,504 rows.
+- [No Show, No Glow: Salon Appointments](https://www.kojohhi.com/projects/no-show-salon-appointments): Data Analyst, beginner, Rs 79, SQL, Excel, Power BI. Salon appointment dataset, 14,190 rows.
+- [Watched 10 Percent: Online Course Sales](https://www.kojohhi.com/projects/watched-ten-percent-online-course-sales-free): Data Analyst, beginner, free, SQL, Excel, Power BI. Online course sales dataset, 9,935 rows.
+- [Notice Period: Employee Attrition Prediction](https://www.kojohhi.com/projects/notice-period-employee-attrition): Data Scientist, hard, Rs 249, Python, Machine Learning, SQL. Employee attrition dataset, 14,190 rows.
+- [Swipe, Stop: Credit Card Fraud Detection](https://www.kojohhi.com/projects/swipe-stop-credit-card-fraud): Data Scientist, hard, Rs 499, Python, Machine Learning, SQL. Credit card fraud dataset, 91,179 rows.
+- [A Bumper Story: Insurance Claim Fraud](https://www.kojohhi.com/projects/bumper-story-insurance-claim-fraud): Data Scientist, hard, Rs 399, Python, Machine Learning, SQL. Insurance claim dataset, 24,321 rows.
+- [Last Recharge: Telecom Customer Churn](https://www.kojohhi.com/projects/last-recharge-telecom-churn): Data Scientist, hard, Rs 299, Python, Machine Learning, SQL. Telecom churn dataset, 42,556 rows.
+- [Square Feet: House Price Prediction, Hyderabad](https://www.kojohhi.com/projects/square-feet-house-price-prediction): Data Scientist, intermediate, Rs 199, Python, Machine Learning, SQL. House price dataset, 12,165 rows.
+- [Second Owner: Used Car Price Prediction](https://www.kojohhi.com/projects/second-owner-used-car-price-free): Data Scientist, beginner, free, Python, Machine Learning, SQL. Used car price dataset, 7,604 rows.
+- [The Back Bench: Student Dropout Prediction](https://www.kojohhi.com/projects/back-bench-student-dropout-prediction): Data Scientist, intermediate, Rs 149, Python, Machine Learning, SQL. Student performance dataset, 11,150 rows.
+- [Do Not Disturb: Bank Marketing Calls](https://www.kojohhi.com/projects/do-not-disturb-bank-marketing-calls): Data Scientist, intermediate, Rs 199, Python, Machine Learning, SQL. Bank marketing dataset, 30,397 rows.
+- [Before It Breaks: Predictive Maintenance](https://www.kojohhi.com/projects/before-it-breaks-predictive-maintenance): Data Scientist, hard, Rs 399, Python, Machine Learning, SQL. Predictive maintenance dataset, 48,632 rows.
+- [A Good Monsoon: Crop Yield Prediction](https://www.kojohhi.com/projects/good-monsoon-crop-yield-prediction): Data Scientist, intermediate, Rs 149, Python, Machine Learning, SQL. Crop yield dataset, 10,138 rows.
+- [Peak Hour: Electricity Consumption Forecast](https://www.kojohhi.com/projects/peak-hour-electricity-consumption): Data Scientist, hard, Rs 249, Python, Machine Learning, SQL. Electricity consumption dataset, 26,347 rows.
+- [Please Hold: Call Centre Performance](https://www.kojohhi.com/projects/please-hold-call-centre-performance): Business / Ops, intermediate, Rs 149, SQL, Excel, Power BI. Call centre dataset, 36,480 rows.
+- [Pick, Pack, Panic: Warehouse Orders](https://www.kojohhi.com/projects/pick-pack-panic-warehouse-orders): Business / Ops, hard, Rs 249, SQL, Power BI, Python. Warehouse order dataset, 56,741 rows.
+- [Door to Doctor: Hospital Waiting Time](https://www.kojohhi.com/projects/door-to-doctor-hospital-waiting-time): Business / Ops, hard, Rs 299, SQL, Power BI, Python. Hospital waiting time dataset, 44,583 rows.
+- [Have You Tried Restarting It? IT Helpdesk Tickets](https://www.kojohhi.com/projects/have-you-tried-restarting-it-helpdesk-free): Business / Ops, beginner, free, SQL, Excel, Power BI. IT helpdesk ticket dataset, 9,633 rows.
+- [The Pothole Files: City Complaint Records](https://www.kojohhi.com/projects/pothole-files-municipal-complaints): Business / Ops, beginner, Rs 79, SQL, Excel, Power BI. Civic complaint dataset, 15,206 rows.
+- [Token Number 47: Bank Service Requests](https://www.kojohhi.com/projects/token-number-bank-service-requests): Business / Ops, beginner, Rs 99, SQL, Excel, Power BI. Bank service request dataset, 13,180 rows.
+- [Concrete Delay: Construction Site Tasks](https://www.kojohhi.com/projects/concrete-delay-construction-tasks): Business / Ops, intermediate, Rs 199, Excel, Power BI, SQL. Construction project dataset, 12,674 rows.
+- [Night Highway: Truck Trip Delays](https://www.kojohhi.com/projects/night-highway-truck-trip-delays): Business / Ops, intermediate, Rs 199, SQL, Excel, Power BI. Truck trip dataset, 21,285 rows.
+- [Where Is My Refund? Refund Processing Times](https://www.kojohhi.com/projects/where-is-my-refund-processing-time): Business / Ops, intermediate, Rs 149, SQL, Excel, Power BI. Refund processing dataset, 31,413 rows.
+- [Your Sample Is Ready: Lab Test Turnaround](https://www.kojohhi.com/projects/sample-is-ready-lab-test-turnaround): Business / Ops, intermediate, Rs 129, SQL, Excel, Power BI. Lab test turnaround dataset, 27,362 rows.
+- [Stuck on Level 7: Mobile Game Retention](https://www.kojohhi.com/projects/level-seven-mobile-game-retention): Product Analyst, intermediate, Rs 199, SQL, Python, Statistics. Mobile game dataset, 124,816 rows.
+- [Day Three: EdTech App Engagement](https://www.kojohhi.com/projects/day-three-edtech-app-engagement): Product Analyst, intermediate, Rs 149, SQL, Python, Statistics. Edtech app dataset, 111,532 rows.
+- [Upload Failed: FinTech App KYC Funnel](https://www.kojohhi.com/projects/upload-failed-fintech-kyc-funnel): Product Analyst, hard, Rs 249, SQL, Python, Statistics. Fintech app dataset, 190,661 rows.
+- [One Tap Checkout: An A/B Test](https://www.kojohhi.com/projects/one-tap-checkout-ab-test-free): Product Analyst, beginner, free, SQL, Python, Statistics. Checkout A/B testing dataset, 72,218 rows.
+- [Skip, Skip, Skip: Music App Usage](https://www.kojohhi.com/projects/skip-skip-skip-music-app-usage): Product Analyst, beginner, Rs 99, SQL, Python, Statistics. Music streaming app dataset, 143,617 rows.
+- [Two Ledgers: Bank Transaction Reconciliation](https://www.kojohhi.com/projects/two-ledgers-bank-reconciliation): Data Engineer, hard, Rs 349, SQL, Python, Data Quality. Bank reconciliation dataset, 76,200 rows.
+- [Payday Panic: Payroll Data Migration](https://www.kojohhi.com/projects/payday-panic-payroll-migration): Data Engineer, intermediate, Rs 199, SQL, Python, Data Quality. Payroll data dataset, 38,078 rows.
+- [In Stock, Not in Stock: Inventory Sync Check](https://www.kojohhi.com/projects/in-stock-not-in-stock-inventory-sync-free): Data Engineer, beginner, free, SQL, Python, Data Quality. Inventory sync dataset, 16,033 rows.
+- [Settlement Day: Payment Gateway Matching](https://www.kojohhi.com/projects/settlement-day-payment-gateway-data): Data Engineer, hard, Rs 299, SQL, Python, Data Quality. Payment gateway dataset, 84,128 rows.

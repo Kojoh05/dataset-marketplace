@@ -510,10 +510,10 @@
         badge: ranked ? '#' + rank : 'NEW',
         ranked: ranked,
         sub: bits.join(' &#183; '),
-        stat: s.licenses_total
+        stat: s.licenses_total && (d.meta || {}).overflow !== 'clone'
           ? nf(s.licenses_left) + ' of ' + nf(s.licenses_total) + ' left'
           : (p && p.total_rows ? nf(p.total_rows) + ' rows' : 'Dataset'),
-        low: s.licenses_total ? (s.licenses_left / s.licenses_total) <= 0.2 : false
+        low: s.licenses_total && (d.meta || {}).overflow !== 'clone' ? (s.licenses_left / s.licenses_total) <= 0.2 : false
       });
     });
 
