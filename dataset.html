@@ -1264,7 +1264,7 @@
       el('payItemPrice').textContent = fmtRs(q.list_price);
       el('payMemLbl').textContent = 'Practice member, ' + q.member_pct + '% off';
       el('payMemAmt').textContent = '\u2212' + fmtRs(q.member_saving);
-      el('payCodeLbl').textContent = 'Reward code, ' + q.code_pct + '% off';
+      el('payCodeLbl').textContent = 'Discount code, ' + q.code_pct + '% off';
       el('payCodeAmt').textContent = '\u2212' + fmtRs(q.code_saving);
       el('payTotal').textContent = fmtRs(q.amount / 100);
     } else {
@@ -1296,8 +1296,10 @@
       var r = await SUPA.from('discount_codes').select('code')
         .is('redeemed_at', null).gt('expires_at', new Date().toISOString()).order('expires_at', { ascending: false }).limit(1);
       if (!r.error && r.data && r.data[0]) inp.value = r.data[0].code;
+      if (!inp.value) inp.value = localStorage.getItem('kojoh-promo') || '';   // copied from the home page bar
     } catch (e) {}
     await applyCode();
+    if (inp.value && !STATE.codeApplied) { try { if (localStorage.getItem('kojoh-promo') === inp.value) localStorage.removeItem('kojoh-promo'); } catch (e) {} }
   }
   function showReward(rw){
     if (!rw || !rw.code) return;

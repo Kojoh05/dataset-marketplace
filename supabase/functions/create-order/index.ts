@@ -102,9 +102,20 @@ Deno.serve(async (req) => {
     const memberPct = isMember ? MEMBER_PCT : 0;
     const calc = (pct: number) => pct > 0 ? Math.max(1, Math.round(unit * (100 - pct) / 100)) : unit;
 
+    // One public code for everyone (the home page bar), set in Admin > Import > Discount code.
+    // It has no id, because it is not tied to one account and is not used up.
+    const { data: ps } = await admin.from("app_settings").select("value").eq("key", "promo_code").maybeSingle();
+    const pv: any = ps?.value || {};
+    const promoPct = Math.min(50, Math.max(0, Math.round(Number(pv.percent) || 0)));
+    const promoOn = pv.on === true && !!pv.code && promoPct > 0 && new Date(pv.ends_at).getTime() > Date.now();
+    const promoCode = String(pv.code ?? "").trim().toUpperCase();
+
     let codeRow: any = null, codeMsg = "";
     const codeIn = String(code ?? "").trim().toUpperCase();
-    if (codeIn) {
+    if (codeIn && promoCode && codeIn === promoCode) {
+      if (promoOn) codeRow = { id: null, percent: promoPct, promo: true };
+      else codeMsg = "This code has expired.";
+    } else if (codeIn) {
       const { data: c } = await admin.from("discount_codes").select("*").eq("code", codeIn).maybeSingle();
       if (!c || c.user_id !== user.id) codeMsg = "That code is not valid for your account.";
       else if (c.redeemed_at) codeMsg = "This code has already been used.";
@@ -114,7 +125,7 @@ Deno.serve(async (req) => {
     const afterMember = calc(memberPct);
     let final = codeRow ? calc(memberPct + Number(codeRow.percent)) : afterMember;
     if (codeRow && final >= afterMember) {
-      codeMsg = "This project is already at its lowest price, so the code was not needed. Your code is still saved.";
+      codeMsg = "This project is already at its lowest price, so the code was not needed.";
       codeRow = null; final = afterMember;
     }
     const amount = Math.round(final * 100);
@@ -136,7 +147,8 @@ Deno.serve(async (req) => {
     if (!res.ok) return json({ error: order?.error?.description ?? "Could not create the order." }, 502);
 
     const ins = await admin.from("payments").insert({ user_id: user.id, dataset_id: ds.id, amount_paise: amount, razorpay_order_id: order.id, status: "created",
-      discount_code_id: codeRow ? codeRow.id : null, discount_amount: unit - final });
+      discount_code_id: codeRow ? codeRow.id : null, discount_amount: unit - final,
+      ...(codeRow?.promo ? { meta: { promo: promoCode, percent: promoPct } } : {}) });
     if (ins.error) return json({ error: ins.error.message }, 500);
 
     return json({ order_id: order.id, amount, currency: "INR", key_id: keyId, title: ds.title, email: user.email, first_offer: false, code_msg: codeMsg });

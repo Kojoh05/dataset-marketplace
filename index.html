@@ -466,7 +466,8 @@
   Promise.all([
     SUPA.from('datasets').select('id, slug, title, difficulty, price, is_free, meta, preview_rows'),
     SUPA.from('hypes').select('dataset_id, created_at').order('created_at', { ascending:false }).limit(12),
-    SUPA.rpc('dataset_shelf')
+    SUPA.rpc('dataset_shelf'),
+    SUPA.from('app_settings').select('value').eq('key', 'promo_code').maybeSingle()
   ]).then(function(res){
     var sets = (res[0] && res[0].data) || [];
     var hypes = (res[1] && !res[1].error && res[1].data) || [];
@@ -535,9 +536,30 @@
     items.splice(Math.min(2, items.length), 0, cert);
     if (items.length > 9) items.splice(9, 0, cert);
 
+    // Discount code card, switched on and off in Admin. Shown first, then again after every fourth card.
+    var pv = (res[3] && res[3].data && res[3].data.value) || {};
+    if (pv.on === true && pv.code && Number(pv.percent) > 0 && Date.parse(pv.ends_at) > Date.now()) {
+      var pc = { xmas: true, promo: String(pv.code), href: '/projects', badge: Number(pv.percent) + '% OFF', stat: 'Copy code',
+        title: 'Extra ' + Number(pv.percent) + '% off with code ' + pv.code,
+        sub: function(){ return 'Use it at checkout &#183; ' + saleLeft(Date.parse(pv.ends_at)) + ' left'; } };
+      var out = [pc];
+      items.forEach(function(it, i){ out.push(it); if ((i + 1) % 4 === 0 && i < items.length - 1) out.push(pc); });
+      items = out;
+    }
+
     show(0);
     start();
   });
+
+  // Copy the code. It is also remembered, so checkout fills it in.
+  function copyPromo(e){
+    var it = items[at];
+    if (!it || !it.promo) return;
+    e.preventDefault(); e.stopPropagation();
+    try { localStorage.setItem('kojoh-promo', it.promo); } catch (x) {}
+    var done = function(){ elStat.textContent = 'Copied \u2713'; elSub.textContent = 'Now pick a project. Checkout fills it in for you.'; stop(); setTimeout(start, 3500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(it.promo).then(done, done); else done();
+  }
 
   function saleLeft(end){
     var s = Math.max(0, Math.floor((end - Date.now()) / 1000));
@@ -561,6 +583,7 @@
       + '<span class="nv-txt"><span class="nv-title"></span><span class="nv-sub"></span></span>'
       + '<span class="nv-stat"></span></a>';
     link = slot.querySelector('.nv-item');
+    link.addEventListener('click', copyPromo);
     elIco = slot.querySelector('.nv-ico');
     elRank = slot.querySelector('.nv-rank');
     elTitle = slot.querySelector('.nv-title');
