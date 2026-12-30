@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://www.kojohhi.com/</loc><lastmod>2026-11-09</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://www.kojohhi.com/assets/brand/kojoh-logo.png</image:loc></image:image></url>
+  <url><loc>https://www.kojohhi.com/</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://www.kojohhi.com/assets/brand/kojoh-logo.png</image:loc></image:image></url>
   <url><loc>https://www.kojohhi.com/projects</loc><lastmod>2026-11-09</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.kojohhi.com/blog</loc><lastmod>2026-11-12</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/free</loc><lastmod>2026-11-09</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.kojohhi.com/data-analyst-project-ideas</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.kojohhi.com/data-science-project-ideas</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.kojohhi.com/sql-project-ideas</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.kojohhi.com/power-bi-project-ideas</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.kojohhi.com/messy-datasets-for-data-cleaning-practice</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.kojohhi.com/free</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.kojohhi.com/data-analyst-project-ideas</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.kojohhi.com/data-science-project-ideas</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.kojohhi.com/sql-project-ideas</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.kojohhi.com/power-bi-project-ideas</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.kojohhi.com/messy-datasets-for-data-cleaning-practice</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.kojohhi.com/creators</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.kojohhi.com/skills</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/skills</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.kojohhi.com/practice</loc><lastmod>2026-11-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.kojohhi.com/pricing</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.kojohhi.com/search</loc><lastmod>2026-11-09</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -22,24 +22,30 @@
   <url><loc>https://www.kojohhi.com/privacy</loc><lastmod>2026-11-09</lastmod><changefreq>yearly</changefreq><priority>0.1</priority></url>
   <url><loc>https://www.kojohhi.com/refund</loc><lastmod>2026-11-09</lastmod><changefreq>yearly</changefreq><priority>0.1</priority></url>
   <url><loc>https://www.kojohhi.com/shipping</loc><lastmod>2026-11-09</lastmod><changefreq>yearly</changefreq><priority>0.1</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/late-again-last-mile-fy2526</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/slow-boat-from-ningbo-fy2526</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/kirana-store-sales-free</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/the-quiet-quitters-ott-churn</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/diwali-discount-trap-fy2526</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/tata-delhi-sales-fy2526</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/stockout-saturdays-quick-commerce</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/approved-only-nbfc-credit-risk</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/the-funnel-that-leaked-free</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/spares-never-arrive-fy2526</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/where-did-my-salary-go-fy2526</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/aai-tiffin-service-free</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/migration-lost-students-free</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/returns-eating-profit-free</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/price-rise-saas-mrr</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/empty-chairs-clinic-no-shows</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/cold-fries-food-delivery</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/eleven-minutes-dark-store-operations</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/ozora-support-tickets-free</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.kojohhi.com/projects/expiring-shelves-pharmacy-inventory</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/late-again-last-mile-fy2526</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/slow-boat-from-ningbo-fy2526</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/kirana-store-sales-free</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/the-quiet-quitters-ott-churn</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/diwali-discount-trap-fy2526</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/tata-delhi-sales-fy2526</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/stockout-saturdays-quick-commerce</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/approved-only-nbfc-credit-risk</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/the-funnel-that-leaked-free</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/spares-never-arrive-fy2526</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/where-did-my-salary-go-fy2526</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/aai-tiffin-service-free</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/migration-lost-students-free</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/returns-eating-profit-free</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/price-rise-saas-mrr</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/empty-chairs-clinic-no-shows</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/cold-fries-food-delivery</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/eleven-minutes-dark-store-operations</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/ozora-support-tickets-free</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/projects/expiring-shelves-pharmacy-inventory</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kojohhi.com/datasets</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.kojohhi.com/sql-practice-questions</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.kojohhi.com/excel-practice-questions</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.kojohhi.com/python-pandas-practice-questions</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.kojohhi.com/power-bi-practice-questions</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.kojohhi.com/statistics-questions-for-data-analysts</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
 </urlset>

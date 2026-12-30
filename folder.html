@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>KOJOH | Folder</title>
 <meta name="description" content="KOJOH datasets for this career track, each with a realistic messy dataset and a project challenge.">
+<script>(function(){var s=new URLSearchParams(location.search).get("slug");if(s&&/^[a-z0-9-]+$/.test(s)){var l=document.createElement("link");l.rel="canonical";l.href="https://www.kojohhi.com/folder?slug="+s;document.head.appendChild(l);}})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KOJOH">
 <meta property="og:title" content="KOJOH | Folder">
@@ -140,6 +141,7 @@
       return;
     }
     if (!rows.length) {
+      var nx = document.createElement('meta'); nx.name = 'robots'; nx.content = 'noindex, follow'; document.head.appendChild(nx);   // empty folder: keep it out of Google until it has a project
       html += '<div class="empty-state"><div class="empty-state-icon">' + kIcon('folder') + '</div>'
            +  '<h3>Nothing in here yet</h3><p>This track is still being built. Tell us the problem you want to practise on and it moves up the list.</p>'
            +  '<div class="k-btnrow" style="justify-content:center;"><a class="k-btn k-btn-brand" href="/suggestions?topic=' + encodeURIComponent(folder.title) + '">Suggest a dataset</a>'

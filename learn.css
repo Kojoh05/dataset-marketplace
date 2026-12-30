@@ -1,0 +1,16 @@
+/* Practice question pages and /datasets */
+.lq{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem;margin:0 0 .8rem}
+.lq h3{font-size:1rem;font-weight:600;line-height:1.5;margin:0 0 .6rem}
+.lq-n{color:var(--muted);margin-right:.15rem}
+.lq code{font-family:'IBM Plex Mono',monospace;background:var(--bg)}
+.lq ol{margin:0 0 .7rem;padding-left:1.5rem;line-height:1.7;font-size:.93rem}
+.lq li{overflow-wrap:anywhere}
+.lq-code{font-family:'IBM Plex Mono',monospace;font-size:.82rem;line-height:1.55;background:#141317;color:#EDEBE6;padding:.85rem 1rem;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0 .8rem}
+.lq details{border-top:1px solid var(--line);padding-top:.6rem;margin-top:.6rem}
+.lq summary{cursor:pointer;font-weight:600;font-size:.88rem;min-height:1.6rem}
+.lq details p{margin:.5rem 0 0;font-size:.92rem;line-height:1.6}
+.lq-jump{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.88rem;color:var(--muted);margin:0}
+.lq-tool{margin-top:1rem !important}
+.pj-table td.ds-n{white-space:normal;min-width:11rem}
+.ds-n span{display:block;color:var(--muted);font-size:.78rem;margin-top:.15rem}
+@media (max-width:720px){.pj-table td.ds-n{min-width:9rem}}

@@ -6,6 +6,8 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const MAX_SHOWN = 12;
+// Offers are not searches, so they stay in the keyword tags and out of the visible "people also search for" lists.
+const PROMO = /sale is live|^free certificate$|^top (data|datasets)/i;
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const uniq = arr => { const seen = new Set(); return arr.filter(k => { const l = String(k).toLowerCase().trim(); if (!l || seen.has(l)) return false; seen.add(l); return true; }); };
@@ -42,7 +44,7 @@ function editLd(html, fn) {
 }
 
 function chips(kws, cls, style) {
-  return kws.slice(0, MAX_SHOWN).map(k => `<span class="${cls}"${style ? ` style="${style}"` : ''}>${esc(k)}</span>`).join('');
+  return kws.filter(k => !PROMO.test(k)).slice(0, MAX_SHOWN).map(k => `<span class="${cls}"${style ? ` style="${style}"` : ''}>${esc(k)}</span>`).join('');
 }
 
 function projectPage(html, kws, primary) {

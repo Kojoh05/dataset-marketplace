@@ -22,6 +22,14 @@ Key facts:
 - [Power BI and Excel project ideas, with the datasets to build them](https://www.kojohhi.com/power-bi-project-ideas)
 - [Messy datasets for data cleaning practice](https://www.kojohhi.com/messy-datasets-for-data-cleaning-practice)
 
+## Datasets and practice questions
+- [Datasets for data analyst projects](https://www.kojohhi.com/datasets): 20 messy datasets, 6 free, plus a small practice CSV with no sign-in
+- [SQL practice questions](https://www.kojohhi.com/sql-practice-questions): 25 questions with answers and 8 tasks with solutions
+- [Excel practice questions](https://www.kojohhi.com/excel-practice-questions)
+- [Python and pandas practice questions](https://www.kojohhi.com/python-pandas-practice-questions)
+- [Power BI practice questions](https://www.kojohhi.com/power-bi-practice-questions)
+- [Statistics questions for data analysts](https://www.kojohhi.com/statistics-questions-for-data-analysts)
+
 ## Start here
 - [All projects](https://www.kojohhi.com/projects)
 - [Free projects](https://www.kojohhi.com/free)
