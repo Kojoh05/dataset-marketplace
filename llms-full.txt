@@ -361,7 +361,7 @@ Dataset: 104,089 rows, 42 columns | Tasks: 18 plus 3 stretch | Time: about 10 to
 In short: A year of billing exports, goods received notes, opening stock and the expiry register from six fictional pharmacies in Indore. Medicines expire on the shelf every month and nobody knows why. You clean six messy files, rebuild stock by batch and find which stores, distributors, schemes and habits turn stock into expiry loss.
 
 ## Datasets and practice questions
-- [Datasets for data analyst projects](https://www.kojohhi.com/datasets): 66 messy datasets, 13 free, plus a small practice CSV with no sign-in
+- [Datasets for data analyst projects](https://www.kojohhi.com/datasets): 71 messy datasets, 13 free, plus a small practice CSV with no sign-in
 - [SQL practice questions](https://www.kojohhi.com/sql-practice-questions): 25 questions with answers and 8 tasks with solutions
 - [Excel practice questions](https://www.kojohhi.com/excel-practice-questions)
 - [Python and pandas practice questions](https://www.kojohhi.com/python-pandas-practice-questions)
@@ -744,3 +744,38 @@ Dataset: Payment gateway dataset, 84,128 rows, 18 columns, CSV | Tasks: 17 | Tim
 
 In short: The orders table says one number and the payment gateway settles another. Varun wants to know which orders were paid, which were not and who owes whom. Synthetic data; Dukaan Hub is a fictional company.
 Project ideas it covers: Payment gateway project; Matching two systems with different keys; Missing, extra and repeated rows; A bridge between two totals; Data quality checks in SQL.
+
+## Long Weekend: Vacation Rental Bookings in 10 Cities
+URL: https://www.kojohhi.com/projects/long-weekend-vacation-rental-bookings
+Track: Data Analyst | Level: intermediate | Price: Rs 149 in India, $15 elsewhere | Tools: SQL, Excel, Power BI | Good for: Data Analyst, Business Analyst
+Dataset: Vacation rental dataset, 44,582 rows, 17 columns, CSV | Tasks: 17 | Time: about 8 to 12 hours
+
+In short: Holiday homes in ten cities on three continents, busy calendars and a payout that keeps shrinking. Claire wants to know which city gives away the margin and where guests cancel. Synthetic data; Stayfield is a fictional company.
+
+## Overbooked: Hotel Booking Cancellation Prediction
+URL: https://www.kojohhi.com/projects/overbooked-hotel-cancellation-prediction
+Track: Data Scientist | Level: hard | Price: Rs 249 in India, $25 elsewhere | Tools: Python, Machine Learning, SQL | Good for: Data Scientist, Data Analyst
+Dataset: Hotel booking cancellation dataset, 46,608 rows, 15 columns, CSV | Tasks: 18 | Time: about 12 to 18 hours
+
+In short: A full hotel on Monday can be half empty by Friday. Lucas wants to know which bookings will cancel, early enough to resell the room. Synthetic data; Harbourlight Hotels is a fictional company.
+
+## Carousel Four: Lost Luggage Claims at 9 Airports
+URL: https://www.kojohhi.com/projects/carousel-four-lost-luggage-claims
+Track: Business / Ops | Level: intermediate | Price: Rs 149 in India, $15 elsewhere | Tools: SQL, Excel, Power BI | Good for: Operations Analyst, Data Analyst, Business Analyst
+Dataset: Lost luggage dataset, 36,480 rows, 16 columns, CSV | Tasks: 18 | Time: about 8 to 12 hours
+
+In short: The bags went one way and the passengers another. Grace has a year of baggage claims from nine airports and must find the airport and the handler behind the late returns. Synthetic data; Skyline Ground Services is a fictional company.
+
+## Day Fourteen: SaaS Free Trial Conversion and an A/B Test
+URL: https://www.kojohhi.com/projects/day-fourteen-saas-free-trial-conversion
+Track: Product Analyst | Level: intermediate | Price: Rs 199 in India, $20 elsewhere | Tools: SQL, Python, Statistics | Good for: Product Analyst, Data Analyst
+Dataset: Free trial conversion dataset, 167,555 rows, 11 columns, CSV | Tasks: 18 | Time: about 8 to 12 hours
+
+In short: Thousands start the free trial and few are still there on day fourteen. A new setup guide is in test. Emma wants to know where teams drop out and if the guide really helped. Synthetic data; Taskloom is a fictional company.
+
+## Stuck at Customs: Import Shipment Reconciliation
+URL: https://www.kojohhi.com/projects/stuck-at-customs-import-shipments
+Track: Data Engineer | Level: intermediate | Price: Rs 199 in India, $20 elsewhere | Tools: SQL, Python, Data Quality | Good for: Data Engineer, Data Analyst
+Dataset: Import shipment dataset, 68,166 rows, 18 columns, CSV | Tasks: 17 | Time: about 8 to 12 hours
+
+In short: The forwarder says the goods left. The customs system says they never came. Daniel needs every missing entry, every wrong duty value and a check that catches them next time. Synthetic data; Northgate Freight is a fictional company.

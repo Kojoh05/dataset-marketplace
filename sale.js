@@ -16,7 +16,28 @@
   function half(p) { var n = Math.ceil(Number(p) / 2); if (n % 10 === 0) n -= 1; return n; }
   function active() { var t = Date.now(); return t >= SALE.start && t <= SALE.end; }
   window.kojohSale = { info: SALE, active: active, half: half };
-  if (!active()) return;
+
+  // Prices written into the static pages are in rupees. Outside India they are shown in dollars.
+  var R = window.kojohRegion || { india: true };
+  function toDollars() {
+    if (R.india) return;
+    var S = '(?:\u20B9|&#8377;)\\s?([\\d,]+)', n = function (x) { return R.fmt(x.replace(/,/g, '')); };
+    var any = new RegExp(S, 'g');
+    function each(sel, fn) { document.querySelectorAll(sel).forEach(function (el) { if (el.hasAttribute('data-usd')) return; el.setAttribute('data-usd', '1'); var a = el.innerHTML, b = fn(a, el); if (a !== b) el.innerHTML = b; }); }
+    each('.pj-price, .pj-card-top, .pj-rel li > span, .pj-idea-meta, .tier, .page-wrap .page-lead p, .price-usd', function (h) { return h.replace(any, function (m, x) { return n(x); }); });
+    each('.pj-facts dd', function (h, el) { var t = el.previousElementSibling; return t && t.textContent === 'Price' ? h.replace(any, function (m, x) { return n(x); }) : h; });
+    each('.pj-lead, .pj-faq p', function (h) {
+      return h.replace(new RegExp('paid \\(' + S + '\\)', 'g'), function (m, x) { return 'paid (' + n(x) + ')'; })
+        .replace(new RegExp('^' + S + ', a one-time payment by UPI, card or netbanking'), function (m, x) { return n(x) + ', a one-time payment by card'; });
+    });
+  }
+  if (!active()) {
+    if (!R.india) {
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', toDollars); else toDollars();
+      try { new MutationObserver(toDollars).observe(document.body, { childList: true }); } catch (e) {}
+    }
+    return;
+  }
 
   function css() {
     if (document.getElementById('kSaleCss')) return;
@@ -74,7 +95,8 @@
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
-  function money(n) { return '&#8377;' + Number(n).toLocaleString('en-IN'); }
+  function money(n) { return R.fmt(n); }
+  function saleMoney(n) { return R.india ? R.fmt(half(n)) : R.dollars(R.usd(n) * (100 - SALE.pct) / 100); }
   function num(s) { var m = /([\d,]+)/.exec(String(s || '')); return m ? Number(m[1].replace(/,/g, '')) : 0; }
 
   // Static project pages and lists have prices written into the HTML.
@@ -84,8 +106,8 @@
       var s = el.querySelector('s'), mrp = s ? num(s.textContent) : 0;
       var offer = num(s ? el.textContent.replace(s.textContent, '') : el.textContent);
       if (!offer) return;
-      var now = half(offer), was = offer;
-      el.innerHTML = '<s class="k-sale-old">' + money(was) + '</s> <span class="k-sale-new">' + money(now) + '</span>';
+      var was = offer;
+      el.innerHTML = '<s class="k-sale-old">' + money(was) + '</s> <span class="k-sale-new">' + saleMoney(was) + '</span>';
       var off = el.parentNode && el.parentNode.querySelector('.pj-off');
       if (off) off.textContent = SALE.pct + '% off';
       if (off && !off.nextElementSibling?.classList.contains('k-sale-tag')) off.insertAdjacentHTML('afterend', '<span class="k-sale-tag">New Year price</span>');
@@ -94,18 +116,18 @@
       el.setAttribute('data-sale', '1');
       el.innerHTML = el.innerHTML.replace(/(₹|&#8377;)\s?([\d,]+)/, function (all, sym, n) {
         var v = Number(n.replace(/,/g, ''));
-        return v > 0 ? '<s class="k-sale-was k-sale-old">' + money(v) + '</s> <span class="k-sale-new">' + money(half(v)) + '</span>' : all;
+        return v > 0 ? '<s class="k-sale-was k-sale-old">' + money(v) + '</s> <span class="k-sale-new">' + saleMoney(v) + '</span>' : all;
       });
     });
   }
 
   // The strip at the top was dropped: the sale now shows inside the home page notch (index.html).
-  function ensure() { css(); prices(); }
+  function ensure() { css(); prices(); toDollars(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensure); else ensure();
   try {
     // Soft navigation replaces the body's content, so put the strip and prices back after each swap.
     new MutationObserver(function () {
-      if (document.querySelector('.pj-price:not([data-sale]), .pj-card-top:not([data-sale]), .pj-rel li > span:not([data-sale])')) ensure();
+      if (document.querySelector('.pj-price:not([data-sale]), .pj-card-top:not([data-sale]), .pj-rel li > span:not([data-sale])') || (!R.india && document.querySelector('.tier:not([data-usd])'))) ensure();
     }).observe(document.body, { childList: true });
   } catch (e) {}
   setInterval(function () {

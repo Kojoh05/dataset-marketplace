@@ -14,8 +14,8 @@
   var PASSES = [
     { key: '7', days: 7, price: 45, label: '7 days', per: 'try everything for a week' },
     { key: '30', days: 30, price: 199, label: '30 days', per: 'one month of practice' },
-    { key: '90', days: 90, price: 499, label: '90 days', per: 'about ₹166 a month' },
-    { key: '365', days: 365, price: 1499, label: '1 year', per: 'about ₹125 a month' }
+    { key: '90', days: 90, price: 499, label: '90 days', per: 'about ' + window.kojohRegion.fmt(166) + ' a month' },
+    { key: '365', days: 365, price: 1499, label: '1 year', per: 'about ' + window.kojohRegion.fmt(125) + ' a month' }
   ];
   var SKIP_PRICE = 99;
   var LEVELS = ['beginner', 'intermediate', 'hard'];
@@ -30,7 +30,7 @@
 
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function fmtRs(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+  function fmtRs(n) { return window.kojohRegion.fmt(n); }
   function fmtDate(iso) { return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
   function hasPass() { return !!(S.pass && new Date(S.pass.expires_at) > new Date()); }
   function toast(m, kind) { if (window.kojohToast) window.kojohToast(m, { kind: kind }); }
@@ -593,7 +593,7 @@
     go.disabled = true; go.textContent = 'Opening payment';
     try {
       await loadScript('https://checkout.razorpay.com/v1/checkout.js');
-      var o = await SUPA.functions.invoke('create-order', { body: chosen.body });
+      var o = await SUPA.functions.invoke('create-order', { body: Object.assign({ country: window.kojohRegion.country }, chosen.body) });
       if (o.error || (o.data && o.data.error)) throw new Error(await fnErr(o));
       var od = o.data;
       var vd = await new Promise(function (resolve, reject) {

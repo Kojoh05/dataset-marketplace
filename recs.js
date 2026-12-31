@@ -116,7 +116,7 @@
         : '<p class="krec-empty">' + (S ? 'You already have every project we would suggest. Nice work.' : 'Projects load when you are online.') + '</p>';
       h += '<div class="krec-row">'
         + '<a class="krec-card" href="/practice?role=' + practiceRole + '"><span class="krec-eyebrow">Practice</span><h3>' + (skillTag ? 'Practise ' + esc(skillTag) + ' in your browser' : 'Practise in your browser') + '</h3>'
-        + '<p>Real questions on a full case company. The first 5 in every role are free, and a 7-day pass is &#8377;45.</p><span class="k-btn">Open Practice &rarr;</span></a>'
+        + '<p>Real questions on a full case company. The first 5 in every role are free, and a 7-day pass is ' + window.kojohRegion.fmt(45) + '.</p><span class="k-btn">Open Practice &rarr;</span></a>'
         + (opts.cert === false ? '' : window.kojohCertTeaser(opts.certHref || '/recommendations'))
         + '</div>';
       el.innerHTML = '<section class="krec">' + h + '</section>';

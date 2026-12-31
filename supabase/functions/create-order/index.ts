@@ -20,6 +20,22 @@ const PASSES: Record<string, { days: number; price: number; label: string }> = {
 const SKIP_PRICE = 99; // pay to skip straight to the next Practice level
 const LEVELS = ["beginner", "intermediate", "hard"];
 
+// India pays in rupees, every other country in US dollars. Same scale as theme.js: Rs 49 = $5, 99 = $10, 149 = $15, 249 = $25.
+// Amounts are in the smallest unit (paise or cents). INR_PER_USD is only for the rupee value saved in our own records.
+const INR_PER_USD = 95;
+const usd = (inr: number) => inr > 0 ? Math.max(1, Math.round((inr + 1) / 10)) : 0;
+// During a sale the dollar price drops by the same share as the rupee price.
+const usdOf = (price: number, pre: number) => pre > price && price > 0 ? usd(pre) * Math.round(price / pre * 20) / 20 : usd(price);
+
+async function inIndia(req: Request, admin: any, userId: string, said: unknown): Promise<boolean> {
+  const cc = (req.headers.get("cf-ipcountry") ?? "").toUpperCase();   // the connection's country, when the platform sends it
+  if (/^[A-Z]{2}$/.test(cc) && cc !== "XX") return cc === "IN";
+  const page = String(said ?? "").toUpperCase();                      // else what the page worked out
+  if (/^[A-Z]{2}$/.test(page)) return page === "IN";
+  const { data } = await admin.from("profiles").select("country").eq("id", userId).maybeSingle();
+  return !data?.country || /^(in|india)$/i.test(String(data.country).trim());
+}
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
@@ -37,8 +53,17 @@ Deno.serve(async (req) => {
     const { data: { user } } = await userClient.auth.getUser();
     if (!user) return json({ error: "Please sign in again." }, 401);
 
-    const { dataset_id, code, quote, pass, skip } = await req.json();
+    const { dataset_id, code, quote, pass, skip, country } = await req.json();
     const admin = createClient(url, service);
+    const india = await inIndia(req, admin, user.id, country);
+    const currency = india ? "INR" : "USD";
+    const flat = (inr: number) => (india ? inr : usd(inr)) * 100;     // a fixed price in the smallest unit
+    // What goes in our payments table: always a rupee value, so earnings add up. The real dollar amount is kept in meta.
+    const book = (amount: number, meta: Record<string, unknown> | null) => india
+      ? { amount_paise: amount, ...(meta ? { meta } : {}) }
+      : { amount_paise: Math.round(amount * INR_PER_USD), currency: "USD", meta: { ...(meta || {}), usd_cents: amount } };
+    const orderError = (o: any) => india ? (o?.error?.description ?? "Could not create the order.")
+      : "Card payments from outside India are not available right now. Nothing was charged. Please write to us from the Contact page and we will help.";
 
     if (skip && skip.role && skip.level) {
       const role = String(skip.role).replace(/[^a-z0-9-]/g, "").slice(0, 60);
@@ -48,39 +73,39 @@ Deno.serve(async (req) => {
       if (!pas) return json({ error: "Skipping a level needs an active Practice pass." }, 400);
       const { data: has } = await admin.from("practice_level_unlocks").select("level").eq("user_id", user.id).eq("role", role).eq("level", level).maybeSingle();
       if (has) return json({ error: "This level is already unlocked." }, 400);
-      const amount = SKIP_PRICE * 100;
-      if (quote) return json({ quote: true, amount, list_price: SKIP_PRICE });
+      const amount = flat(SKIP_PRICE);
+      if (quote) return json({ quote: true, amount, currency, list_price: amount / 100 });
       const r = await fetch("https://api.razorpay.com/v1/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Basic " + btoa(`${keyId}:${keySecret}`) },
-        body: JSON.stringify({ amount, currency: "INR", receipt: ("kojoh_" + crypto.randomUUID()).slice(0, 40),
+        body: JSON.stringify({ amount, currency, receipt: ("kojoh_" + crypto.randomUUID()).slice(0, 40),
                                notes: { user_id: user.id, skip_role: role, skip_level: level } }),
       });
       const o = await r.json();
-      if (!r.ok) return json({ error: o?.error?.description ?? "Could not create the order." }, 502);
-      const ins = await admin.from("payments").insert({ user_id: user.id, dataset_id: null, kind: "skip", meta: { role, level, role_title: String(skip.role_title || "").slice(0, 80) },
-        amount_paise: amount, razorpay_order_id: o.id, status: "created" });
+      if (!r.ok) { console.error("razorpay", currency, JSON.stringify(o)); return json({ error: orderError(o) }, 502); }
+      const ins = await admin.from("payments").insert({ user_id: user.id, dataset_id: null, kind: "skip",
+        ...book(amount, { role, level, role_title: String(skip.role_title || "").slice(0, 80) }), razorpay_order_id: o.id, status: "created" });
       if (ins.error) return json({ error: ins.error.message }, 500);
-      return json({ order_id: o.id, amount, currency: "INR", key_id: keyId, title: "KOJOH Practice: unlock " + level + " level", email: user.email });
+      return json({ order_id: o.id, amount, currency, key_id: keyId, title: "KOJOH Practice: unlock " + level + " level", email: user.email });
     }
 
     if (pass !== undefined && pass !== null && pass !== "") {
       const pl = PASSES[String(pass)];
       if (!pl) return json({ error: "Unknown pass." }, 400);
-      const amount = pl.price * 100;
-      if (quote) return json({ quote: true, amount, list_price: pl.price, days: pl.days });
+      const amount = flat(pl.price);
+      if (quote) return json({ quote: true, amount, currency, list_price: amount / 100, days: pl.days });
       const r = await fetch("https://api.razorpay.com/v1/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Basic " + btoa(`${keyId}:${keySecret}`) },
-        body: JSON.stringify({ amount, currency: "INR", receipt: ("kojoh_" + crypto.randomUUID()).slice(0, 40),
+        body: JSON.stringify({ amount, currency, receipt: ("kojoh_" + crypto.randomUUID()).slice(0, 40),
                                notes: { user_id: user.id, pass_days: String(pl.days) } }),
       });
       const o = await r.json();
-      if (!r.ok) return json({ error: o?.error?.description ?? "Could not create the order." }, 502);
+      if (!r.ok) { console.error("razorpay", currency, JSON.stringify(o)); return json({ error: orderError(o) }, 502); }
       const ins = await admin.from("payments").insert({ user_id: user.id, dataset_id: null, kind: "pass", pass_days: pl.days,
-        amount_paise: amount, razorpay_order_id: o.id, status: "created" });
+        ...book(amount, null), razorpay_order_id: o.id, status: "created" });
       if (ins.error) return json({ error: ins.error.message }, 500);
-      return json({ order_id: o.id, amount, currency: "INR", key_id: keyId, title: pl.label, email: user.email });
+      return json({ order_id: o.id, amount, currency, key_id: keyId, title: pl.label, email: user.email });
     }
     const { data: ds } = await admin.from("datasets").select("id, title, price, is_free, is_published, meta").eq("id", dataset_id).maybeSingle();
     if (!ds || !ds.is_published) return json({ error: "Dataset not found." }, 404);
@@ -91,7 +116,7 @@ Deno.serve(async (req) => {
 
     const price = Number(ds.price);
     const mrp = Number((ds as any).meta?.mrp) || 0;
-    const unit = price;   // everyone pays the offer price; MRP is only shown struck through
+    const unit = india ? price : usdOf(price, Number((ds as any).meta?.pre_sale_price) || 0);   // everyone pays the offer price; MRP is only shown struck through
 
     // Practice pass (member) discount and one-time reward code: a % off the offer price. They stack.
     const nowIso = new Date().toISOString();
@@ -100,7 +125,8 @@ Deno.serve(async (req) => {
       .eq("kind", "pass").eq("status", "paid").gte("pass_days", 30).order("paid_at", { ascending: false }).limit(10);
     const isMember = (longPasses || []).some((x: any) => x.paid_at && new Date(x.paid_at).getTime() + Number(x.pass_days) * 86400000 > Date.now());
     const memberPct = isMember ? MEMBER_PCT : 0;
-    const calc = (pct: number) => pct > 0 ? Math.max(1, Math.round(unit * (100 - pct) / 100)) : unit;
+    // Rupees round to a whole rupee, dollars to a cent.
+    const calc = (pct: number) => pct <= 0 ? unit : india ? Math.max(1, Math.round(unit * (100 - pct) / 100)) : Math.max(1, Math.round(unit * (100 - pct)) / 100);
 
     // One public code for everyone (the home page bar), set in Admin > Import > Discount code.
     // It has no id, because it is not tied to one account and is not used up.
@@ -129,29 +155,29 @@ Deno.serve(async (req) => {
       codeRow = null; final = afterMember;
     }
     const amount = Math.round(final * 100);
+    const money = (n: number) => Math.round(n * 100) / 100;   // no 1.4999999
 
     if (quote) {
       return json({
-        quote: true, amount, list_price: unit, member: isMember, member_pct: memberPct,
-        member_saving: unit - afterMember, code_ok: !!codeRow, code_pct: codeRow ? Number(codeRow.percent) : 0,
-        code_saving: afterMember - final, code_msg: codeMsg, first_offer: false, mrp,
+        quote: true, amount, currency, list_price: unit, member: isMember, member_pct: memberPct,
+        member_saving: money(unit - afterMember), code_ok: !!codeRow, code_pct: codeRow ? Number(codeRow.percent) : 0,
+        code_saving: money(afterMember - final), code_msg: codeMsg, first_offer: false, mrp: india ? mrp : usd(mrp),
       });
     }
     const res = await fetch("https://api.razorpay.com/v1/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Basic " + btoa(`${keyId}:${keySecret}`) },
-      body: JSON.stringify({ amount, currency: "INR", receipt: ("kojoh_" + crypto.randomUUID()).slice(0, 40),
+      body: JSON.stringify({ amount, currency, receipt: ("kojoh_" + crypto.randomUUID()).slice(0, 40),
                              notes: { user_id: user.id, dataset_id: ds.id, dataset: ds.title.slice(0, 200) } }),
     });
     const order = await res.json();
-    if (!res.ok) return json({ error: order?.error?.description ?? "Could not create the order." }, 502);
+    if (!res.ok) { console.error("razorpay", currency, JSON.stringify(order)); return json({ error: orderError(order) }, 502); }
 
-    const ins = await admin.from("payments").insert({ user_id: user.id, dataset_id: ds.id, amount_paise: amount, razorpay_order_id: order.id, status: "created",
-      discount_code_id: codeRow ? codeRow.id : null, discount_amount: unit - final,
-      ...(codeRow?.promo ? { meta: { promo: promoCode, percent: promoPct } } : {}) });
+    const ins = await admin.from("payments").insert({ user_id: user.id, dataset_id: ds.id, ...book(amount, codeRow?.promo ? { promo: promoCode, percent: promoPct } : null), razorpay_order_id: order.id, status: "created",
+      discount_code_id: codeRow ? codeRow.id : null, discount_amount: Math.round((unit - final) * (india ? 1 : INR_PER_USD)) });
     if (ins.error) return json({ error: ins.error.message }, 500);
 
-    return json({ order_id: order.id, amount, currency: "INR", key_id: keyId, title: ds.title, email: user.email, first_offer: false, code_msg: codeMsg });
+    return json({ order_id: order.id, amount, currency, key_id: keyId, title: ds.title, email: user.email, first_offer: false, code_msg: codeMsg });
   } catch (e) {
     return json({ error: String((e as Error)?.message ?? e) }, 500);
   }

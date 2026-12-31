@@ -670,3 +670,6 @@ html[data-theme="dark"] .nv-stat-xmas{color:#9A6A00;}
 .santa-hat{position:absolute; pointer-events:none; transform:rotate(-14deg) translateY(-12px); transform-origin:30% 90%; opacity:0; transition:opacity .35s ease, transform .5s cubic-bezier(.2,.9,.3,1.3);}
 .santa-hat.show{opacity:1; transform:rotate(-14deg) translateY(0);}
 .santa-hat svg{display:block; width:100%; height:auto;}
+
+/* Text for one region only (theme.js sets data-region) */
+html:not([data-region="world"]) .only-world, html[data-region="world"] .only-in{display:none;}

@@ -53,13 +53,57 @@
     }
   }
 
+  // ---- New Year countdown, in the notch and under the top bar on phones ----
+  // Midnight is the visitor's own midnight: new Date(year, 0, 1) uses the time zone of their device.
+  // After it, the same clock counts down to the end of the sale (one moment for everyone).
+  var clocks = document.querySelectorAll('[data-ny]');
+  if (clocks.length) {
+    if (window.__kojohNy) clearInterval(window.__kojohNy);
+    var two = function(n){ return String(n).padStart(2, '0'); };
+    var tickNy = function(){
+      if (!document.contains(clocks[0])) { clearInterval(window.__kojohNy); return; }
+      var now = new Date(), end = 0, label = '';
+      if (now.getMonth() === 11 && now.getDate() >= 20) { end = new Date(now.getFullYear() + 1, 0, 1).getTime(); label = (now.getFullYear() + 1) + ' starts in'; }
+      else if (window.kojohSale && window.kojohSale.active()) { end = window.kojohSale.info.end; label = 'Happy ' + now.getFullYear() + '! Sale ends in'; }
+      var s = Math.floor((end - now.getTime()) / 1000), show = end > 0 && s >= 0;
+      var v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+      clocks.forEach(function(el){
+        if (el.hidden === show) { el.hidden = !show; if (el.parentNode.classList.contains('nv-tick')) el.parentNode.classList.toggle('has-ny', show); }
+        if (!show) return;
+        if (el.getAttribute('data-ny') !== label) {
+          el.setAttribute('data-ny', label); el.setAttribute('role', 'timer'); el.setAttribute('aria-label', label);
+          el.innerHTML = '<span class="ny-l">' + label + '</span>' + ['Days', 'Hours', 'Mins', 'Secs'].map(function(x){ return '<span class="ny-b"><b></b><small>' + x + '</small></span>'; }).join('');
+        }
+        el.querySelectorAll('b').forEach(function(b, i){ var t = two(v[i]); if (b.textContent !== t) b.textContent = t; });
+      });
+    };
+    tickNy(); window.__kojohNy = setInterval(tickNy, 1000);
+  }
+
+  // ---- Outside India: the Global data folder and projects come first ----
+  var RG = window.kojohRegion;
+  if (RG && !RG.india) {
+    var gf = document.querySelector('.fd-global'), jf = $('jobFolders');
+    if (gf && jf) jf.insertBefore(gf, jf.firstElementChild);
+  }
+
   // ---- "66 projects, 13 free" from the live list ----
   var facts = $('hmFacts'), S = window.kojohSupa && window.SUPABASE_URL && window.supabase ? window.kojohSupa() : null;
-  if (facts && S) S.from('datasets').select('is_free').then(function(r){
+  if (facts && S) S.from('datasets').select('id, slug, title, short_description, price, is_free, meta, difficulty, created_at, art_boy_url, art_girl_url').then(function(r){
     var d = (r && r.data) || []; if (!d.length) return;
     var free = d.filter(function(x){ return x.is_free; }).length;
     facts.innerHTML = '<li><b>' + d.length + '</b>projects</li><li><b>' + free + '</b>free to start</li><li><b>4</b>tools: SQL, Python, Excel, Power BI</li>';
     facts.hidden = false;
+    var box = $('hmGlobal'), g = RG && !RG.india ? d.filter(RG.isGlobal) : []; if (!box || !g.length) return;
+    g.sort(function(a, b){ return new Date(b.created_at || 0) - new Date(a.created_at || 0); });
+    var E = window.kojohEsc;
+    box.innerHTML = '<div class="hm-head"><div><h2 class="section-title">Global data projects</h2><p class="page-sub">Businesses in the US, UK, Europe and beyond, in dollars, pounds and euros.</p></div>'
+      + '<a class="k-btn" href="/folder?slug=global-data">See all ' + g.length + '</a></div><div class="hm-free">'
+      + g.slice(0, 6).map(function(x){
+        return '<a class="hm-fcard" href="/dataset?slug=' + encodeURIComponent(x.slug) + '"><img src="/assets/art/thumb/g-' + E(x.slug) + '.webp" alt="" width="220" height="190" loading="lazy" onerror="this.src=\'/assets/art/thumb/gl1.webp\'">'
+          + '<span><b>' + E(x.title.split(':')[0]) + '</b><span>' + E(x.title.split(':').slice(1).join(':').trim()) + '</span><small>' + window.kojohMoney(x) + '</small></span></a>';
+      }).join('') + '</div>';
+    box.hidden = false;
   }, function(){});
 
   // ---- Settings: the same profile card ----

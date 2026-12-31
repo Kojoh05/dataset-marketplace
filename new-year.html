@@ -104,6 +104,8 @@ html[data-theme="dark"] .xm-price s{color:#9A9A9A}
   function half(p){ var n = Math.ceil(Number(p) / 2); if (n % 10 === 0) n -= 1; return n; }
   function on(){ return Date.now() <= END; }
   function rs(n){ return '&#8377;' + Number(n).toLocaleString('en-IN'); }
+  function show(d, pr){ var R = window.kojohRegion; if (R.india) return (pr.was ? '<s>' + rs(pr.was) + '</s>' : '') + rs(pr.now);
+    var w = R.usd(pr.was || pr.now); return pr.was ? '<s>' + R.dollars(w) + '</s>' + R.dollars(w * Math.round(pr.now / pr.was * 20) / 20) : R.dollars(w); }
 
   function clock(){
     var el = document.getElementById('xmClock'); if (!el) return;
@@ -137,7 +139,7 @@ html[data-theme="dark"] .xm-price s{color:#9A9A9A}
         + '<div class="xm-art">' + art + (pr.was ? '<span class="xm-badge">50% off</span>' : '') + '</div>'
         + '<div class="xm-body"><div class="xm-meta">' + esc(folders[d.folder_id] || '') + '</div>'
         + '<h2 class="xm-title">' + esc(d.title) + '</h2><p class="xm-desc">' + esc(d.short_description || '') + '</p>'
-        + '<div class="xm-foot"><span class="xm-price">' + (pr.was ? '<s>' + rs(pr.was) + '</s>' : '') + rs(pr.now) + '</span><span class="xm-meta">' + bits + '</span></div></div></a>';
+        + '<div class="xm-foot"><span class="xm-price">' + show(d, pr) + '</span><span class="xm-meta">' + bits + '</span></div></div></a>';
     }).join('') || '<p class="k-resultmeta">No projects here yet.</p>';
   }
   function filters(){

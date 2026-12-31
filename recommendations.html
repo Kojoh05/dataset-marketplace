@@ -77,6 +77,7 @@
     var extra = await Promise.all([window.kojohOwned(), window.kojohShelf()]);
     var owned = extra[0] || {}, shelf = extra[1] || {};
     var fresh = rows.filter(function(r){ return !owned[r.datasets.id]; });
+    var RG = window.kojohRegion; if (!RG.india) fresh = fresh.filter(function(r){ return RG.isGlobal(r.datasets); }).concat(fresh.filter(function(r){ return !RG.isGlobal(r.datasets); }));
     var mine = rows.filter(function(r){ return owned[r.datasets.id]; });
     var h = '';
     if (fresh.length) {

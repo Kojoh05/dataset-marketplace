@@ -217,8 +217,8 @@
   function money(ds){
     return ds.is_free ? 'Free' : window.kojohMoney(ds);
   }
-  // Plain rupee amount this viewer will actually pay (offer price, or the member price).
-  function payAmount(ds){ return '\u20B9' + window.kojohPriceFor(ds).toFixed(0); }
+  // Plain amount this viewer will actually pay (offer price, or the member price).
+  function payAmount(ds){ return window.kojohPriceText(ds); }
   function reduced(){
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
@@ -467,7 +467,7 @@
   function priceHtml(ds, small){
     if (ds.is_free || !(Number(ds.price) > 0)) return 'Free';
     if (STATE.live) return money(ds) + (window.kojohMrp(ds) && !small ? ' <span class="k-offer-badge">' + window.kojohOffPct(ds) + '% off</span>' : '');
-    return '&#8377;0' + (small ? ' ' : '') + '<span class="k-buy-was"' + (small ? ' style="font-size:0.8rem;"' : '') + '>' + money(ds) + '</span>';
+    return window.kojohRegion.fmt(0) + (small ? ' ' : '') + '<span class="k-buy-was"' + (small ? ' style="font-size:0.8rem;"' : '') + '>' + money(ds) + '</span>';
   }
 
   function buyCard(){
@@ -484,7 +484,7 @@
     items.push('Points on the global leaderboard when you submit');
     var h = '<div class="k-buy">';
     h += '<div class="k-buy-price">' + priceHtml(ds) + '</div>';
-    h += '<p class="k-buy-note">' + (paid ? (STATE.live ? 'One-time payment. Instant access. UPI, cards and netbanking.' : 'Free during the beta. No card needed.') : 'Free forever. Just sign in.') + '</p>';
+    h += '<p class="k-buy-note">' + (paid ? (STATE.live ? 'One-time payment. Instant access. ' + (window.kojohRegion.india ? 'UPI, cards and netbanking.' : 'Pay by card, in US dollars.') : 'Free during the beta. No card needed.') : 'Free forever. Just sign in.') + '</p>';
     h += '<ul class="k-buy-list">';
     items.forEach(function(t){ h += '<li>' + icon(I_CHECK, 14) + '<span>' + esc(t) + '</span></li>'; });
     h += '</ul>';
@@ -1238,9 +1238,9 @@
     document.getElementById('payItemPrice').innerHTML = money(ds);
     document.getElementById('payTotal').innerHTML = ds.is_free
       ? 'Free'
-      : (charged(ds) ? payAmount(ds) : '<span class="k-strike">' + payAmount(ds) + '</span>&#8377;0');
+      : (charged(ds) ? payAmount(ds) : '<span class="k-strike">' + payAmount(ds) + '</span>' + window.kojohRegion.fmt(0));
     document.getElementById('payNote').innerHTML = charged(ds)
-      ? 'Secure payment by Razorpay: UPI, cards, netbanking and wallets. Your license unlocks the moment the payment goes through. By paying you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/refund" target="_blank" rel="noopener">Refund Policy</a>.'
+      ? 'Secure payment by Razorpay: ' + (window.kojohRegion.india ? 'UPI, cards, netbanking and wallets' : 'cards, charged in US dollars') + '. Your license unlocks the moment the payment goes through. By paying you agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/refund" target="_blank" rel="noopener">Refund Policy</a>.'
       : 'Beta pricing. Nothing is charged and no card details are collected while the purchase flow is being tested.';
     document.getElementById('payGo').textContent = charged(ds) ? 'Pay ' + payAmount(ds) + ' and unlock' : (ds.is_free ? 'Unlock for free' : 'Unlock');
     if (charged(STATE.ds)) step('pay_open');
@@ -1250,10 +1250,10 @@
   }
 
   // ---- member discount + reward code (the server recomputes the price; this only shows it) ----
-  function fmtRs(n){ return '\u20B9' + Number(n).toFixed(0); }
+  function fmtRs(n){ var R = window.kojohRegion; return STATE.quote && STATE.quote.currency === 'USD' ? R.dollars(Number(n)) : R.rupees(Number(n)); }
   async function fetchQuote(code){
     try {
-      var o = await SUPA.functions.invoke('create-order', { body: { dataset_id: STATE.ds.id, quote: true, code: code || '' } });
+      var o = await SUPA.functions.invoke('create-order', { body: { dataset_id: STATE.ds.id, quote: true, code: code || '', country: window.kojohRegion.country } });
       if (o.error || !o.data || o.data.error || !o.data.quote) return null;
       return o.data;
     } catch (e) { return null; }
@@ -1356,11 +1356,11 @@
     // Make sure the login is still valid (it can change in another tab, e.g. signing in to the admin).
     var sess = (await SUPA.auth.getSession()).data.session;
     if (!sess) throw new Error('You were signed out. Please reload the page and sign in again.');
-    var o = await SUPA.functions.invoke('create-order', { body: { dataset_id: STATE.ds.id, code: STATE.codeApplied || '' } });
+    var o = await SUPA.functions.invoke('create-order', { body: { dataset_id: STATE.ds.id, code: STATE.codeApplied || '', country: window.kojohRegion.country } });
     if (o.error && o.error.context && o.error.context.status === 401) {
       var rf = await SUPA.auth.refreshSession();
       if (rf.error || !rf.data.session) throw new Error('Your login changed in another tab. Please reload the page and sign in again.');
-      o = await SUPA.functions.invoke('create-order', { body: { dataset_id: STATE.ds.id, code: STATE.codeApplied || '' } });
+      o = await SUPA.functions.invoke('create-order', { body: { dataset_id: STATE.ds.id, code: STATE.codeApplied || '', country: window.kojohRegion.country } });
     }
     var od = o.data || {};
     if (o.error || od.error) {

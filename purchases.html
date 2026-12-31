@@ -131,7 +131,7 @@
       h += '<div class="k-libcard-meta">';
       if (d.difficulty) h += '<span class="k-chip k-chip-brand">' + esc(d.difficulty.charAt(0).toUpperCase() + d.difficulty.slice(1)) + '</span>';
       if (lic) h += '<span class="k-chip">' + esc(lic.license_code) + '</span>';
-      h += '<span class="k-chip">' + (row.price_paid ? '&#8377;' + esc(row.price_paid) + ' paid' : 'Free (beta)') + ', ' + esc(when) + '</span>';
+      h += '<span class="k-chip">' + (row.price_paid ? (window.kojohRegion.india ? '&#8377;' + esc(Math.round(row.price_paid)) + ' paid' : 'Paid') : 'Free (beta)') + ', ' + esc(when) + '</span>';
       h += status + '</div>';
       if (p && p.total && !sub) {
         h += '<div class="k-progline"><span class="k-progline-bar" aria-hidden="true"><span style="width:' + p.pct + '%"></span></span>'

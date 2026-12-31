@@ -49,21 +49,27 @@ Deno.serve(async (req) => {
     const { data: p } = await admin.from("payments").select("*").eq("razorpay_order_id", razorpay_order_id).maybeSingle();
     if (!p || p.user_id !== user.id) return json({ error: "This payment does not belong to your account." }, 403);
 
+    // Outside India the order is in US dollars: the real amount is in meta.usd_cents and amount_paise is its rupee value.
+    const cur = p.currency === "USD" ? "USD" : "INR";
+    const due = cur === "USD" ? Number(p.meta?.usd_cents) : p.amount_paise;
+
     // Confirm with Razorpay and capture if the account is not on auto-capture.
     let pr = await fetch(`https://api.razorpay.com/v1/payments/${razorpay_payment_id}`, { headers: { Authorization: auth } });
     let pay = await pr.json();
-    if (!pr.ok || pay.order_id !== razorpay_order_id || pay.amount !== p.amount_paise) return json({ error: "Payment details do not match." }, 400);
+    if (!pr.ok || pay.order_id !== razorpay_order_id || pay.amount !== due || (pay.currency ?? "INR") !== cur) return json({ error: "Payment details do not match." }, 400);
     if (pay.status === "authorized") {
       pr = await fetch(`https://api.razorpay.com/v1/payments/${razorpay_payment_id}/capture`, {
         method: "POST", headers: { Authorization: auth, "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: p.amount_paise, currency: "INR" }),
+        body: JSON.stringify({ amount: due, currency: cur }),
       });
       pay = await pr.json();
     }
     if (pay.status !== "captured") return json({ error: "Payment is not complete yet." }, 400);
 
     const alreadyPaid = p.status === "paid";
-    await admin.from("payments").update({ razorpay_payment_id, status: "paid", paid_at: new Date().toISOString() }).eq("id", p.id);
+    // Razorpay tells us the exact rupee value of a dollar payment. Keep that one, so earnings in Admin are right.
+    if (cur === "USD" && Number(pay.base_amount) > 0 && (pay.base_currency ?? "INR") === "INR") p.amount_paise = Number(pay.base_amount);
+    await admin.from("payments").update({ razorpay_payment_id, amount_paise: p.amount_paise, status: "paid", paid_at: new Date().toISOString() }).eq("id", p.id);
 
     let lic: any = null, passExpires: string | null = null, unlocked: any = null;
     if (p.kind === "skip") {
@@ -93,7 +99,7 @@ Deno.serve(async (req) => {
       }
     } else {
       const g = await admin.rpc("grant_license", {
-        p_user: user.id, p_dataset: p.dataset_id, p_price: p.amount_paise / 100, p_ref: razorpay_payment_id,
+        p_user: user.id, p_dataset: p.dataset_id, p_price: cur === "USD" ? Math.round(p.amount_paise / 100) : p.amount_paise / 100, p_ref: razorpay_payment_id,
       });
       if (g.error) return json({ error: "Paid, but the license could not be issued: " + g.error.message + ". Contact support with payment " + razorpay_payment_id }, 500);
       lic = g.data;

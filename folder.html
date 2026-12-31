@@ -102,6 +102,7 @@
     if (!LIVE) { empty(kIcon('plug'), 'Connection problem', "We couldn't connect right now. Check your internet and refresh the page."); return; }
 
     var fRes = await SUPA.from('folders').select('*').eq('slug', slug).maybeSingle();
+    if (slug === 'global-data') fRes = { data: { slug: slug, title: 'Global data', description: 'Businesses in the US, UK, Europe and many other places, with dollars, pounds and euros. Projects that make sense to a recruiter in any country.', seo_title: 'Global Datasets for Data Analyst Projects | KOJOH', seo_description: 'Messy business datasets set in the US, UK, Europe and Asia Pacific: SaaS, hotels, vacation rentals, airports, shipping and retail. SQL, Python and Power BI tasks.' } };   // not a row in the database: a project can sit here and in its job folder
     if (fRes.error) { empty(kIcon('alert'), 'Could not load', esc((window.kojohFriendly || String)(fRes.error.message))); return; }
     if (!fRes.data) { empty(kIcon('search'), 'Folder not found', 'That track does not exist yet. <a href="/#categories">Back to all folders</a>.'); return; }
     var folder = fRes.data;
@@ -115,13 +116,14 @@
     });
 
     var r = await Promise.all([
-      SUPA.from('datasets').select('*').eq('folder_id', folder.id),
+      slug === 'global-data' ? SUPA.from('datasets').select('*').eq('is_free', false) : SUPA.from('datasets').select('*').eq('folder_id', folder.id),
       window.kojohOwned(),
       window.kojohShelf()
     ]);
     var dRes = r[0], OWNED = r[1] || {}, SHELF = r[2] || {};
     if (dRes.error) { empty(kIcon('alert'), 'Could not load datasets', esc((window.kojohFriendly || String)(dRes.error.message))); return; }
-    var rows = dRes.data || [];
+    var rows = dRes.data || [], RG = window.kojohRegion;
+    if (slug === 'global-data') rows = rows.filter(RG.isGlobal);
 
     var CREATORS_DATA = folder.slug === 'creators-data';
     var html = '';
@@ -180,6 +182,7 @@
         if (state.sort === 'easy') return (rank[a.difficulty] || 0) - (rank[b.difficulty] || 0);
         return new Date(b.created_at || 0) - new Date(a.created_at || 0);
       });
+      if (state.sort === 'new') list = RG.first(list);
       var g = '<div class="k-dsgrid">';
       list.forEach(function(d){ g += window.kojohDsCard(d, { owned: OWNED[d.id], shelf: SHELF[d.id], reveal: true }); });
       document.getElementById('fdGrid').innerHTML = g + '</div>';

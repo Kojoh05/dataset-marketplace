@@ -172,7 +172,7 @@
       window.kojohOwned(),
       window.kojohShelf()
     ]).then(function(r){
-      CATALOG = (r[0] && r[0].data) || [];
+      CATALOG = window.kojohRegion.first((r[0] && r[0].data) || []);
       OWNED = r[1] || {};
       SHELF = r[2] || {};
       run(input.value.trim());

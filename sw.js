@@ -1,4 +1,4 @@
-const CACHE = 'kojoh-v90';
+const CACHE = 'kojoh-v91';
 const ASSETS = [
   '/',
   '/manifest.json',
@@ -26,6 +26,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.pathname.startsWith('/api/')) return;               // never from the cache
   if (url.origin !== location.origin) return;               // Supabase, fonts, CDNs: straight to the network
   const fresh = req.mode === 'navigate' || /\.(html|js|css|json)$/.test(url.pathname) || !/\.[a-z0-9]+$/i.test(url.pathname);
   if (fresh) {

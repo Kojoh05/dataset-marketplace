@@ -112,25 +112,31 @@ window.kojohMemberPrice = function(d){
 window.kojohPriceFor = function(d){
   return window.kojohIsMember() ? window.kojohMemberPrice(d) : (Number(d.price) || 0);
 };
-// "31% off" against MRP, or '' when there is no MRP.
+// Prices as text, in rupees or dollars (theme.js decides which).
+window.kojohMrpText = function(d){
+  var R = window.kojohRegion, mrp = window.kojohMrp(d) || Number(d.price);
+  return R.india ? R.rupees(mrp) : R.dollars(R.usd(mrp));
+};
+window.kojohPriceText = function(d){ return window.kojohRegion.price(d, window.kojohIsMember() ? window.kojohMemberPct : 0); };
+// "31% off" against MRP, or 0 when there is no MRP.
 window.kojohOffPct = function(d){
-  var mrp = window.kojohMrp(d), p = window.kojohPriceFor(d);
-  return mrp ? Math.round((1 - p / mrp) * 100) : 0;
+  var R = window.kojohRegion, mrp = window.kojohMrp(d); if (!mrp) return 0;
+  if (R.india) return Math.round((1 - window.kojohPriceFor(d) / mrp) * 100);
+  return Math.round((1 - R.usdOf(d) * (window.kojohIsMember() ? 100 - window.kojohMemberPct : 100) / 100 / R.usd(mrp)) * 100);
 };
 window.kojohMoney = function(d){
   if (!d) return '';
   if (d.is_free || !Number(d.price)) return 'Free';
-  var p = '&#8377;' + Number(d.price).toFixed(0), mrp = window.kojohMrp(d);
-  var was = '<s class="k-mrp">&#8377;' + (mrp || Number(d.price)).toFixed(0) + '</s> ';
+  var R = window.kojohRegion, p = R.price(d), mrp = window.kojohMrp(d);
+  var was = '<s class="k-mrp">' + window.kojohMrpText(d) + '</s> ';
   // During a timed sale the struck price is the normal price (grey) and the sale price is orange.
   var pre = d.meta && Number(d.meta.pre_sale_price);
   if (pre && pre > Number(d.price)) {
-    was = '<s class="k-mrp k-sale-old" style="color:#777;opacity:1">&#8377;' + pre.toFixed(0) + '</s> ';
+    was = '<s class="k-mrp k-sale-old" style="color:#777;opacity:1">' + window.kojohMrpText(d) + '</s> ';
     p = '<span class="k-sale-new" style="color:#F3B63A;font-weight:700">' + p + '</span>';
-    mrp = pre;
   }
   return '<span class="k-price"><span class="k-p-offer">' + (mrp ? was : '') + p + '</span>'
-    + '<span class="k-p-mem">' + was + '&#8377;' + window.kojohMemberPrice(d).toFixed(0) + '</span></span>';
+    + '<span class="k-p-mem">' + was + R.price(d, window.kojohMemberPct) + '</span></span>';
 };
 (function(){
   var KEY = 'kojoh-repeat-buyer';

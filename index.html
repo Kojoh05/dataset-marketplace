@@ -46,6 +46,7 @@
     <div class="topnav">
       <div class="nv-tick">
                 <div class="nv-slot" id="navSlot"><span class="nv-empty">Latest datasets</span></div>
+        <div class="ny" data-ny hidden></div>
         <button class="nv-next" id="navNext" type="button" aria-label="Show the next dataset">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
@@ -81,6 +82,7 @@
     </div>
   </div>
 
+  <div class="ny ny-phone" data-ny hidden></div>
   <!-- HERO -->
   <div class="hero-block">
     <div class="hm-brand" id="heroTitle" role="img" aria-label="KOJOH"><span id="typeTarget"></span><span class="cursor"></span><span class="face-layer" id="faceLayer"></span></div>
@@ -118,6 +120,9 @@
       </div>
     </div>
   </div>
+
+  <!-- GLOBAL DATA, only outside India. Filled by home.js -->
+  <section class="hm-sec" id="hmGlobal" hidden></section>
 
   <!-- FREE PROJECTS -->
   <section class="hm-sec">
@@ -174,9 +179,13 @@
       <span class="folder-tab"><span class="folder-count">&nbsp;</span></span><span class="fd-paper fd-p1" style="background-image:url(/assets/art/thumb/pa1.webp)" aria-hidden="true"></span><span class="fd-paper fd-p2" style="background-image:url(/assets/art/thumb/pa2.webp)" aria-hidden="true"></span>
       <span class="folder-body"><span class="folder-title">Product analyst</span><span class="folder-desc">Funnels, retention and A/B tests that are not what they seem.</span><span class="fd-foot"><span class="folder-link">View datasets</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
     </a>
+    <a class="folder fd f-python fd-global" href="/folder?slug=global-data" data-folder="global-data">
+      <span class="folder-tab"><span class="folder-count">Worldwide</span></span><span class="fd-paper fd-p1" style="background-image:url(/assets/art/thumb/gl1.webp)" aria-hidden="true"></span><span class="fd-paper fd-p2" style="background-image:url(/assets/art/thumb/gl2.webp)" aria-hidden="true"></span>
+      <span class="folder-body"><span class="folder-title">Global data</span><span class="folder-desc">Businesses in the US, UK, Europe and beyond, in dollars, pounds and euros.</span><span class="fd-foot"><span class="folder-link">View datasets</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
+    </a>
     <a class="folder fd f-qa is-soon" href="/folder?slug=quality-analyst" data-folder="quality-analyst">
       <span class="folder-tab"><span class="folder-count">&nbsp;</span></span><span class="fd-paper fd-p1" aria-hidden="true"></span><span class="fd-paper fd-p2" aria-hidden="true"></span>
-      <span class="folder-body"><span class="folder-title">Quality analyst</span><span class="folder-desc">Defects, coverage and customer issues.</span><span class="fd-foot"><span class="folder-link">Coming soon, tell us what you need</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
+      <span class="folder-body"><span class="folder-title">Quality analyst</span><span class="folder-desc">Defects, coverage and customer issues.</span><span class="fd-foot"><span class="folder-link">Coming soon</span><i class="fd-go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></span>
     </a>
   </div>
 
@@ -334,7 +343,7 @@
   var SUPA = window.kojohSupa();
   Promise.all([
     SUPA.from('folders').select('id, slug'),
-    SUPA.from('datasets').select('folder_id')
+    SUPA.from('datasets').select('folder_id, slug, is_free, meta')
   ]).then(function(r){
     var folders = (r[0] && r[0].data) || [];
     var sets = (r[1] && r[1].data) || [];
@@ -342,6 +351,7 @@
     sets.forEach(function(d){ byId[d.folder_id] = (byId[d.folder_id] || 0) + 1; });
     var bySlug = {};
     folders.forEach(function(f){ bySlug[f.slug] = byId[f.id] || 0; });
+    bySlug['global-data'] = sets.filter(window.kojohRegion.isGlobal).length;
     Array.prototype.forEach.call(document.querySelectorAll('[data-folder]'), function(card){
       var slug = card.getAttribute('data-folder');
       var el = card.querySelector('.folder-count');
@@ -353,7 +363,7 @@
         card.classList.add('is-soon');
         card.setAttribute('href', '/suggestions');
         var lk = card.querySelector('.folder-link');
-        if (lk) lk.textContent = 'Coming soon, tell us what you need';
+        if (lk) lk.textContent = 'Coming soon';
         return;
       }
       if (card.classList.contains('is-soon')) { card.classList.remove('is-soon'); card.querySelector('.folder-link').textContent = 'View datasets'; }
@@ -424,6 +434,7 @@
       return String(a.title).localeCompare(String(b.title));
     });
 
+    sets = window.kojohRegion.first(sets);
     var rank = 0;
     sets.forEach(function(d){
       var s = stats[d.id] || {};
@@ -435,7 +446,7 @@
       if (p && p.total_rows) bits.push(nf(p.total_rows) + ' rows');
       if (lastHype[d.id]) bits.push('hyped ' + ago(lastHype[d.id]));
       else if (s.last_claimed_at) bits.push('sold ' + ago(s.last_claimed_at));
-      else bits.push(d.is_free ? 'Free' : '&#8377;' + Number(d.price || 0).toFixed(0));
+      else bits.push(d.is_free ? 'Free' : window.kojohRegion.price(d));
 
       items.push({
         ds: d,
