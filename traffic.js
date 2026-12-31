@@ -39,7 +39,7 @@
     });
   }
 
-  var KNOWN = [[/(^|\.)google\./, 'Google'], [/(^|\.)bing\./, 'Bing'], [/duckduckgo/, 'DuckDuckGo'], [/linkedin|lnkd\.in/, 'LinkedIn'], [/kaggle/, 'Kaggle'],
+  var KNOWN = [[/(^|\.)google\./, 'Google'], [/(^|\.)bing\./, 'Bing'], [/copilot\.(microsoft|cloud)/, 'Copilot'], [/duckduckgo/, 'DuckDuckGo'], [/linkedin|lnkd\.in/, 'LinkedIn'], [/kaggle/, 'Kaggle'],
     [/whatsapp|wa\.me/, 'WhatsApp'], [/instagram/, 'Instagram'], [/facebook|fb\.com/, 'Facebook'], [/youtube|youtu\.be/, 'YouTube'], [/^t\.co$|twitter|(^|\.)x\.com/, 'X'],
     [/reddit/, 'Reddit'], [/github/, 'GitHub'], [/chatgpt|openai/, 'ChatGPT'], [/perplexity/, 'Perplexity'], [/claude\.ai/, 'Claude'], [/gemini/, 'Gemini'], [/medium\.com/, 'Medium'], [/telegram|^t\.me$/, 'Telegram']];
   function name(s) { s = String(s).toLowerCase(); for (var i = 0; i < KNOWN.length; i++) if (KNOWN[i][0].test(s)) return KNOWN[i][1]; return ''; }

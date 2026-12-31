@@ -1,6 +1,6 @@
 # KOJOH: every project in detail
 
-Source: https://www.kojohhi.com/projects. All datasets are synthetic. Prices in Indian rupees.
+Source: https://www.kojohhi.com/projects. All datasets are synthetic. Prices are listed in Indian rupees; outside India they are in US dollars (Rs 49 = $5, Rs 99 = $10, Rs 149 = $15, Rs 249 = $25).
 
 ## Late Again: Last-Mile Delivery in Tier-2 India
 URL: https://www.kojohhi.com/projects/late-again-last-mile-fy2526

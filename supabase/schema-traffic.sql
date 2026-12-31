@@ -3,7 +3,7 @@
 
 create table if not exists public.traffic_hourly (
   hour timestamptz not null,          -- start of the hour, Indian time
-  dim  text not null,                 -- visits, views, peak, source, page, device, step
+  dim  text not null,                 -- visits, views, peak, source, page, landing, device, step
   key  text not null,
   n    int  not null default 0,
   primary key (hour, dim, key)
@@ -54,6 +54,7 @@ begin
         if v_n > 60 then v_src := 'Other'; end if;
       end if;
       insert into traffic_hourly values (h, 'visits', 'all', 1), (h, 'source', v_src, 1),
+        (h, 'landing', v_src || ' > ' || v_path, 1),      -- the first page of the visit, by source
         (h, 'device', case when p_dev in ('Phone', 'Tablet', 'Computer') then p_dev else 'Computer' end, 1)
         on conflict (hour, dim, key) do update set n = traffic_hourly.n + 1;
       delete from traffic_live where seen_at < now() - interval '2 hours';

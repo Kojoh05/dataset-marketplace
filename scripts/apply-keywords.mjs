@@ -155,22 +155,31 @@ async function creditCreators() {
   console.log(`[creators] credited ${n} project pages`);
 }
 
-// IndexNow: on each production deploy, tell Bing (which ChatGPT search uses), Yandex and others
-// about every page in the sitemap, so new and changed pages are picked up within days.
-async function indexNow() {
-  if (process.env.VERCEL_ENV !== 'production') return;
-  const keyFile = fs.readdirSync(ROOT).find(f => /^[0-9a-f]{32}\.txt$/.test(f));
-  if (!keyFile) return;
-  const key = keyFile.slice(0, -4);
-  const urls = [...fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  const r = await fetch('https://api.indexnow.org/indexnow', {
-    method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({ host: 'www.kojohhi.com', key, keyLocation: `https://www.kojohhi.com/${keyFile}`, urlList: urls })
-  });
-  console.log(`[indexnow] ${urls.length} urls, status ${r.status}`);
+// Honest dates in the sitemap: a page gets today's date only if it differs from the one that is live now.
+// Bing and Google use these dates to decide what to read again. api/indexnow.js sends the changed pages to Bing once a day.
+async function freshness() {
+  if (process.env.VERCEL_ENV !== 'production' && !process.env.FRESH_TEST) return;
+  const SITE = 'https://www.kojohhi.com', f = path.join(ROOT, 'sitemap.xml'), today = new Date().toISOString().slice(0, 10);
+  const get1 = async u => { const r = await fetch(u, { signal: AbortSignal.timeout(8000) }); return { status: r.status, text: await r.text() }; };
+  const live = await get1(`${SITE}/sitemap.xml`); if (live.status !== 200) throw new Error('live sitemap ' + live.status);
+  const old = new Map([...live.text.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)/g)].map(m => [m[1], m[2]]));
+  let xml = fs.readFileSync(f, 'utf8'), changed = 0; const urls = [...xml.matchAll(/<loc>(https:[^<]+)<\/loc><lastmod>/g)].map(m => m[1]), date = new Map();
+  const one = async u => {
+    const p = u.slice(SITE.length).replace(/^\/|\/$/g, '') || 'index', file = [`${p}.html`, `${p}/index.html`].map(x => path.join(ROOT, x)).find(x => fs.existsSync(x));
+    if (!file) return;
+    try {
+      const r = await get1(u), same = r.status === 200 && r.text === fs.readFileSync(file, 'utf8');
+      if (r.status !== 200 && r.status !== 404) return;
+      if (same) { if (old.get(u)) date.set(u, old.get(u)); } else { date.set(u, today); changed++; }
+    } catch (e) { /* could not compare: keep the date in the file */ }
+  };
+  for (let i = 0; i < urls.length; i += 12) await Promise.all(urls.slice(i, i + 12).map(one));
+  xml = xml.replace(/<loc>([^<]+)<\/loc><lastmod>[^<]+/g, (m, u) => date.has(u) ? `<loc>${u}</loc><lastmod>${date.get(u)}` : m);
+  fs.writeFileSync(f, xml);
+  console.log(`[freshness] ${changed} of ${urls.length} pages changed`);
 }
 
 main().catch(e => console.log('[keywords] skipped, pages unchanged:', e.message))
   .then(() => creditCreators()).catch(e => console.log('[creators] skipped:', e.message))
-  .then(() => indexNow()).catch(e => console.log('[indexnow] skipped:', e.message))
+  .then(() => freshness()).catch(e => console.log('[freshness] skipped:', e.message))
   .finally(() => process.exit(0));
