@@ -26,6 +26,20 @@
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="kojoh-ui.css">
 <script src="nav.js"></script>
+<style>
+.sr-more{margin:1.5rem 0; padding:1.25rem; border:1px solid var(--line); border-radius:20px; background:var(--card);}
+.sr-more-head{display:flex; align-items:center; justify-content:space-between; gap:.75rem 1rem; flex-wrap:wrap; margin-bottom:1rem;}
+.sr-more-head h2{font-size:1.125rem; margin:0;}
+.sr-more-head p{font-size:.8125rem; color:var(--muted); margin:.15rem 0 0;}
+.sr-more .k-dscard{background:var(--bg);}
+.sr-more .k-dscard-desc{display:none;}
+@media (min-width:48.01rem){ .sr-more .k-dsgrid{grid-template-columns:repeat(3, minmax(0,1fr)); gap:.8rem;} .sr-more .k-dscard{padding:.85rem;} .sr-more .k-dscard-title{font-size:.95rem;} }
+@media (max-width:48rem){
+  .sr-more{padding:1rem;}
+  .sr-more .k-dsgrid{display:flex; gap:.75rem; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -1rem; padding:0 1rem .5rem;}
+  .sr-more .k-dscard{flex:0 0 min(17rem, 80%); scroll-snap-align:center;}
+}
+</style>
 </head>
 <body>
 
@@ -79,13 +93,51 @@
     rows.forEach(function(d){ h += window.kojohDsCard(d, { owned: OWNED[d.id], shelf: SHELF[d.id] }); });
     return h + '</div>';
   }
+  // ---- Random picks: three projects that are not in the results and not owned yet ----
+  // The same three stay while the person types. "Shuffle" and a new visit bring others.
+  var ORDER = null, CUT = 6;
+  function shuffle(list){
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function picks(used){
+    if (!ORDER) ORDER = shuffle(CATALOG || []);
+    var left = ORDER.filter(function(d){ return !used[d.id] && !OWNED[d.id]; }), free = 0;
+    left = window.kojohRegion.first(left);                                         // outside India: Global data first
+    return left.filter(function(d){ return !d.is_free || ++free === 1; }).slice(0, 3);   // one free project at most
+  }
+  function moreHtml(used){
+    var p = picks(used); if (!p.length) return '';
+    return '<section class="sr-more" aria-label="Random picks"><div class="sr-more-head"><div><h2>You might also like</h2><p>Random picks from all projects.</p></div>'
+      + '<button class="k-btn" type="button" data-shuffle>Shuffle</button></div>'
+      + '<div class="k-dsgrid">' + p.map(function(d){ return window.kojohDsCard(d, { shelf: SHELF[d.id] }); }).join('') + '</div></section>';
+  }
+  function usedMap(rows){ var m = {}; rows.forEach(function(d){ m[d.id] = 1; }); return m; }
+  var shownRows = [];
+  // Few results: picks come after them. Many results: picks come after the first six, so people see them.
+  function withPicks(rows, meta){
+    shownRows = rows;
+    var used = usedMap(rows);
+    if (rows.length <= CUT) return grid(rows, meta) + '<div data-more>' + moreHtml(used) + '</div>';
+    return grid(rows.slice(0, CUT), meta) + '<div data-more>' + moreHtml(used) + '</div>' + grid(rows.slice(CUT));
+  }
+  results.addEventListener('click', function(e){
+    if (!e.target.closest('[data-shuffle]')) return;
+    var box = results.querySelector('[data-more]'), was = ORDER ? picks(usedMap(shownRows)) : [];
+    // The ones just shown go to the back, so every press brings new projects.
+    var old = usedMap(was); ORDER = shuffle(ORDER.filter(function(d){ return !old[d.id]; })).concat(was);
+    box.innerHTML = moreHtml(usedMap(shownRows));
+    box.querySelector('[data-shuffle]').focus({ preventScroll: true });
+  });
   function noMatch(q){
+    shownRows = [];
     results.innerHTML = '<div class="empty-state"><div class="empty-state-icon">' + kIcon('search') + '</div>'
       + '<h3>Nothing for "' + esc(q) + '" yet</h3>'
       + '<p>The catalogue is still growing. Tell us what you were looking for and we will prioritise it.</p>'
       + '<div class="k-btnrow" style="justify-content:center;">'
       + '<a class="k-btn k-btn-brand" href="/suggestions?topic=' + encodeURIComponent(q) + '">Request this dataset</a>'
-      + '<button class="k-btn" type="button" id="searchShowAll">Show everything</button></div></div>';
+      + '<button class="k-btn" type="button" id="searchShowAll">Show everything</button></div></div><div data-more>' + moreHtml({}) + '</div>';
     var all = document.getElementById('searchShowAll');
     if (all) all.addEventListener('click', function(){ setQuery(''); });
   }
@@ -146,7 +198,7 @@
           var id = h.dataset_id || h.id;
           return byId[id] || { id: id, slug: h.slug, title: h.title, short_description: h.short_description };
         });
-        results.innerHTML = grid(rows, rows.length + (rows.length === 1 ? ' match' : ' matches') + ' for "' + esc(q) + '"');
+        results.innerHTML = withPicks(rows, rows.length + (rows.length === 1 ? ' match' : ' matches') + ' for "' + esc(q) + '"');
       });
     }, 260);
   }
